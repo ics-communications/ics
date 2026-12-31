@@ -7,7 +7,6 @@ whenever a page changes, so do not edit it by hand.
 
 - **Leave a page out:** add `<meta name="site-search" content="exclude">`.
 - **Include a page marked noindex:** add `<meta name="site-search" content="include">`.
-  The junior member handbook uses this.
 - **Leave part of a page out:** put `data-search-ignore` on the element.
 - **Forwarding pages** and pages marked noindex are left out already.
 - **ICS sites hosted elsewhere** (courses, library, donations) are listed in
