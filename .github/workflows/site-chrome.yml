@@ -12,8 +12,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# A pull request gets a read-only token. Only the job for main can write.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: site-chrome-${{ github.ref }}
@@ -21,7 +22,30 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Stamp the header, footer and forwarding pages
+        run: |
+          node scripts/build-forwards.mjs
+          node scripts/build-portal.mjs
+          node scripts/build-chrome.mjs
+      - name: Check internal links
+        run: node scripts/check-links.mjs
+      - name: Check titles, descriptions, addresses and structured data
+        run: node scripts/check-pages.mjs
+
+  update:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,7 +61,6 @@ jobs:
       - name: Check titles, descriptions, addresses and structured data
         run: node scripts/check-pages.mjs
       - name: Commit if anything changed
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "Every page is up to date."

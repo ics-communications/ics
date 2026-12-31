@@ -13,6 +13,7 @@
 <meta name="description" content="Referees for MA and PhD applicants to the Institute for Christian Studies submit their letters here.">
 <script>document.documentElement.className += ' js';</script>
 <!-- site:head -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DamCoPgB/VkDCPsu0R6X4sJsz1c66vGlUGBXLu04Yxg=' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-JjxiTiaxiWQAoVBCWhJW38cV3yzz/+SMP6tlmrYP6g4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com https://www.podbean.com; form-action 'self'; object-src 'none'; base-uri 'self'">
 <link rel="icon" href="../assets/logos/ics-favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/logos/ics-favicon.png">
 <script>document.documentElement.classList.add('js')</script>
@@ -289,7 +290,15 @@
         </dl>
 
         <form class="af" id="rf-form" novalidate aria-label="Letter of reference" hidden>
-          <p class="af-lede" id="rf-lede">All fields are required unless marked optional. What you enter is kept on this device until you send it, so you can come back to finish.</p>
+          <p class="af-lede" id="rf-lede">All fields are required unless marked optional. What you enter is kept on this device, so you can come back within 7 days to finish.</p>
+          <div class="af-clear" data-clear>
+            <p class="af-clear__note" data-clear-note tabindex="-1">On a shared or public computer? Clear your answers before you leave.</p>
+            <button type="button" class="af-add" data-clear-ask>Clear my answers</button>
+            <div class="af-clear__confirm" data-clear-confirm hidden>
+              <button type="button" class="af-add" data-clear-yes>Yes, clear everything</button>
+              <button type="button" class="af-add" data-clear-no>Keep them</button>
+            </div>
+          </div>
 
           <fieldset id="part-you" class="af-set">
             <legend>About you</legend>
@@ -468,6 +477,7 @@
   </div>
 </footer>
 <!-- /site:footer -->
+<script src="../js/clear-answers.js" defer></script>
 <script src="../js/reference.js" defer></script>
 </body>
 </html>

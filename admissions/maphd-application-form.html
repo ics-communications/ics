@@ -61,6 +61,7 @@
 }
 </script>
 <!-- site:head -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.paypal.com https://*.paypalobjects.com https://*.venmo.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://*.paypal.com https://*.paypalobjects.com https://*.venmo.com; img-src 'self' data: https://*.paypal.com https://*.paypalobjects.com https://*.venmo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.paypal.com https://*.paypalobjects.com https://*.venmo.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com https://www.podbean.com https://*.paypal.com https://*.paypalobjects.com https://*.venmo.com; form-action 'self' https://*.paypal.com https://*.paypalobjects.com https://*.venmo.com; object-src 'none'; base-uri 'self'">
 <link rel="icon" href="../assets/logos/ics-favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/logos/ics-favicon.png">
 <script>document.documentElement.classList.add('js')</script>
@@ -448,7 +449,15 @@
       <div class="af-wrap">
             <noscript><p class="af-nojs">The online application needs JavaScript. Please write to <a href="mailto:academic-registrar@icscanada.edu">academic-registrar@icscanada.edu</a>.</p></noscript>
             <form class="af" id="application" novalidate aria-label="Apply online" hidden>
-              <p class="af-lede">All fields are required unless marked optional. Your answers are kept on this device until you send them, so you can come back to finish.</p>
+              <p class="af-lede">All fields are required unless marked optional. Your answers are kept on this device, so you can come back within 7 days to finish. The financial aid section isn’t kept.</p>
+              <div class="af-clear" data-clear>
+                <p class="af-clear__note" data-clear-note tabindex="-1">On a shared or public computer? Clear your answers before you leave.</p>
+                <button type="button" class="af-add" data-clear-ask>Clear my answers</button>
+                <div class="af-clear__confirm" data-clear-confirm hidden>
+                  <button type="button" class="af-add" data-clear-yes>Yes, clear everything</button>
+                  <button type="button" class="af-add" data-clear-no>Keep them</button>
+                </div>
+              </div>
 
               <fieldset id="part-about" class="af-set">
                 <legend>About you</legend>
@@ -616,6 +625,7 @@
               <fieldset id="part-aid" class="af-set af-aid" data-show-when="financialAid=yes">
                 <legend>Financial aid application</legend>
                 <p class="af-note">Your application for ICS financial aid. It’s kept apart from the rest of your application and held in confidence by the Financial Aid Committee. It’s due with your application, by the application deadline. If you’re awarded aid, we’ll ask for your SIN or SSN.</p>
+                <p class="af-note"><strong>This section isn’t saved on this device.</strong> Fill it in when you’re ready to send your application; if you leave or reload the page, you’ll need to enter it again.</p>
                 <p class="af-note af-aid-late" id="af-aid-late" hidden></p>
 
                 <p class="af-q af-q--sub">Household</p>
@@ -799,6 +809,7 @@
   </div>
 </footer>
 <!-- /site:footer -->
+<script src="../js/clear-answers.js" defer></script>
 <script src="../js/application.js" defer></script>
 <script src="../js/maphd-application-form.js" defer></script>
 </body>

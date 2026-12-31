@@ -739,6 +739,26 @@
   background: var(--wine);
   color: var(--cream);
 }
+/* Shared computers: the warning and the Clear my answers button. */
+.af-clear {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.4rem;
+  margin: 1.2rem 0 0 calc(var(--ap-margin) + var(--ap-gutter));
+}
+.af-clear .af-add { margin-top: 0; }
+.af-clear__note {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  max-width: 44ch;
+}
+.af-clear__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.af-clear [hidden] { display: none; }
 .af-theses {
   margin-top: 1.4rem;
 }
@@ -1312,8 +1332,12 @@
   .apply-compare,
   .af-nojs,
   .af-lede,
+  .af-clear,
   .af-state {
     margin-left: 0;
+  }
+  .af-clear {
+    margin-bottom: 1.8rem;
   }
   .ap-term--current {
     padding: 1.5rem 1rem 1.5rem;

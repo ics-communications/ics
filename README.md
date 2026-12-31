@@ -94,6 +94,14 @@ Both are written into the page from a Google Sheet every hour by GitHub Actions.
 
 `scripts/sync-events.mjs` writes upcoming events from the ICS Google Calendar into `index.html` and `events.html` every hour, between the `EVENTS` comments, with matching structured data. Edit the calendar, not that markup. Give an event a time and a location, or Online, so search engines can list it. An event with a repeat the script does not know is left out, and the rest still update. If an update fails or leaves an event out, the workflow opens an issue assigned to the repository owner, and closes it when all is well again.
 
+## Browser security policy
+
+`scripts/build-chrome.mjs` writes a Content-Security-Policy into the head of every page. It lists the only outside services a page may use, so a new embed, script or form address stays blocked until it is added there, in `FRAMES` or `PAGE_SOURCES`. Inline scripts are allowed by a hash of their text: after editing one, run `build-chrome.mjs`. The two pages that take PayPal payments follow PayPal's own list, which is looser.
+
+## Forms and saved answers
+
+`js/clear-answers.js` runs the "Clear my answers" button on the application and referee pages. Answers are kept in the browser for 7 days, except the financial aid section, which is never saved: any field whose name starts with `aid` is left out.
+
 ## Kept in step by hand
 
 - `admissions/junior-member-handbook.html` is generated in `ics-site` (`scripts/build-handbook.py`) from the Registrar's Word file. After a rebuild there, bring its `HANDBOOK` section and the PDF here.

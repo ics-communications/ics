@@ -581,6 +581,10 @@
     setStatus('PayPal didn’t load. Check your connection and reload the page. If it still won’t load, write to the Academic Registrar.', 'error');
   }
 
+  /* Once PayPal is taking the money, an error can come after the charge. */
+  var capturing = false;
+  var UNSURE = 'We couldn’t confirm your payment, and you may have been charged. Before you try again, look for a receipt from PayPal in your email or PayPal account. If there is one, write to the Academic Registrar instead of paying again.';
+
   function renderButtons() {
     if (!window.paypal || !window.paypal.Buttons) return paypalFailed();
     window.paypal.Buttons({
@@ -633,7 +637,9 @@
 
       onApprove: function (data, actions) {
         setStatus('Completing your payment with PayPal…');
+        capturing = true;
         return actions.order.capture().then(function (order) {
+          capturing = false;
           var unit = (order && order.purchase_units && order.purchase_units[0]) || {};
           var capture = unit.payments && unit.payments.captures && unit.payments.captures[0];
           if (!capture || (capture.status !== 'COMPLETED' && capture.status !== 'PENDING')) {
@@ -664,10 +670,12 @@
           setStatus('Payment received. Sending your details to the Registrar…');
           return send(record);
         }, function (err) {
+          capturing = false;
           /* A declined card: let PayPal ask for another one. */
           if (err && /INSTRUMENT_DECLINED/.test(String(err.message || err))) return actions.restart();
+          /* Anything else, such as a dropped connection, may come after the charge. */
           lock(false);
-          setStatus('PayPal couldn’t complete the payment, so you haven’t been charged. Try again, or choose a different card.', 'error');
+          setStatus(UNSURE, 'error');
         });
       },
 
@@ -677,8 +685,11 @@
       },
 
       onError: function () {
+        var unsure = capturing;
+        capturing = false;
         if (locked) lock(false);
         if (rejectedByForm) { setStatus(''); return; }
+        if (unsure) { setStatus(UNSURE, 'error'); return; }
         setStatus('Something went wrong with PayPal and nothing was charged. Please try again in a moment.', 'error');
       }
     }).render(buttons).then(function () {
