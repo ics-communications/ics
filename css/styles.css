@@ -889,6 +889,13 @@ a { text-decoration: none; color: inherit; }
   color: var(--text-dark);
   font-weight: 500;
 }
+a.program-group__name {
+  padding: 0.2rem 0;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-pale);
+  text-underline-offset: 0.22em;
+}
+a.program-group__name:hover { color: var(--wine); text-decoration-color: currentColor; }
 
 .program-group__link {
   font-size: 0.75rem;
