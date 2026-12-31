@@ -17,6 +17,7 @@
    Every link is written relative to the page, so the site works both on a
    preview path such as /ics/ and at the root of the domain. */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -143,6 +144,40 @@ ${groups}
     </nav>`;
 }
 
+/* The Content-Security-Policy: what a page may load and connect to. Anything
+   not named here is blocked by the browser. A page that needs another service
+   gets its own entry in PAGE_SOURCES. Inline scripts are allowed by the hash
+   of their text, so run this script after editing one. */
+const GOOGLE_SCRIPT = ['https://script.google.com', 'https://script.googleusercontent.com'];
+/* PayPal's published list for its v5 buttons. It asks for inline scripts too. */
+const PAYPAL = ['https://*.paypal.com', 'https://*.paypalobjects.com', 'https://*.venmo.com'];
+const PAGE_SOURCES = {
+  '/about/become-a-member': { connect: ['https://docs.google.com'] },
+  '/academics/reference': { connect: GOOGLE_SCRIPT },
+  '/academics/payments': { connect: GOOGLE_SCRIPT, paypal: true },
+  '/admissions/maphd-application-form': { connect: GOOGLE_SCRIPT, paypal: true },
+};
+const FRAMES = ['https://calendar.google.com', 'https://www.youtube-nocookie.com', 'https://www.podbean.com'];
+
+function policy(route, html) {
+  const { connect = [], paypal = false } = PAGE_SOURCES[route] || {};
+  const pay = paypal ? PAYPAL : [];
+  const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
+    .filter(([, attrs, text]) => text.trim() && !/\bsrc=|ld\+json/.test(attrs))
+    .map(([, , text]) => `'sha256-${createHash('sha256').update(text.replace(/\r\n?/g, '\n')).digest('base64')}'`);
+  return [
+    ["default-src 'self'"],
+    ["script-src 'self'", ...pay, ...(paypal ? ["'unsafe-inline'"] : new Set(inline))],
+    ["style-src 'self' 'unsafe-inline'", ...pay],
+    ["img-src 'self' data:", ...pay],
+    ["connect-src 'self'", ...connect, ...pay],
+    ['frame-src', ...FRAMES, ...pay],
+    ["form-action 'self'", ...pay],
+    ["object-src 'none'"],
+    ["base-uri 'self'"],
+  ].map((d) => d.join(' ')).join('; ');
+}
+
 function fill(html, name, content) {
   const re = new RegExp(`(<!-- site:${name} -->)[\\s\\S]*?(<!-- /site:${name} -->)`);
   return html.replace(re, (_, a, b) => `${a}\n${content}\n${b}`);
@@ -179,6 +214,7 @@ for (const file of pages()) {
   next = fill(next, 'header', put(HEADER));
   next = fill(next, 'footer', put(FOOTER));
   next = fill(next, 'program', programNav(route, root, html));
+  next = next.replace('{{csp}}', () => policy(route, next));
   if (next !== html) write(file, next);
 
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);

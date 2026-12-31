@@ -196,6 +196,7 @@
 </script>
 <!-- EVENTS-DATA:END -->
 <!-- site:head -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-JjxiTiaxiWQAoVBCWhJW38cV3yzz/+SMP6tlmrYP6g4=' 'sha256-AFTNZ7inFoV1Svz6lLYWXExg2lRgMYbgdLObYqJR77s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src https://calendar.google.com https://www.youtube-nocookie.com https://www.podbean.com; form-action 'self'; object-src 'none'; base-uri 'self'">
 <link rel="icon" href="assets/logos/ics-favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logos/ics-favicon.png">
 <script>document.documentElement.classList.add('js')</script>
@@ -730,39 +731,21 @@
   <div class="container">
     <div class="feeds__grid">
 
-      <!-- FACEBOOK WIDGET -->
-      <!-- The follow card shows by default. The live timeline replaces it only
-           once Facebook renders one (see the script below), so a blocked SDK,
-           a missing timeline, or no JavaScript never leaves a blank box. -->
-      <div class="fb-widget reveal" id="fbWidget">
+      <!-- FACEBOOK: a plain link card. Facebook's own script is left out on purpose. -->
+      <div class="fb-widget reveal">
         <div class="fb-widget__header">
           <div class="fb-widget__logo">
             <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </div>
           <div class="fb-widget__name">ICS on Facebook</div>
-          <a href="https://www.facebook.com/instituteforchristianstudies" target="_blank" class="fb-widget__follow">Follow</a>
         </div>
 
         <div class="fb-widget__embed">
-          <div class="fb-widget__fallback">
-            <p class="fb-widget__fallback-title">Follow ICS on Facebook</p>
-            <p class="fb-widget__fallback-text">News and upcoming events from the Institute for Christian Studies, on our Facebook page.</p>
+          <div class="fb-widget__card">
+            <p class="fb-widget__card-title">Follow ICS on Facebook</p>
+            <p class="fb-widget__card-text">News and upcoming events from the Institute for Christian Studies, on our Facebook page.</p>
             <a href="https://www.facebook.com/instituteforchristianstudies" target="_blank" rel="noopener" class="btn btn-outline-dark btn-arrow">Visit Our Page</a>
           </div>
-          <div class="fb-widget__plugin" aria-hidden="true">
-            <div class="fb-page"
-                 data-href="https://www.facebook.com/instituteforchristianstudies"
-                 data-tabs="timeline"
-                 data-width="340" data-height="700"
-                 data-small-header="true"
-                 data-adapt-container-width="true"
-                 data-hide-cover="true"
-                 data-show-facepile="false"></div>
-          </div>
-        </div>
-
-        <div class="fb-widget__footer">
-          <a href="https://www.facebook.com/instituteforchristianstudies" target="_blank" class="fb-widget__more">Follow on Facebook →</a>
         </div>
       </div>
 
@@ -919,8 +902,5 @@
 <script src="js/reveal.js" defer></script>
 <script src="js/events.js" defer></script>
 <script src="js/home.js"></script>
-<!-- Facebook SDK: renders the timeline into .fb-widget__plugin -->
-<div id="fb-root"></div>
-<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
 </body>
 </html>

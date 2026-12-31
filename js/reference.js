@@ -224,7 +224,7 @@
       });
     });
   }
-  function clearDraft() { try { localStorage.removeItem(draftKey); } catch (e) { /* nothing kept */ } }
+  function clearDraft() { clearTimeout(saveTimer); try { localStorage.removeItem(draftKey); } catch (e) { /* nothing kept */ } }
 
   /* ── Letter: a file, or typed ───────────────────────────────────────────── */
 
@@ -461,6 +461,7 @@
     saveDraft();
     if (e.target.closest('.has-error')) clearFieldError(e.target.closest(HOSTS));
   });
+  if (window.icsClearAnswers) window.icsClearAnswers(form, clearDraft);
   window.addEventListener('beforeunload', function (e) {
     if (sending) { e.preventDefault(); e.returnValue = ''; }
   });
