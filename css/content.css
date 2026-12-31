@@ -198,8 +198,8 @@
 .prose > h3:first-child { margin-top: 0; }
 .prose h3 + * { margin-top: 0.6rem; }
 .prose strong { font-weight: 600; color: var(--text-dark); }
-.prose h4 { font-size: 1rem; font-weight: 600; color: var(--text-dark); margin-top: 1.4rem; }
-.prose h4 + * { margin-top: 0.4rem; }
+.prose h4, .prose h5 { font-size: 1rem; font-weight: 600; color: var(--text-dark); margin-top: 1.4rem; }
+.prose h4 + *, .prose h5 + * { margin-top: 0.4rem; }
 .prose ul, .prose ol { padding-left: 1.3rem; }
 .prose li + li { margin-top: 0.45rem; }
 .prose li::marker { color: var(--accent); }
@@ -289,10 +289,15 @@
   line-height: 1.45;
   color: var(--wine);
 }
+/* Folds that fill an entry use its rules instead of adding their own. */
+.entry__body > .folds:first-child > .fold:first-child { border-top: 0; }
+.entry__body > .folds:first-child > .fold:first-child > summary { padding-top: 0; }
+.entry__body > .folds:only-child > .fold:last-child { border-bottom: 0; }
 .fold > summary::-webkit-details-marker { display: none; }
-.fold > summary h2, .fold > summary h3 { font: inherit; color: inherit; margin: 0; }
+.fold > summary h2, .fold > summary h3, .fold > summary h4 { font: inherit; color: inherit; margin: 0; }
 /* A sentence or two that shows while the fold is closed. */
-.fold__lead { max-width: 44rem; margin-top: 0.35rem; font-family: var(--sans); font-size: 1rem; font-weight: 400; line-height: 1.65; color: var(--text-body); }
+.fold > summary:has(.fold__lead) { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; }
+.fold__lead { grid-column: 1; grid-row: 2; max-width: 44rem; margin-top: 0.35rem; font-family: var(--sans); font-size: 1rem; font-weight: 400; line-height: 1.65; color: var(--text-body); }
 /* A drawn chevron that turns over when the answer is open. */
 .fold > summary::after {
   content: '';
@@ -480,6 +485,26 @@ ul + .program-nav__label { margin-top: 1.4rem; }
 .glance dd a, .compare a { color: var(--accent-muted); text-decoration: underline; text-underline-offset: 0.22em; text-decoration-color: rgba(168, 90, 50, 0.4); }
 .glance dd a:hover, .compare a:hover { color: var(--wine); text-decoration-color: currentColor; }
 
+/* Programs in one stream: a linked name, then what it is and who it is for. */
+.program-list { list-style: none; }
+.program-list > li { padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
+.program-list > li:first-child { padding-top: 0; }
+.program-list > li:last-child { border-bottom: 0; padding-bottom: 0; }
+.program-list h3 { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+.program-list h3 a { display: inline-block; padding: 0.35rem 0; }
+.program-list p { margin-top: 0.15rem; line-height: 1.7; color: var(--text-body); }
+.program-list h3 a, .entry__title a { color: var(--wine); text-decoration: underline; text-decoration-color: var(--accent-pale); text-underline-offset: 0.2em; transition: text-decoration-color 0.2s var(--ease); }
+.program-list h3 a:hover, .entry__title a:hover { text-decoration-color: var(--accent); }
+/* The three areas side by side, before the detail. */
+.streams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; margin-bottom: 3.2rem; }
+.streams a { display: block; padding: 1.1rem 0; border-top: 2px solid var(--wine); line-height: 1.5; color: var(--text-body); }
+.streams strong { display: block; font-family: var(--serif); font-size: 1.2rem; color: var(--wine); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: text-decoration-color 0.2s var(--ease); }
+.streams strong::after { content: '\2193' / ''; margin-left: 0.5rem; font-family: var(--sans); font-weight: 400; color: var(--accent); }
+.streams a:hover strong { text-decoration-color: var(--accent); }
+.stream__lead { margin-top: 0.6rem; line-height: 1.6; color: var(--text-body); }
+.stream__photo { margin-top: 1.4rem; }
+.stream__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; }
+
 .compare { width: 100%; max-width: 60rem; border-collapse: collapse; line-height: 1.6; color: var(--text-body); }
 .compare th, .compare td { padding: 0.95rem 2rem 0.95rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
 .compare thead > tr > * { border-bottom: 2px solid var(--wine); font-family: var(--serif); font-size: 1.15rem; }
@@ -501,6 +526,11 @@ ul + .program-nav__label { margin-top: 1.4rem; }
   .entry { grid-template-columns: minmax(0, 1fr); padding: 2.2rem 0; }
   .entry__body { grid-column: 1; }
   .fold > .prose { padding-right: 0; }
+  .stream__photo { display: none; }
+  .entry:has(.program-list) .entry__title, .entry:has(.stream__lead) .entry__title { font-size: 1.6rem; }
+  .program-list h3 { font-size: 1.1rem; }
+  .program-list h3 a { padding: 0.6rem 0; }
+  .program-list > li { padding: 0.8rem 0 1.2rem; }
   .program { grid-template-columns: minmax(0, 1fr); row-gap: 2.4rem; }
   .program-nav { position: static; max-height: none; margin-left: 0; padding-left: 0; border: 1px solid var(--rule); background: var(--cream-warm); }
   .program-nav summary {
@@ -531,6 +561,8 @@ ul + .program-nav__label { margin-top: 1.4rem; }
   .compare tr { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
   .compare tbody th, .compare tbody td { padding: 0.2rem 0; border: 0; }
   .compare tbody td::before { content: attr(data-program) ': '; font-weight: 600; color: var(--wine); }
+  .streams { grid-template-columns: minmax(0, 1fr); margin-bottom: 2.4rem; }
+  .streams a { padding: 0.8rem 0; border-top: 1px solid var(--rule); }
   .player--month { display: none; }
 }
 @media (max-width: 480px) {
