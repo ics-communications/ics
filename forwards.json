@@ -1,0 +1,7 @@
+{
+  "home": { "to": "/", "title": "Home" },
+  "donate": { "to": "https://donate.icscanada.edu/", "title": "Donate" },
+  "art-in-orvieto": { "to": "https://art-in-orvieto.icscanada.edu/", "title": "ART in Orvieto" },
+  "academics/courses-and-syllabi": { "to": "https://courses.icscanada.edu/", "title": "Courses and Syllabi" },
+  "academics/junior-member-handbook": { "to": "/admissions/junior-member-handbook", "title": "Junior Member Handbook" }
+}
