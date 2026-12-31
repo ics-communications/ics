@@ -45,7 +45,7 @@
    pin back values the shared rule would otherwise impose */
 .hero__eyebrow {
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, 12px);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -134,7 +134,7 @@
 }
 .rsvp__eyebrow {
   font-family: var(--sans);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 12px);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -209,7 +209,7 @@
 }
 .give__eyebrow {
   font-family: var(--sans);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 12px);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;

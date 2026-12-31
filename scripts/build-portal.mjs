@@ -24,16 +24,44 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const and = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
 const img = (p, lazy) => `<img src="../../${PICS}${p.file}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}"${lazy ? ' loading="lazy"' : ''}>`;
 
-function head({ title, description, path, picture, css }) {
-  const full = `${esc(title)} | Institute for Christian Studies`;
+/* What a work is to a search engine. Talks and events are described as pages
+   only: portal.json has their year, and an Event needs its date. */
+const KIND = { Book: 'Book', Chapter: 'Chapter', Article: 'Article', News: 'Article', Video: 'CreativeWork', Audio: 'CreativeWork' };
+
+function head({ title, description, path, picture, work }) {
+  /* Search results cut a title near 60 characters, so a long one gets the
+     short form of our name. */
+  const long = `${title} | Institute for Christian Studies`;
+  const full = esc(long.length > 65 ? `${title} | ICS` : long);
   const url = URL_BASE + path;
   const crumbs = [['Research', 'https://www.icscanada.edu/research/'], ['Research Portal', URL_BASE]];
   if (path) crumbs.push([title, url]);
-  const data = {
-    '@context': 'https://schema.org',
+  const breadcrumb = {
     '@type': 'BreadcrumbList',
     itemListElement: crumbs.map(([name, item], n) => ({ '@type': 'ListItem', position: n + 1, name, item })),
   };
+  const page = {
+    '@type': work ? 'WebPage' : 'CollectionPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    isPartOf: { '@id': 'https://www.icscanada.edu/#website' },
+    publisher: { '@id': 'https://www.icscanada.edu/#organization' },
+    inLanguage: 'en-CA',
+  };
+  const kind = work && KIND[work.types.find((k) => KIND[k])];
+  if (kind && !work.types.includes('Event')) {
+    page.mainEntity = {
+      '@type': kind,
+      [kind === 'Article' ? 'headline' : 'name']: title,
+      ...(work.year && { datePublished: String(work.year) }),
+      /* The people named may be authors, editors or speakers. */
+      ...(work.people.length && { contributor: work.people.map((name) => ({ '@type': 'Person', name })) }),
+      ...(picture && { image: `https://www.icscanada.edu/${PICS}${picture.file}` }),
+    };
+  }
+  const data = { '@context': 'https://schema.org', '@graph': [page, breadcrumb] };
   return `<!DOCTYPE html>
 <html lang="en-CA">
 <!-- Written by scripts/build-portal.mjs from partials/portal.json. Edit those, not this page. -->
@@ -84,7 +112,7 @@ function workPage(w) {
     fact('Year', w.year),
     ...(w.people.length ? [fact('ICS people', w.people.map((p) => `<a href="./?person=${encodeURIComponent(p)}">${esc(p)}</a>`).join('<br>'))] : []),
   ].join('\n');
-  return `${head({ ...w, path: w.slug, picture: cover })}
+  return `${head({ ...w, work: w, path: w.slug, picture: cover })}
 <section class="page-hero rp-hero">
   <div class="container">
     <p class="page-hero__trail"><a href="../">Research</a> / <a href="./">Research Portal</a></p>

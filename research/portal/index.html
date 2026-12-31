@@ -18,19 +18,37 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Research",
-      "item": "https://www.icscanada.edu/research/"
+      "@type": "CollectionPage",
+      "@id": "https://www.icscanada.edu/research/portal/#webpage",
+      "url": "https://www.icscanada.edu/research/portal/",
+      "name": "Research Portal",
+      "description": "Books, articles, chapters, talks and events by ICS faculty and emeriti, to browse by kind, person or title.",
+      "isPartOf": {
+        "@id": "https://www.icscanada.edu/#website"
+      },
+      "publisher": {
+        "@id": "https://www.icscanada.edu/#organization"
+      },
+      "inLanguage": "en-CA"
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Research Portal",
-      "item": "https://www.icscanada.edu/research/portal/"
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Research",
+          "item": "https://www.icscanada.edu/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research Portal",
+          "item": "https://www.icscanada.edu/research/portal/"
+        }
+      ]
     }
   ]
 }

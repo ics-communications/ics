@@ -220,7 +220,7 @@
   to   { clip-path: inset(0 0 0 0); }
 }
 .ap-term__next-label {
-  font-size: 0.62rem;
+  font-size: max(0.62rem, 12px);
   font-weight: 700;
   letter-spacing: 0.17em;
   text-transform: uppercase;
@@ -240,7 +240,7 @@
   flex: 1 1 14rem;
 }
 .ap-term__next-rel {
-  font-size: 0.74rem;
+  font-size: max(0.74rem, 12px);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -313,7 +313,7 @@
 .ap-ev__unit {
   display: block;
   font-family: var(--sans);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 12px);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -346,7 +346,7 @@
   align-items: center;
   gap: 0.4rem;
   flex: 0 0 auto;
-  font-size: 0.64rem;
+  font-size: max(0.64rem, 12px);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -725,7 +725,7 @@
   margin-top: 1rem;
   padding: 0.55rem 1.1rem;
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, 12px);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -856,7 +856,7 @@
   background: none;
   border: 0;
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, 12px);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1048,7 +1048,7 @@
   border-top: 1px solid var(--ap-rule);
 }
 .af-facts dt {
-  font-size: 0.64rem;
+  font-size: max(0.64rem, 12px);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1080,7 +1080,7 @@
 }
 .ap-notes__title {
   font-family: var(--sans);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1189,7 +1189,7 @@
   border-top: 1.5px solid var(--ap-rule);
 }
 .af-book__total span {
-  font-size: 0.72rem;
+  font-size: max(0.72rem, 12px);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;

@@ -290,7 +290,7 @@ button:focus-visible {
 .hb-side__contents {
   display: block;
   padding: 0.45rem 1.25rem 0.7rem;
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -377,7 +377,7 @@ button:focus-visible {
 }
 .hb-side__foot a {
   padding: 0.35rem 0;
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -432,7 +432,7 @@ button:focus-visible {
 }
 .hb-res__where {
   display: block;
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 12px);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -521,7 +521,7 @@ button:focus-visible {
     cursor: pointer;
   }
   .hb-bar__label {
-    font-size: 0.72rem;
+    font-size: max(0.72rem, 12px);
     font-weight: 600;
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -830,7 +830,7 @@ a:focus-visible {
 .hb-ch__body .label {
   font-family: var(--sans);
   font-style: normal;
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -1024,7 +1024,7 @@ a:focus-visible {
 }
 .hb-ch__body .hb-notes__title {
   font-family: var(--sans);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -1088,7 +1088,7 @@ a:focus-visible {
   padding-right: 0;
 }
 .ledger thead th {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1160,7 +1160,7 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1223,7 +1223,7 @@ a:focus-visible {
 }
 .hb-contact__role {
   grid-row: span 3;
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;

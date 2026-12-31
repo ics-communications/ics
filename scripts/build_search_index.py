@@ -163,7 +163,7 @@ def short_title(page, home=False):
         return SITE_NAME
     dash = r'\s+[\u2014\u2013|-]\s+'
     title = clean(page.title)
-    title = re.sub(dash + SITE_NAME + '$', '', title)
+    title = re.sub(dash + '(' + SITE_NAME + '|ICS)$', '', title)
     title = re.sub('^' + SITE_NAME + dash, '', title)
     return title or page.h1
 

@@ -40,6 +40,15 @@ for (const file of walk(ROOT)) {
   once('title', get(/<title>([^<]+)<\/title>/));
   once('description', get(/<meta name="description" content="([^"]+)"/));
 
+  /* Search results cut a title near 60 characters and a description near 160.
+     The portal is left out: its titles are the titles of the works. */
+  if (!name.startsWith('research/portal/') && !/<meta name="robots" content="[^"]*noindex/.test(html)) {
+    const plain = (v = '') => v.replace(/&\w+;/g, '&').length;
+    const [t, d] = [plain(get(/<title>([^<]+)<\/title>/)), plain(get(/<meta name="description" content="([^"]+)"/))];
+    if (t > 75) say(`title is ${t} characters, keep it under 75`);
+    if (d < 70 || d > 165) say(`description is ${d} characters, keep it between 70 and 165`);
+  }
+
   const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
   const canonical = get(/<link rel="canonical" href="([^"]+)"/);
   if (canonical ? canonical !== url : !noindex) say(`canonical is ${canonical || 'missing'}, expected ${url}`);

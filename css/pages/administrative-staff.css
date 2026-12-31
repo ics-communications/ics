@@ -40,7 +40,7 @@
 /* overrides css/styles.css; the trailing declarations
    pin back values the shared rule would otherwise impose */
 .hero__eyebrow {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -75,8 +75,8 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
 }
-.contact-strip__item h3 {
-  font-size: 0.65rem;
+.contact-strip__item h2 {
+  font-size: max(0.65rem, 12px);
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -146,7 +146,7 @@
   margin-bottom: 0.45rem;
 }
 .staff-card__role {
-  font-size: 0.72rem;
+  font-size: max(0.72rem, 12px);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
