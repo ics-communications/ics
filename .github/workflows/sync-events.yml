@@ -1,23 +1,18 @@
-# Write the upcoming events into events.html from the Google Calendar.
-#
-# The calendar is edited in Google. This commits events.html only when the
-# list has actually changed: an event was edited, or one has passed.
-#
+# Write upcoming events from the ICS Google Calendar into the pages that list
+# them (scripts/sync-events.mjs). Commits only when something changed.
 
 name: Sync events
 
 on:
   schedule:
-    - cron: '30 * * * *'   # every hour, at half past
-  workflow_dispatch:       # "Run workflow" button, for an urgent edit
+    - cron: '15 * * * *'   # hourly, a quarter past, clear of the other syncs
+  workflow_dispatch:
   push:
     branches: [main]
-    # Re-run when the sync itself changes, so a fix takes effect at once.
     paths:
       - 'scripts/sync-events.mjs'
       - '.github/workflows/sync-events.yml'
 
-# Never let two syncs write the page at the same time.
 concurrency:
   group: sync-events
   cancel-in-progress: false
@@ -30,24 +25,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      # Fails loudly without writing if the calendar is unreachable or
-      # empty: a bad fetch must never blank the page.
-      - name: Rebuild the page from the calendar
+      - name: Write the events into the pages
         run: node scripts/sync-events.mjs
-
       - name: Commit if the events changed
         run: |
-          if git diff --quiet -- events.html; then
+          if [ -z "$(git status --porcelain)" ]; then
             echo "Events unchanged."
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add events.html
+          git add -A
           git commit -m "Sync events from Google Calendar"
+          git pull --rebase
           git push

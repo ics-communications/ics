@@ -354,14 +354,14 @@
 .player iframe { display: block; width: 100%; border: 0; }
 
 /* The month grid is too tight for a phone, where the list below it does the job. */
-/* Events as text, written by scripts/sync-events.mjs. */
-.event-month + .event-month { margin-top: 2.6rem; }
-.event-month__name { font-family: var(--serif); font-size: 1.15rem; color: var(--wine); padding-bottom: 0.7rem; border-bottom: 2px solid var(--wine); }
-.event-list { list-style: none; }
-.event { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
-.event__name { font-size: 1rem; font-weight: 600; line-height: 1.45; }
-.event p { max-width: 68ch; margin-top: 0.35rem; overflow-wrap: anywhere; }
-.event a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 0.18em; }
+/* The event cards from styles.css, at reading size and with nothing cut off. */
+.event-list > * + * { margin-top: 0; }
+.event-list .events-month-divider { position: static; margin-top: 2.2rem; padding: 0 0 0.6rem; font-family: var(--serif); font-size: 1.15rem; letter-spacing: 0; text-transform: none; color: var(--wine); background: none; border-bottom: 2px solid var(--wine); }
+.event-list .events-month-divider:first-child { margin-top: 0; }
+.event-list .event-card { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+.event-list .event-card__title { display: block; font-size: 1rem; line-height: 1.45; }
+.event-list .event-card__time, .event-list .event-card__location { font-size: 0.9rem; white-space: normal; }
+.event-list .event-card__description { display: block; max-width: 68ch; font-size: 0.95rem; line-height: 1.65; opacity: 1; overflow-wrap: anywhere; }
 
 .partner-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem 3.5rem; background: #fff; border: 1px solid var(--rule); padding: 1.8rem 2rem; }
 .partner-row + .prose { margin-top: 2rem; }

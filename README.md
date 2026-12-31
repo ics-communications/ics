@@ -40,7 +40,10 @@ Copy a simple page such as `about/privacy-policy.html`, change the title, descri
 
 ```bash
 node scripts/check-links.mjs
+node scripts/check-pages.mjs
 ```
+
+The second one checks what search engines read: a unique title and description, the page's one official address, image descriptions and structured data. The sitemap updates itself.
 
 `scripts/pending-pages.txt` lists linked pages that are still being built.
 
@@ -63,9 +66,9 @@ Both are written into the page from a Google Sheet every hour by GitHub Actions.
 - GitHub pauses scheduled workflows after 60 days without activity. Any push restarts them.
 - The column rules for both sheets are in the README of the `ics-site` repository.
 
-## Public events
+## Events
 
-`events.html` lists upcoming events from the ICS Public Events Google Calendar. `scripts/sync-events.mjs` writes them every hour (workflow `sync-events`), with the labels search engines read. Edit the calendar, not the markup between the `EVENTS` comments. Give each event a location, or Online, so it gets a label.
+`scripts/sync-events.mjs` writes upcoming events from the ICS Google Calendar into `index.html` and `events.html` every hour, between the `EVENTS` comments, with matching structured data. Edit the calendar, not that markup. Give an event a time and a location, or Online, so search engines can list it.
 
 ## Kept in step by hand
 

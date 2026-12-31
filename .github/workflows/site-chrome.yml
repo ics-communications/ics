@@ -1,6 +1,6 @@
 # Keep every page's shared header, footer and head tags in step with partials/.
 #
-# On a pull request it only checks that no internal link is broken. On main it
+# On a pull request it only runs the checks. On main it
 # also restamps the pages and commits the result if anything was out of date,
 # so branches that merge in any order end up with the same header.
 
@@ -33,6 +33,8 @@ jobs:
           node scripts/build-chrome.mjs
       - name: Check internal links
         run: node scripts/check-links.mjs
+      - name: Check titles, descriptions, addresses and structured data
+        run: node scripts/check-pages.mjs
       - name: Commit if anything changed
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
