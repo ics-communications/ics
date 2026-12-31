@@ -10,9 +10,8 @@
 
    Rendering happens HERE, not in the browser, on purpose: the page ships
    with every term already in the markup, so it reads correctly with no
-   JavaScript and never shows a spinner or a blank frame inside the
-   Google Sites embed. js/calendar.js only reorders what is already there
-   — pinning the current term to the top and folding finished ones away —
+   JavaScript and never shows a spinner. js/calendar.js only reorders what is already there
+, pinning the current term to the top and folding finished ones away, 
    because "which term is current" depends on the visitor's date, not on
    when this script last ran.
 
@@ -28,7 +27,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const PAGE = join(ROOT, 'academics', 'academic-calendar.html');
 
-/* The sheet: "ICS Academic Calendar — Website Source".
+/* The sheet: "ICS Academic Calendar, Website Source".
    Must be shared as "Anyone with the link → Viewer" for this to fetch. */
 const SHEET_ID = process.env.CALENDAR_SHEET_ID
   || '1BR2WXXlbwq70yQtxFauU3YVkWI6oVpue1ViuBMsB4qc';
@@ -224,12 +223,11 @@ function renderEvent(e, termStart) {
      date; the title attribute spells it out for anyone who does not know
      the convention, and the visually-hidden span for screen readers. */
   const mark = e.tentative
-    ? ' <abbr class="cal-ev__tentative" title="Tentative — this date may change">*</abbr>'
+    ? ' <abbr class="cal-ev__tentative" title="Tentative: this date may change">*</abbr>'
     : '';
 
-  /* target="_blank" is written into the markup, not left to extlinks.js:
-     inside the Google Sites embed it's the only navigation that works, and
-     it must work without JavaScript too. */
+  /* target="_blank" is written into the markup, not left to js/site.js,
+     so it works without JavaScript too. */
   const title = e.link
     ? `<a class="cal-ev__link" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.title)}</a>`
     : esc(e.title);
@@ -292,7 +290,7 @@ function render(terms) {
   const stamp = new Date().toISOString().slice(0, 10);
   return [
     `  <!-- Generated from the Google Sheet by scripts/sync-calendar.mjs on ${stamp}.`,
-    `       Edit the sheet, not this markup — anything between the CALENDAR markers`,
+    `       Edit the sheet, not this markup. Anything between the CALENDAR markers`,
     `       is replaced on the next sync. -->`,
     renderJump(terms),
     `  <div class="container cal-terms">`,
@@ -347,7 +345,7 @@ async function main() {
   }
 
   /* The calendar goes blank the day after its last term ends. Warn while
-     there is still time to add one — this shows up in the Actions log and
+     there is still time to add one, this shows up in the Actions log and
      in the workflow's run summary. */
   const RUNWAY_DAYS = 90;
   const last = terms[terms.length - 1];
@@ -363,7 +361,7 @@ async function main() {
     );
   } else if (daysLeft < RUNWAY_DAYS) {
     console.warn(
-      `::warning::The calendar runs out in ${daysLeft} days — ${last.code} ` +
+      `::warning::The calendar runs out in ${daysLeft} days: ${last.code} ` +
       `ends ${last.end} and no later term is in the sheet. Add the next one.`
     );
   }
@@ -380,7 +378,7 @@ async function main() {
     + page.slice(b);
 
   if (next === page) {
-    console.log(`No change — ${terms.length} terms, ${records.length} events.`);
+    console.log(`No change: ${terms.length} terms, ${records.length} events.`);
     return;
   }
 

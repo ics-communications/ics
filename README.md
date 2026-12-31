@@ -1,1 +1,74 @@
 # ics
+
+The interim website of the Institute for Christian Studies, www.icscanada.edu, moved from Google Sites. Plain HTML, CSS and JavaScript for GitHub Pages. It is a facelift: the menu and the page addresses are the ones the old site had.
+
+## Layout
+
+```
+index.html                 landing page
+about/ academics/ admissions/ research/   one file per page, at its old address
+partials/                  the one source for the header, menu, footer and head tags
+  menu.json                the whole menu, used for the desktop bar and the phone menu
+css/styles.css             shared design system: fonts, colours, buttons, footer, forms
+css/header.css             the header
+css/pages/<name>.css       what one page needs beyond the shared rules
+js/site.js                 menus, and which links open a new tab
+assets/                    fonts, images, logos, documents
+forwards.json              old addresses that forward somewhere else
+scripts/                   see below
+DESIGN.md, PRODUCT.md      the design rules
+```
+
+## Addresses and links
+
+- `about/our-story.html` is served at `/about/our-story`. A page that has pages under it is a folder with an `index.html`, such as `research/index.html`.
+- Links inside the site are relative and leave out `.html`: `../about/our-story`, `../research/`. They then work on a preview path (`/ics/`) and at the domain root. Never start one with `/`.
+
+## Changing the header, menu or footer
+
+Edit the file in `partials/`, then run:
+
+```bash
+node scripts/build-chrome.mjs
+```
+
+It rewrites the part of every page between the `site:head`, `site:header` and `site:footer` comments, marks the current page in the menu, and updates `sitemap.xml`. Don't edit between those comments by hand. The "Site header and links" workflow does the same on `main`.
+
+## Adding a page
+
+Copy a simple page such as `about/privacy-policy.html`, change the title, description, canonical and content, then run `build-chrome.mjs` and:
+
+```bash
+node scripts/check-links.mjs
+```
+
+`scripts/pending-pages.txt` lists linked pages that are still being built.
+
+To forward an old address, add it to `forwards.json` and run `node scripts/build-forwards.mjs`.
+
+To preview locally: `npx http-server -c-1`.
+
+## Academic calendar and course timetable
+
+Both are written into the page from a Google Sheet every hour by GitHub Actions. Edit the sheet, not the markup between the `CALENDAR` or `TIMETABLE` comments.
+
+| Page | Sheet | Script and workflow |
+| --- | --- | --- |
+| `academics/academic-calendar.html` | [Academic Calendar source](https://docs.google.com/spreadsheets/d/1BR2WXXlbwq70yQtxFauU3YVkWI6oVpue1ViuBMsB4qc/edit) | `sync-calendar` |
+| `academics/course-timetable.html` | [Course Timetable source](https://docs.google.com/spreadsheets/d/1s4ynrR9GklFt0i5OvngqyonJIJ5QLgouP9eCkaojbjU/edit) | `sync-timetable` |
+
+- For an urgent change, open Actions, pick the workflow, and choose Run workflow.
+- Each sheet must stay shared as "Anyone with the link, Viewer", and its header row must not change. If a fetch fails, the last good page stays.
+- Keep GitHub Pages on "Deploy from a branch". Commits made by these workflows do not start a custom deploy workflow.
+- GitHub pauses scheduled workflows after 60 days without activity. Any push restarts them.
+- The column rules for both sheets are in the README of the `ics-site` repository.
+
+## Kept in step by hand
+
+- `admissions/junior-member-handbook.html` is generated in `ics-site` (`scripts/build-handbook.py`) from the Registrar's Word file. After a rebuild there, bring its `HANDBOOK` section and the PDF here.
+- `js/application.js` is a copy of the application script in the `philosophy` repository. The form takes real PayPal payments, so change both together.
+- Reference request emails link to the `ics-site` copy of the reference page. That address is set in the Apps Script.
+
+## Going live
+
+There is no `CNAME` file, so publishing this repository does not touch www.icscanada.edu.
