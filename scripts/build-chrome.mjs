@@ -1,0 +1,140 @@
+/* Stamp the shared head tags, header and footer into every page, and write
+   sitemap.xml.
+
+     node scripts/build-chrome.mjs           rewrite the pages
+     node scripts/build-chrome.mjs --check   change nothing, fail if any page
+                                             is out of date
+
+   Sources: partials/head.html, header.html, footer.html and menu.json.
+   Each page carries marker pairs, and only what sits between them changes:
+
+     <!-- site:head --> ... <!-- /site:head -->
+     <!-- site:header --> ... <!-- /site:header -->
+     <!-- site:footer --> ... <!-- /site:footer -->
+
+   Every link is written relative to the page, so the site works both on a
+   preview path such as /ics/ and at the root of the domain. */
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, dirname, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = 'https://www.icscanada.edu/';
+const SKIP = new Set(['.git', '.github', 'node_modules', 'partials', 'templates', 'scripts', 'assets', 'css', 'js']);
+const check = process.argv.includes('--check');
+
+const partial = (name) => readFileSync(join(ROOT, 'partials', name), 'utf8').trimEnd();
+const HEAD = partial('head.html');
+const HEADER = partial('header.html');
+const FOOTER = partial('footer.html');
+const MENU = JSON.parse(partial('menu.json'));
+
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+function pages(dir = ROOT) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    if (e.isDirectory()) return SKIP.has(e.name) ? [] : pages(join(dir, e.name));
+    return e.name.endsWith('.html') ? [join(dir, e.name)] : [];
+  }).sort();
+}
+
+/* about/our-story.html is served at /about/our-story, and
+   research/index.html at /research/. */
+function routeOf(file) {
+  const rel = relative(ROOT, file).split(sep).join('/');
+  return '/' + rel.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+}
+
+const isLocal = (href) => href && href.startsWith('/');
+
+/* The section a page belongs to: the menu group that lists it, else the
+   group whose landing page shares its first folder. */
+function sectionOf(route) {
+  if (route === '/') return MENU.find((m) => m.href === '/');
+  return MENU.find((m) => m.href === route || (m.items || []).some((i) => i.href === route))
+    || MENU.find((m) => isLocal(m.href) && m.href !== '/' && route.startsWith(m.href));
+}
+
+function menus(route, root) {
+  const section = sectionOf(route);
+  const url = (href) => (isLocal(href) ? (root + href.slice(1)) || './' : href);
+  const link = (item, cls) => {
+    const current = item.href === route ? ' aria-current="page"' : '';
+    return `<a class="${cls}" href="${esc(url(item.href))}"${current}>${esc(item.label)}</a>`;
+  };
+
+  const desktop = MENU.map((m, n) => {
+    const id = `nav-${n + 1}`;
+    const active = m === section ? ' ics-nav__item--active' : '';
+    if (!m.items) return `        <li class="ics-nav__item${active}">${link(m, 'ics-nav__link')}</li>`;
+    const caret = '<span class="ics-nav__caret" aria-hidden="true"></span>';
+    const top = m.href
+      ? `${link(m, 'ics-nav__link')}<button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="${id}" aria-label="${esc(m.label)} submenu">${caret}</button>`
+      : `<button class="ics-nav__link ics-nav__toggle" type="button" aria-expanded="false" aria-controls="${id}">${esc(m.label)}${caret}</button>`;
+    const items = m.items.map((i) => `            <li>${link(i, 'ics-dropdown__link')}</li>`).join('\n');
+    return `        <li class="ics-nav__item${active}">${top}\n          <ul class="ics-dropdown" id="${id}">\n${items}\n          </ul>\n        </li>`;
+  }).join('\n');
+
+  const mobile = MENU.map((m) => {
+    if (!m.items) return `    ${link(m, 'ics-mobile-menu__link')}`;
+    /* The section's own page comes first, unless the list already has it. */
+    const own = m.href && !m.items.some((i) => i.href === m.href) ? [m] : [];
+    const items = [...own, ...m.items].map((i) => `      ${link(i, 'ics-mobile-menu__sublink')}`).join('\n');
+    return `    <details class="ics-mobile-menu__group"${m === section ? ' open' : ''}>\n      <summary class="ics-mobile-menu__link">${esc(m.label)}<span class="ics-nav__caret" aria-hidden="true"></span></summary>\n${items}\n    </details>`;
+  }).join('\n');
+
+  return { desktop, mobile };
+}
+
+function fill(html, name, content) {
+  const re = new RegExp(`(<!-- site:${name} -->)[\\s\\S]*?(<!-- /site:${name} -->)`);
+  return html.replace(re, (_, a, b) => `${a}\n${content}\n${b}`);
+}
+
+const year = String(new Date().getFullYear());
+const stale = [];
+const urls = [];
+
+function write(file, next) {
+  if (existsSync(file) && readFileSync(file, 'utf8') === next) return;
+  stale.push(relative(ROOT, file));
+  if (!check) writeFileSync(file, next);
+}
+
+for (const file of pages()) {
+  const html = readFileSync(file, 'utf8');
+  const route = routeOf(file);
+  /* 404.html is shown at any depth, so it sets its own <base>. */
+  const depth = relative(ROOT, file).split(sep).length - 1;
+  const root = '../'.repeat(depth);
+  const menu = menus(route, root);
+  /* A stamped year is kept until the page changes for another reason, so a
+     new year alone never fails the check. */
+  const kept = html.match(/&copy; (\d{4}) Institute/);
+  const put = (t) => t
+    .replaceAll('{{menu-desktop}}', () => menu.desktop)
+    .replaceAll('{{menu-mobile}}', () => menu.mobile)
+    .replaceAll('{{home}}', root || './')
+    .replaceAll('{{root}}', root)
+    .replaceAll('{{year}}', check && kept ? kept[1] : year);
+
+  let next = fill(html, 'head', put(HEAD));
+  next = fill(next, 'header', put(HEADER));
+  next = fill(next, 'footer', put(FOOTER));
+  if (next !== html) write(file, next);
+
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
+  const hidden = /<meta name="robots" content="[^"]*noindex/.test(html);
+  if (canonical && canonical[1].startsWith(SITE) && !hidden) urls.push(canonical[1]);
+}
+
+write(join(ROOT, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  + [...new Set(urls)].sort().map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n')
+  + '\n</urlset>\n');
+
+if (check && stale.length) {
+  console.error(`Out of date, run "node scripts/build-chrome.mjs":\n  ${stale.join('\n  ')}`);
+  process.exit(1);
+}
+console.log(stale.length ? `Updated ${stale.length} file(s).` : 'Everything is up to date.');

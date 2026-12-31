@@ -1,0 +1,823 @@
+/* ============================================================
+   course-timetable
+   Page-specific styles. Loaded AFTER css/styles.css, which
+   supplies the shared design system (tokens, buttons, hero,
+   footer). Only rules that differ from the shared sheet live
+   here.
+
+   The page is the registrar's weekly timetable, kept as a
+   timetable: time slots down the left, weekdays across, one
+   course to a square — title, code, instructor and nothing
+   else. Everything a reader might want beyond that (the
+   description, the reading list, the syllabus, how to
+   register) lives on the course catalogue, and every title
+   here is a link to its entry there.
+
+   Sibling of academic-calendar.css: same hero, same sticky
+   term rail, same lift on the term actually running, same
+   past-terms archive. What the calendar sets as a ruled
+   ledger, this sets as a ruled grid.
+   ============================================================ */
+
+:root {
+  /* Dimmed-but-legible. Two duties, one tone: secondary text
+     (codes, instructors, counts) and the whole of a term that
+     has finished. The shared sheet's --text-muted lands at
+     3.9:1 on --cream, under the 4.5 floor. This sits at 5.6. */
+  --tt-quiet: #6B655F;
+
+  /* Hairlines. Heavier than --border-light, which disappears
+     when it has to carry a whole ruled grid. */
+  --tt-rule: rgba(155, 13, 36, 0.13);
+  --tt-rule-soft: rgba(155, 13, 36, 0.07);
+}
+
+/* Reachable by a screen reader, invisible on screen. Used for
+   the table captions, which name each grid without repeating
+   the heading directly above it. */
+.tt-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------- hero */
+/* overrides css/styles.css; the trailing declarations
+   pin back values the shared rule would otherwise impose */
+.hero {
+  background: var(--wine-deep);
+  color: var(--cream);
+  position: relative;
+  padding: 4.5rem 0 4rem;
+  overflow: hidden;
+  align-items: initial;
+  display: block;
+  min-height: initial;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 90%, rgba(168,90,50,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 10%, rgba(190,11,40,0.18) 0%, transparent 55%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light) 40%, transparent 80%);
+}
+.hero .container {
+  position: relative;
+}
+/* overrides css/styles.css; the trailing declarations
+   pin back values the shared rule would otherwise impose */
+.hero__eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 1rem;
+  font-family: inherit;
+  opacity: initial;
+}
+/* overrides css/styles.css */
+.hero__title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--cream);
+  margin-bottom: 1.2rem;
+}
+.hero__sub {
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-on-dark);
+  max-width: 640px;
+}
+
+/* ------------------------------------------------------ section */
+.timetable {
+  background: var(--cream);
+  padding: 0 0 5rem;
+}
+
+.inline-link {
+  color: var(--accent-muted);
+  border-bottom: 1px solid rgba(168,90,50,0.25);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.inline-link:hover {
+  color: var(--wine);
+  border-color: var(--wine);
+}
+
+/* --------------------------------------------------- filter bar */
+/* Ships with `hidden` in the markup and is revealed by
+   js/timetable.js. With no JavaScript every course is already
+   visible — which is the answer this control would have given — so
+   showing a dead control would be worse than showing none.
+
+   Sits below the hero rather than in the sticky rail: it is a
+   set-once choice, and two stacked sticky bars cost more of a phone
+   screen than the grid can spare. */
+.tt-filter {
+  background: var(--cream);
+  border-bottom: 1px solid var(--tt-rule-soft);
+  padding: 1.5rem 0 1.4rem;
+}
+.tt-filter__label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--accent-muted);
+  margin-bottom: 0.85rem;
+}
+.tt-filter__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tt-filter__chip {
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-body);
+  background: transparent;
+  border: 1px solid var(--tt-rule);
+  padding: 0.55rem 0.95rem;
+  min-height: 40px;
+  cursor: pointer;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+              background-color 0.25s var(--ease);
+}
+.tt-filter__chip:hover {
+  color: var(--wine);
+  border-color: var(--wine);
+}
+.tt-filter__chip.is-on {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--cream);
+}
+.tt-filter__status {
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--tt-quiet);
+  margin-top: 0.85rem;
+  min-height: 1.25rem;
+}
+/* Written in by js/timetable.js beside the count. A button, because it
+   acts on the page rather than going anywhere — but set as the sentence
+   it sits in, not as another chip. */
+.tt-filter__clear {
+  font: inherit;
+  color: var(--accent-muted);
+  font-weight: 600;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(168,90,50,0.3);
+  padding: 0;
+  cursor: pointer;
+}
+.tt-filter__clear:hover {
+  color: var(--wine);
+  border-color: var(--wine);
+}
+
+/* --------------------------------------------------- term rail */
+/* Sticky so the reader never loses the way back to another term while
+   scrolling a long one. Solid rather than blurred: it has to stay legible
+   over the grid passing underneath. Sits outside .container and carries
+   its own, so the bar spans the viewport without a negative-margin bleed
+   that would need re-tuning at every breakpoint. */
+.tt-jump {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--cream-warm);
+  border-bottom: 1px solid var(--tt-rule);
+}
+.tt-jump__list {
+  list-style: none;
+  display: flex;
+  gap: 1.9rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 0 0.05rem;
+}
+.tt-jump__list::-webkit-scrollbar { display: none; }
+
+.tt-jump__list a {
+  display: block;
+  white-space: nowrap;
+  padding: 1.05rem 0 0.95rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--tt-quiet);
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.tt-jump__list a:hover {
+  color: var(--wine);
+}
+.tt-jump__list a.is-current {
+  color: var(--wine);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------------------------------------------------------- term */
+.tt-terms {
+  padding-top: 3.5rem;
+}
+
+.tt-term {
+  margin-bottom: 4.5rem;
+}
+.tt-term:last-of-type {
+  margin-bottom: 0;
+}
+
+.tt-term__head {
+  padding-bottom: 1.4rem;
+  border-bottom: 2px solid var(--wine);
+  margin-bottom: 2rem;
+}
+.tt-term__code {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-muted);
+  margin-bottom: 0.5rem;
+}
+.tt-term__name {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  font-weight: 700;
+  color: var(--wine);
+  line-height: 1.2;
+}
+.tt-term__range {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--tt-quiet);
+  margin-top: 0.4rem;
+}
+
+/* The status badge is written in by js/timetable.js, so it is only
+   ever present when the page knows the reader's date. */
+.tt-term__status {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  margin-bottom: 0.9rem;
+  color: #fff;
+  background: var(--tt-quiet);
+}
+.tt-term__status--current  { background: var(--wine); }
+.tt-term__status--next     { background: var(--accent-deep); }
+.tt-term__status--upcoming { background: var(--teal-deep); }
+.tt-term__status--past     { background: var(--tt-quiet); }
+
+/* The one surface lifted off the page ground: the term actually
+   running. Uses the site's card idiom — hairline box, 3px accent
+   rule along the top — so it reads as part of the same family as
+   the calendar's current term. */
+.tt-term--current {
+  background: var(--cream-warm);
+  border: 1px solid var(--tt-rule-soft);
+  border-top: 3px solid var(--accent);
+  padding: 2.4rem 2.2rem 2.2rem;
+  box-shadow: 0 14px 40px rgba(155, 13, 36, 0.06);
+}
+
+/* ---------------------------------------------------------- grid */
+/* A timetable is a table, and it is marked up as one: the day is a
+   column header, the slot is a row header, so a screen reader can
+   say "Wednesday, 18:00 – 21:00" on any square. Below about 46rem
+   it scrolls sideways inside its own box rather than crushing five
+   columns of course titles into a phone — the page itself never
+   scrolls horizontally. */
+.tt-grid__scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  /* Shadows that appear only when there is something past the edge:
+     the two fixed layers sit under the two scrolling ones, so an
+     un-scrollable table shows neither. */
+  background:
+    linear-gradient(to right, var(--cream) 30%, rgba(253,251,247,0)) left center,
+    linear-gradient(to left, var(--cream) 30%, rgba(253,251,247,0)) right center,
+    radial-gradient(farthest-side at 0 50%, rgba(155,13,36,0.2), rgba(155,13,36,0)) left center,
+    radial-gradient(farthest-side at 100% 50%, rgba(155,13,36,0.2), rgba(155,13,36,0)) right center;
+  background-repeat: no-repeat;
+  background-size: 2.5rem 100%, 2.5rem 100%, 1rem 100%, 1rem 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+.tt-term--current .tt-grid__scroll {
+  background-image:
+    linear-gradient(to right, var(--cream-warm) 30%, rgba(249,245,237,0)),
+    linear-gradient(to left, var(--cream-warm) 30%, rgba(249,245,237,0)),
+    radial-gradient(farthest-side at 0 50%, rgba(155,13,36,0.2), rgba(155,13,36,0)),
+    radial-gradient(farthest-side at 100% 50%, rgba(155,13,36,0.2), rgba(155,13,36,0));
+}
+
+.tt-grid {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.tt-grid thead th {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-muted);
+  text-align: left;
+  vertical-align: bottom;
+  padding: 0 0 0.75rem 1.2rem;
+  border-bottom: 1px solid var(--wine);
+}
+/* More specific than the thead rule above, so the corner can be quieter
+   than the day names without reaching for !important. */
+.tt-grid thead th.tt-grid__corner {
+  width: 9rem;
+  padding-left: 0;
+  color: var(--tt-quiet);
+}
+
+/* The slot, set like the calendar's date column: serif, tabular,
+   standing in the margin — and pinned to the left edge, so scrolling
+   sideways on a phone never leaves a square without a time on it. */
+.tt-grid__time {
+  font-family: var(--serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--wine);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+  padding: 1.25rem 1.2rem 1.4rem 0;
+  border-top: 1px solid var(--tt-rule);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--cream);
+}
+.tt-grid thead th.tt-grid__corner {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--cream);
+}
+.tt-term--current .tt-grid__time,
+.tt-term--current .tt-grid thead th.tt-grid__corner {
+  background: var(--cream-warm);
+}
+
+.tt-grid td {
+  vertical-align: top;
+  padding: 1.25rem 1.2rem 1.4rem;
+  border-top: 1px solid var(--tt-rule);
+  border-left: 1px solid var(--tt-rule-soft);
+}
+/* The header already draws the line above the first row. */
+.tt-grid tbody tr:first-child > * {
+  border-top: none;
+}
+.tt-grid tbody tr:last-child > * {
+  border-bottom: 1px solid var(--tt-rule);
+}
+
+/* ---------------------------------------------------------- cell */
+/* Title, code, instructor. Everything else about the course is one
+   click away, which is what the title is for. */
+.tt-cell + .tt-cell {
+  margin-top: 1.3rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--tt-rule-soft);
+}
+
+.tt-cell__title {
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-dark);
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.tt-cell__title:hover {
+  color: var(--wine);
+  border-bottom-color: var(--accent);
+}
+/* Keeps "(CSTC 2)" off a line of its own at the end of a long title. */
+.tt-cell__area {
+  white-space: nowrap;
+}
+.tt-cell__code {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.45rem;
+}
+.tt-cell__who {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--tt-quiet);
+  margin-top: 0.15rem;
+}
+
+.tt-cell[hidden] {
+  display: none;
+}
+
+/* ------------------------------------------------- off the grid */
+/* Blended, intensive and asynchronous courses have no square. Rather
+   than inventing one, they are listed under the grid in the same
+   left-is-when, right-is-what shape, which is how the registrar's own
+   timetable documents handle them. */
+.tt-off {
+  margin-top: 2.8rem;
+}
+.tt-off__title {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-muted);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--wine);
+}
+.tt-off__list {
+  list-style: none;
+}
+.tt-off__item {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: 0 2rem;
+  padding: 1.25rem 0 1.4rem;
+  border-top: 1px solid var(--tt-rule);
+}
+.tt-off__item:first-child {
+  border-top: none;
+}
+.tt-off__list > .tt-off__item:last-child {
+  border-bottom: 1px solid var(--tt-rule);
+}
+.tt-off__item[hidden] {
+  display: none;
+}
+.tt-off__format {
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--wine);
+}
+.tt-off__sched {
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--tt-quiet);
+  margin-top: 0.3rem;
+}
+
+/* ---------------------------------------------------- empty state */
+/* Two of them. This one is written in by js/timetable.js when every
+   term in the sheet has finished; the filter's own is below. Sized
+   and ruled like a term header so the page still has a shape, rather
+   than collapsing to a bare archive toggle. */
+.tt-empty {
+  border-top: 3px solid var(--accent);
+  background: var(--cream-warm);
+  padding: 2.4rem 2.2rem 2.2rem;
+  max-width: 62ch;
+}
+.tt-empty__title {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.8vw, 1.7rem);
+  font-weight: 700;
+  color: var(--wine);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+.tt-empty__body {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--text-body);
+  margin-bottom: 0.7rem;
+}
+.tt-empty__body:last-child {
+  margin-bottom: 0;
+}
+
+/* A term every one of whose courses the filter has hidden. Stated on
+   the term rather than silently leaving a heading with nothing under
+   it. */
+.tt-term__none {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--tt-quiet);
+  font-style: italic;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--tt-rule-soft);
+}
+
+/* -------------------------------------------------------- archive */
+.tt-archive {
+  margin-top: 4rem;
+  border-top: 1px solid var(--tt-rule);
+  padding-top: 2rem;
+}
+.tt-archive__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent-muted);
+  padding: 0.7rem 0;
+  min-height: 44px;
+  transition: color 0.3s var(--ease);
+}
+.tt-archive__toggle::-webkit-details-marker { display: none; }
+.tt-archive__hide,
+.tt-archive__box[open] .tt-archive__show { display: none; }
+.tt-archive__box[open] .tt-archive__hide { display: inline; }
+.tt-archive__toggle::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.3s var(--ease);
+}
+.tt-archive__box[open] .tt-archive__toggle::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+.tt-archive__toggle:hover {
+  color: var(--wine);
+}
+.tt-archive__body {
+  padding-top: 1.5rem;
+}
+.tt-term--past {
+  margin-bottom: 3.5rem;
+}
+.tt-term--past .tt-term__name,
+.tt-term--past .tt-term__code,
+.tt-term--past .tt-grid__time,
+.tt-term--past .tt-cell__title,
+.tt-term--past .tt-off__format {
+  color: var(--tt-quiet);
+}
+.tt-term--past .tt-term__head,
+.tt-term--past .tt-grid thead th,
+.tt-term--past .tt-off__title {
+  border-bottom-color: var(--tt-rule);
+}
+
+/* ---------------------------------------------------------- notes */
+.tt-notes {
+  margin-top: 4rem;
+  border-top: 1px solid var(--tt-rule);
+  padding-top: 2rem;
+  max-width: 72ch;
+}
+.tt-notes__title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-muted);
+  margin-bottom: 1rem;
+  font-family: var(--sans);
+}
+.tt-notes__list {
+  list-style: none;
+}
+.tt-notes__list li {
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: var(--text-body);
+  padding-left: 1.1rem;
+  position: relative;
+  margin-bottom: 0.7rem;
+}
+.tt-notes__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.tt-notes__list li:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------- motion */
+/* The page's one authored moment. Filtering is the only thing here that
+   happens because the reader did something, so it is the only thing that
+   moves: the courses that survive wipe back down out of their slot rule,
+   a hair apart, so it reads as the grid re-setting rather than as squares
+   blinking. */
+@keyframes tt-settle {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+.tt-cell.is-settling,
+.tt-off__item.is-settling {
+  animation: tt-settle 0.42s var(--ease) both;
+  animation-delay: calc(var(--tt-i, 0) * 45ms);
+}
+
+/* ------------------------------------------------------ focus ring */
+.tt-jump__list a:focus-visible,
+.tt-filter__chip:focus-visible,
+.tt-filter__clear:focus-visible,
+.tt-archive__toggle:focus-visible,
+.tt-cell__title:focus-visible,
+.tt-notes a:focus-visible,
+.tt-empty a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ----------------------------------------------------- responsive */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 3rem 0 2.5rem;
+  }
+  .timetable {
+    padding-bottom: 3.5rem;
+  }
+  .tt-terms {
+    padding-top: 2.5rem;
+  }
+  .tt-term {
+    margin-bottom: 3.5rem;
+  }
+  .tt-term--current {
+    padding: 1.8rem 1.5rem 1.6rem;
+  }
+  .tt-off__item {
+    grid-template-columns: 13rem 1fr;
+    gap: 0 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .tt-term--current,
+  .tt-empty {
+    padding: 1.5rem 1rem 1.3rem;
+  }
+  .tt-grid__corner {
+    width: 7rem;
+  }
+  .tt-grid__time,
+  .tt-grid td {
+    padding-top: 1rem;
+    padding-bottom: 1.1rem;
+  }
+  /* The when-beside-the-what column costs more than it gives at this
+     width: the schedule becomes a line above its own course. */
+  .tt-off__item {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .tt-off__what {
+    margin-top: 0.55rem;
+  }
+  .tt-notes {
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tt-jump__list {
+    gap: 1.3rem;
+  }
+  .tt-filter {
+    padding: 1.2rem 0 1.1rem;
+  }
+  .tt-grid {
+    min-width: 40rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tt-cell.is-settling,
+  .tt-off__item.is-settling {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------- print */
+/* Students and the registrar print these. Nothing sticks, nothing
+   scrolls sideways, and a slot does not break across two sheets. */
+@media print {
+  .hero,
+  .tt-jump,
+  .tt-filter,
+  .site-footer {
+    display: none !important;
+  }
+  .timetable {
+    padding: 0;
+    background: #fff;
+  }
+  /* js/timetable.js leaves the past-terms archive closed for a print,
+     so a printout is the terms the reader actually has open. An open
+     disclosure's toggle is a dead control on paper. */
+  .tt-archive__box[open] .tt-archive__toggle {
+    display: none !important;
+  }
+  .tt-term--current {
+    background: #fff;
+    box-shadow: none;
+    border: none;
+    border-top: 2px solid #000;
+    padding: 0;
+    padding-top: 1rem;
+  }
+  .tt-grid__scroll {
+    overflow-x: visible;
+    background: none;
+  }
+  .tt-grid {
+    min-width: 0;
+  }
+  .tt-grid tbody tr,
+  .tt-off__item,
+  .tt-term__head {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .tt-grid thead {
+    display: table-header-group;
+  }
+  .tt-term--past .tt-cell__title,
+  .tt-term--past .tt-term__name,
+  .tt-term--past .tt-grid__time {
+    color: #000;
+  }
+  /* Printing each square's own catalogue URL was tried and dropped: a
+     hundred-character link under a three-line title swamped the grid, and
+     nobody is going to type a random anchor off paper anyway. One line per
+     term, naming the site, is the useful version. */
+  .tt-term__head::after {
+    content: 'Full descriptions, reading lists and syllabi: courses.icscanada.edu';
+    display: block;
+    margin-top: 0.8rem;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    color: #444;
+  }
+}
