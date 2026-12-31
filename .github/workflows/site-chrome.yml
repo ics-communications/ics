@@ -1,0 +1,48 @@
+# Keep every page's shared header, footer and head tags in step with partials/.
+#
+# On a pull request it only checks that no internal link is broken. On main it
+# also restamps the pages and commits the result if anything was out of date,
+# so branches that merge in any order end up with the same header.
+
+name: Site header and links
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-chrome-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Stamp the header, footer and forwarding pages
+        run: |
+          node scripts/build-forwards.mjs
+          node scripts/build-chrome.mjs
+      - name: Check internal links
+        run: node scripts/check-links.mjs
+      - name: Commit if anything changed
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Every page is up to date."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update shared header and footer"
+          git pull --rebase
+          git push
