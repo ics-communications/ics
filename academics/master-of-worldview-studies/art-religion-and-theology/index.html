@@ -78,6 +78,8 @@
 <link rel="stylesheet" href="../../../css/header.css">
 <script src="../../../js/site.js" defer></script>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<link rel="stylesheet" href="../../../css/search.css">
+<script src="../../../js/search.js" defer></script>
 <!-- /site:head -->
 <link rel="stylesheet" href="../../../css/content.css">
 <link rel="stylesheet" href="../../../css/pages/off-menu.css">
@@ -164,7 +166,7 @@
       </ul>
     </nav>
     <div class="ics-header__actions">
-      <!-- search slot: desktop and phone header bar -->
+      <a class="site-search-open" href="../../../search/" data-site-search>Search</a>
       <a class="ics-nav__link ics-nav__link--donate" href="https://donate.icscanada.edu/">Donate</a>
       <button class="ics-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
@@ -173,7 +175,7 @@
 <div class="ics-mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
   <button class="ics-mobile-menu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
   <nav aria-label="Menu">
-    <!-- search slot: mobile menu -->
+    <a class="ics-mobile-menu__link site-search-open" href="../../../search/" data-site-search>Search</a>
     <details class="ics-mobile-menu__group">
       <summary class="ics-mobile-menu__link">Home<span class="ics-nav__caret" aria-hidden="true"></span></summary>
       <a class="ics-mobile-menu__sublink" href="../../../">Home</a>
