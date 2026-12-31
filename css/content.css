@@ -498,15 +498,15 @@ ul + .program-nav__label { margin-top: 1.4rem; }
 .program-nav__out { margin-left: 0.35rem; font-size: 0.85em; color: var(--accent); }
 
 /* Faculty: a portrait beside each name. */
-.people { list-style: none; }
-.people li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); column-gap: 1.3rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
-.people li:first-child { padding-top: 0; }
-.people li:last-child { border-bottom: 0; }
-.people img { width: 5rem; height: 5rem; object-fit: cover; border-radius: 50%; }
-.people h3 { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; line-height: 1.35; color: var(--text-dark); }
-.people h3 a { display: inline-block; padding: 0.3rem 0; color: var(--wine); text-decoration: underline; text-decoration-color: var(--accent-pale); text-underline-offset: 0.2em; }
-.people h3 a:hover { text-decoration-color: var(--accent); }
-.people p { line-height: 1.6; color: var(--text-body); }
+.faculty-list { list-style: none; }
+.faculty-list li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); column-gap: 1.3rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.faculty-list li:first-child { padding-top: 0; }
+.faculty-list li:last-child { border-bottom: 0; }
+.faculty-list img { width: 5rem; height: 5rem; object-fit: cover; border-radius: 50%; }
+.faculty-list h3 { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; line-height: 1.35; color: var(--text-dark); }
+.faculty-list h3 a { display: inline-block; padding: 0.3rem 0; color: var(--wine); text-decoration: underline; text-decoration-color: var(--accent-pale); text-underline-offset: 0.2em; }
+.faculty-list h3 a:hover { text-decoration-color: var(--accent); }
+.faculty-list p { line-height: 1.6; color: var(--text-body); }
 
 /* The facts a prospective student asks for first. */
 .glance { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
