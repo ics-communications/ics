@@ -45,7 +45,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent-light);
+  color: var(--accent-on-wine);
   margin-bottom: 1rem;
   font-family: inherit;
   opacity: initial;
@@ -250,7 +250,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent-light);
+  color: var(--accent-on-wine);
   text-align: center;
   margin-bottom: 1rem;
 }

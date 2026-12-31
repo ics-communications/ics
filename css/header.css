@@ -44,7 +44,7 @@
 .ics-header__logo-img  { height: 53px; width: auto; display: block; }
 
 /* Eleven menu items do not fit beside the logo, so the menu takes its own
-   row under it. From 1760px there is room for one row, as on Perspective. */
+   row under it. From 1800px there is room for one row, as on Perspective. */
 .ics-header__nav { order: 3; flex: 0 0 100%; }
 .ics-header__actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
 .ics-nav { display: flex; align-items: center; justify-content: space-between; list-style: none; margin: 8px -10px 0; }
@@ -275,8 +275,8 @@ html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
 }
 .skip-link:focus { top: 16px; }
 
-@media (min-width: 1760px) {
-  .ics-header__inner { flex-wrap: nowrap; min-height: 100px; padding-top: 0; }
+@media (min-width: 1800px) {
+  .ics-header__inner { flex-wrap: nowrap; max-width: 1800px; min-height: 100px; padding-top: 0; }
   .ics-header__nav { order: 0; flex: 1 1 auto; }
   .ics-nav { justify-content: flex-end; margin: 0; }
 }

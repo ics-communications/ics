@@ -21,6 +21,7 @@ on:
     - cron: '30 * * * *'   # every hour, on the half hour (UTC)
   workflow_dispatch:       # "Run workflow" button, for an urgent edit
   push:
+    branches: [main]
     # Re-run when the sync itself changes, so a fix takes effect at once.
     paths:
       - 'scripts/sync-timetable.mjs'
