@@ -257,6 +257,9 @@ Square and confident.
 - **Content:** a serif number in muted copper, a wine serif title, an italic copper question with a blush left rule, and degree tags (wine-mid text on a 6% wine tint, 3px radius).
 - **Hover:** lifts 3px; the top border shifts to rose wine.
 
+### Header (web)
+The masthead of perspective.icscanada.edu: black bar, white uppercase links at 12.8px, 1.5px masthead red (#D31145) underlines, a red Donate button. Its colours and type belong to the bar and do not appear on the page below. The eleven menu items sit on their own row under the logo, and on one row from 1800px. At 1200px and below, a full-screen menu replaces them, with each section opening in place.
+
 ### Footer
 Wine-deep ground with rose-mist text. Headings are Outfit 700 uppercase, tracked, in light copper, and links turn light copper on hover. Separated by hairlines.
 

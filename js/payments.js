@@ -1,4 +1,4 @@
-/* Make a Payment — the student payment form on academics/payments.html.
+/* Make a Payment, the student payment form on academics/payments.html.
 
    The student enters their first and last name, email, what the payment is for and how
    much, then pays through PayPal (with a PayPal account or as a guest by

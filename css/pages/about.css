@@ -77,7 +77,7 @@
   max-width: 780px;
 }
 .hero .eyebrow {
-  color: var(--accent-light);
+  color: var(--accent-on-wine);
   display: block;
   margin-bottom: 1rem;
 }
@@ -318,7 +318,7 @@
   margin-bottom: 2.4rem;
 }
 .learn-more .eyebrow {
-  color: var(--accent-light);
+  color: var(--accent-on-wine);
 }
 .learn-more .section-title {
   color: var(--cream);

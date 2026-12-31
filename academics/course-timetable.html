@@ -247,7 +247,7 @@
 <main id="main" tabindex="-1">
 
 <!-- ═══════════════════════════════════════════
-     HERO — PAGE TITLE
+     HERO, PAGE TITLE
      ═══════════════════════════════════════════ -->
 <section class="hero">
   <div class="container">
@@ -262,12 +262,12 @@
 
      Everything between the TIMETABLE markers below is generated from the
      Google Sheet by scripts/sync-timetable.mjs and replaced wholesale on
-     every sync — edit the sheet, not this markup. See the README.
+     every sync, edit the sheet, not this markup. See the README.
 
      Only rows with `published` = TRUE are rendered at all: an unpublished
      or cancelled course is dropped by the sync and never reaches the page.
 
-     Each term is a weekly grid — slots down, weekdays across — carrying
+     Each term is a weekly grid, slots down, weekdays across, carrying
      the title, code and instructor and nothing else. Every title links to
      that course's entry on courses.icscanada.edu, which holds the
      description, the reading list, the syllabus and how to register. The
@@ -276,14 +276,14 @@
      Every published course ships in the HTML, oldest term first, so the
      page reads correctly with no JavaScript. js/timetable.js then pins the
      current term to the top, folds finished terms into the archive, and
-     reveals the program filter — all three depend on something the sync
+     reveals the program filter, all three depend on something the sync
      cannot know: the reader's date and the reader's program.
      ═══════════════════════════════════════════ -->
 <section class="timetable">
 
 <!-- TIMETABLE:START -->
   <!-- Generated from the Google Sheet by scripts/sync-timetable.mjs on 2026-12-31.
-       Edit the sheet, not this markup — anything between the TIMETABLE markers
+       Edit the sheet, not this markup. Anything between the TIMETABLE markers
        is replaced on the next sync. -->
   <div class="tt-filter" hidden>
     <div class="container">

@@ -10,15 +10,14 @@
 
    Rendering happens HERE, not in the browser, on purpose: the page ships
    with every course already in the markup, so it reads correctly with no
-   JavaScript and never shows a spinner or a blank frame inside the
-   Google Sites embed. js/timetable.js only adds what a build step cannot
-   know — the reader's own date, and their choice of program filter.
+   JavaScript and never shows a spinner. js/timetable.js only adds what a build step cannot
+   know, the reader's own date, and their choice of program filter.
 
    Two things this sheet does that the calendar's does not:
 
      - `published` is the registrar's visibility switch. Anything that is
        not TRUE is dropped here, so an unpublished or cancelled course
-       never reaches the page at all — not even hidden in the markup.
+       never reaches the page at all, not even hidden in the markup.
      - there are no term-date columns. `term` holds a slug (`fall26`,
        `winter27`), and the window is derived from it by SEASONS below,
        using the same boundaries the academic calendar sheet already
@@ -37,7 +36,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const PAGE = join(ROOT, 'academics', 'course-timetable.html');
 
-/* The sheet: "ICS Course Timetable — Website Source".
+/* The sheet: "ICS Course Timetable, Website Source".
    Must be shared as "Anyone with the link → Viewer" for this to fetch. */
 const SHEET_ID = process.env.TIMETABLE_SHEET_ID
   || '1s4ynrR9GklFt0i5OvngqyonJIJ5QLgouP9eCkaojbjU';
@@ -120,7 +119,7 @@ function parseCSV(text) {
   return rows.filter(r => r.some(cell => cell.trim() !== ''));
 }
 
-/* The sheet carries far more than the grid shows — descriptions, reading
+/* The sheet carries far more than the grid shows, descriptions, reading
    lists, prerequisites, syllabus links, enrolment notes. All of that lives
    on the course catalogue, which every title here links to, so only these
    columns are read. The rest are the registrar's, and the sync neither
@@ -203,7 +202,7 @@ function groupTerms(courses) {
   }
 
   /* sectionOrder is the registrar's override. It is blank on every row
-     today, in which case sheet order stands — which is how the registrar
+     today, in which case sheet order stands, which is how the registrar
      already arranges a term. */
   for (const term of terms.values()) {
     term.courses.forEach((c, i) => { c._at = i; });
@@ -246,9 +245,9 @@ function dashes(s) {
 /* --------------------------------------------------------- the grid */
 
 /* A course earns a square on the weekly grid only when `meetingDay` is a
-   bare weekday and `meetingTime` parses into a slot. Anything else —
+   bare weekday and `meetingTime` parses into a slot. Anything else, 
    blank, an intensive's list of session dates, "Tuesdays July 14 - Aug 10"
-   — is listed under the grid instead, which is what the registrar's own
+, is listed under the grid instead, which is what the registrar's own
    timetable documents do. Guessing a square for a course that does not
    have one would be worse than saying so. */
 function weekday(meetingDay) {
@@ -259,7 +258,7 @@ function weekday(meetingDay) {
 /* "6:00-9:00pm ET" → { start: 1080, end: 1260 }, in minutes past midnight.
    The sheet spells these a dozen different ways. Where only one end of the
    range carries am/pm the other inherits it, and a start that lands after
-   its own end is read as the morning instead — which is what turns
+   its own end is read as the morning instead, which is what turns
    "10 - 1pm" into 10:00-13:00 rather than 22:00-13:00. */
 function parseSlot(meetingTime) {
   const m = /(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*(?:-|–|—|to)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i
@@ -296,7 +295,7 @@ function clock(mins) {
 /* --------------------------------------------------------- one course */
 
 /* The registrar's own timetables append the certificate area to the
-   title — "The Craft of Reflective Practice (CSTC 2)". `cstcArea` holds
+   title, "The Craft of Reflective Practice (CSTC 2)". `cstcArea` holds
    it as "Area 2" or "Areas 2 and 4". */
 function titleOf(c) {
   if (!c.cstcArea) return esc(c.title);
@@ -312,7 +311,7 @@ function instructorOf(c) {
 
 const CATALOGUE = 'https://courses.icscanada.edu/#course-';
 
-/* Title, code, instructor — the three things the old grid carried. The
+/* Title, code, instructor, the three things the old grid carried. The
    title is a link out to the course catalogue, which holds the
    description, the syllabus and how to register; every card there is
    anchored on this same id. */
@@ -448,7 +447,7 @@ ${items}
 
 /* The filter ships hidden and js/timetable.js reveals it. A control that
    cannot do anything is worse than no control, and with no JavaScript
-   every course is visible already — which is the answer the filter would
+   every course is visible already, which is the answer the filter would
    have given. */
 function renderFilter(terms) {
   const present = new Set();
@@ -481,7 +480,7 @@ function render(terms) {
   const stamp = new Date().toISOString().slice(0, 10);
   return [
     `  <!-- Generated from the Google Sheet by scripts/sync-timetable.mjs on ${stamp}.`,
-    `       Edit the sheet, not this markup — anything between the TIMETABLE markers`,
+    `       Edit the sheet, not this markup. Anything between the TIMETABLE markers`,
     `       is replaced on the next sync. -->`,
     renderFilter(terms),
     renderJump(terms),
@@ -565,7 +564,7 @@ async function main() {
   const terms = groupTerms(courses);
 
   /* The page falls back to its "not published yet" notice the day after
-     the last term ends. Warn while there is still time to add one — this
+     the last term ends. Warn while there is still time to add one, this
      shows up in the Actions log and in the workflow's run summary. */
   const RUNWAY_DAYS = 90;
   const last = terms[terms.length - 1];
@@ -581,7 +580,7 @@ async function main() {
     );
   } else if (daysLeft < RUNWAY_DAYS) {
     console.warn(
-      `::warning::The timetable runs out in ${daysLeft} days — ${last.code} ` +
+      `::warning::The timetable runs out in ${daysLeft} days: ${last.code} ` +
       `ends ${last.end} and no later term is in the sheet. Add the next one.`
     );
   }
@@ -598,7 +597,7 @@ async function main() {
     + page.slice(b);
 
   if (next === page) {
-    console.log(`No change — ${terms.length} terms, ${courses.length} courses.`);
+    console.log(`No change: ${terms.length} terms, ${courses.length} courses.`);
     return;
   }
 

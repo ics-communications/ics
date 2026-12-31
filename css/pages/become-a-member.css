@@ -49,7 +49,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent-light);
+  color: var(--accent-on-wine);
   margin-bottom: 1rem;
   opacity: initial;
 }
@@ -213,7 +213,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent-light);
+  color: var(--accent-on-wine);
   margin-bottom: 0.5rem;
 }
 .give__title {
@@ -226,7 +226,7 @@
 }
 .give__title em {
   font-style: italic;
-  color: var(--accent-light);
+  color: var(--accent-on-wine);
 }
 .give__body {
   font-size: 0.9rem;

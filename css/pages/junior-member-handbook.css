@@ -1356,7 +1356,7 @@ a:focus-visible {
 }
 
 /* ============================================================
-   PRINT — the PDF
+   PRINT, the PDF
    Printed by WeasyPrint (scripts/build-handbook.py --pdf), which
    supports page counters, running heads and target-counter for
    the contents. A browser's own print falls back gracefully:
