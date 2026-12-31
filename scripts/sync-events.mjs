@@ -10,9 +10,11 @@
 
    Reads the calendar's public iCal feed, so no API key is needed. Repeating
    events are worked out here: daily, weekly, monthly and yearly.
-   Fails without writing if the calendar can't be read.
+   An event that repeats in another way is left out and named in the log; the
+   rest still update. Fails without writing if the calendar can't be read.
+   In GitHub Actions, left-out events go to the step output "skipped".
    EVENTS_ICS_FILE=./some.ics uses a saved feed instead. */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -80,15 +82,16 @@ const WEEK = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
 /* Wall-clock starts of a repeating event, tested day by day up to a limit. */
 function repeats(e, limit) {
   const rule = Object.fromEntries(e.RRULE.split(';').map((x) => x.split('=')));
+  const { w: first, zone } = e.DTSTART;
+  const s = new Date(first);
+  const every = +(rule.INTERVAL || 1);
+  const until = rule.UNTIL ? when(rule.UNTIL, { TZID: zone }).ms + (rule.UNTIL.includes('T') ? 0 : DAY - 1) : Infinity;
+  if (until < Date.now()) return [];
   const known = ['FREQ', 'INTERVAL', 'COUNT', 'UNTIL', 'BYDAY', 'BYMONTHDAY', 'BYMONTH', 'WKST'];
   const odd = Object.keys(rule).filter((k) => !known.includes(k));
   if (odd.length || !/^(DAILY|WEEKLY|MONTHLY|YEARLY)$/.test(rule.FREQ) || (rule.FREQ === 'YEARLY' && rule.BYDAY)) {
     throw new Error(`Can't work out how "${e.SUMMARY}" repeats: ${e.RRULE}`);
   }
-  const { w: first, zone } = e.DTSTART;
-  const s = new Date(first);
-  const every = +(rule.INTERVAL || 1);
-  const until = rule.UNTIL ? when(rule.UNTIL, { TZID: zone }).ms + (rule.UNTIL.includes('T') ? 0 : DAY - 1) : Infinity;
   const byDay = rule.BYDAY?.split(',');
   const byDate = rule.BYMONTHDAY?.split(',').map(Number);
   const byMonth = rule.BYMONTH?.split(',').map(Number);
@@ -136,6 +139,7 @@ function link(uid, original) {
 const plain = (s = '') => s.replace(/\\([nN,;\\])/g, (_, c) => (/n/i.test(c) ? '\n' : c));
 
 /* Events that have not ended, soonest first, each repeat on its own. */
+const skipped = [];
 async function load() {
   let ics;
   if (process.env.EVENTS_ICS_FILE) ics = readFileSync(process.env.EVENTS_ICS_FILE, 'utf8');
@@ -164,7 +168,14 @@ async function load() {
     };
     if (!e.RRULE) add(e.DTSTART.ms, e['RECURRENCE-ID']);
     else {
-      for (const w of repeats(e, now + 400 * DAY)) {
+      let starts = [];
+      try {
+        starts = repeats(e, now + 400 * DAY);
+      } catch (error) {
+        skipped.push(plain(e.SUMMARY).replace(/\s+/g, ' '));
+        console.log(`::warning::Left out: ${error.message.replace(/\s+/g, ' ')}`);
+      }
+      for (const w of starts) {
         const ms = instant(w, zone);
         if (!e.EXDATE.includes(ms) && !moved.has(`${e.UID} ${ms}`)) add(ms, { ms, allDay });
       }
@@ -181,9 +192,6 @@ function shape(e) {
   const zone = timed ? ZONE : 'UTC';
   const start = new Date(timed ? e.start.dateTime : `${e.start.date}T00:00:00Z`);
   const end = new Date(timed ? e.end.dateTime : `${e.end.date}T00:00:00Z`);
-  /* All-day events end on the day after their last day. */
-  const last = timed ? end : new Date(end.getTime() - 86400000);
-  const long = (d) => part(d, { month: 'long', day: 'numeric' }, zone);
   const clock = (d) => part(d, { hour: 'numeric', minute: '2-digit', hour12: true }, zone)
     .replace(':00', '').replace(/a\.?m\.?/i, 'AM').replace(/p\.?m\.?/i, 'PM');
   return {
@@ -195,8 +203,7 @@ function shape(e) {
     month: part(start, { month: 'short' }, zone).replace('.', ''),
     monthYear: part(start, { month: 'long', year: 'numeric' }, zone),
     day: part(start, { day: 'numeric' }, zone),
-    when: timed ? `${clock(start)} to ${clock(end)} ET`
-      : last > start ? `${long(start)} to ${long(last)}` : 'All day',
+    when: timed ? clock(start) : 'All day',
     first: timed ? part(start, { year: 'numeric', month: '2-digit', day: '2-digit' }, ZONE) : e.start.date,
     /* The moment the event is over, for js/events.js. */
     over: timed ? e.end.dateTime : e.end.date,
@@ -210,13 +217,13 @@ function cards(events) {
   return events.map((e) => {
     const divider = e.monthYear === month ? '' : `<div class="events-month-divider">${e.monthYear}</div>\n`;
     month = e.monthYear;
-    return `${divider}<a class="event-card" href="${esc(e.url)}" target="_blank" rel="noopener" data-start="${e.first}" data-over="${e.over}">`
-      + `<span class="event-card__date-badge"><span class="event-card__month">${e.month}</span><span class="event-card__day">${e.day}</span></span>`
-      + `<span class="event-card__info"><span class="event-card__title">${esc(e.title)}</span>`
-      + `<span class="event-card__time">${e.when}</span>`
-      + (e.location ? `<span class="event-card__location">${esc(e.location)}</span>` : '')
-      + (e.description ? `<span class="event-card__description">${esc(e.description)}</span>` : '')
-      + '</span></a>';
+    return `${divider}<a class="event-card" href="${esc(e.url)}" target="_blank" rel="noopener" data-start="${e.first}" data-over="${e.over}"${e.timed ? ` data-at="${e.raw.start.dateTime}"` : ''} style="text-decoration:none">`
+      + `<div class="event-card__date-badge"><span class="event-card__month">${e.month}</span><span class="event-card__day">${e.day}</span></div>`
+      + `<div class="event-card__info"><div class="event-card__title">${esc(e.title)}</div>`
+      + `<div class="event-card__time">${e.when}</div>`
+      + (e.location ? `<div class="event-card__location">${esc(e.location)}</div>` : '')
+      + (e.description ? `<div class="event-card__description">${esc(e.description)}</div>` : '')
+      + '</div></a>';
   }).join('\n');
 }
 
@@ -256,3 +263,4 @@ for (const { file, max } of PAGES) {
   if (next !== html) writeFileSync(path, next);
   console.log(`${file}: ${list.length} events${next === html ? ', no change' : ''}.`);
 }
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `skipped=${skipped.join('; ')}\n`);
