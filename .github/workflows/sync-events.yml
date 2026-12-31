@@ -19,6 +19,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   sync:
@@ -29,6 +30,7 @@ jobs:
         with:
           node-version: '20'
       - name: Write the events into the pages
+        id: events
         run: node scripts/sync-events.mjs
       - name: Commit if the events changed
         run: |
@@ -42,3 +44,29 @@ jobs:
           git commit -m "Sync events from Google Calendar"
           git pull --rebase
           git push
+      # One open issue at a time, assigned to the repository owner so GitHub
+      # notifies them. It closes by itself once the events update cleanly.
+      - name: Report a problem, or close the report
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          STATUS: ${{ job.status }}
+          SKIPPED: ${{ steps.events.outputs.skipped }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Events list needs attention"
+          open=$(gh issue list --state open --author "app/github-actions" --limit 50 --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ "$STATUS" != "success" ]; then
+            body="The events on the website did not update. Visitors still see the last good list. Later runs will try again. Details: $RUN_URL"
+          elif [ -n "$SKIPPED" ]; then
+            body="The events updated, but these were left out because the site can't work out how they repeat: $SKIPPED. In Google Calendar, change them to a simpler repeat or to separate events. Details: $RUN_URL"
+          else
+            if [ -n "$open" ]; then gh issue close "$open" --comment "The events are updating again."; fi
+            exit 0
+          fi
+          if [ -z "$open" ]; then
+            gh issue create --title "$title" --body "$body" --assignee "$OWNER"
+          fi

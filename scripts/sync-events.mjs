@@ -10,9 +10,11 @@
 
    Reads the calendar's public iCal feed, so no API key is needed. Repeating
    events are worked out here: daily, weekly, monthly and yearly.
-   Fails without writing if the calendar can't be read.
+   An event that repeats in another way is left out and named in the log; the
+   rest still update. Fails without writing if the calendar can't be read.
+   In GitHub Actions, left-out events go to the step output "skipped".
    EVENTS_ICS_FILE=./some.ics uses a saved feed instead. */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -80,15 +82,16 @@ const WEEK = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
 /* Wall-clock starts of a repeating event, tested day by day up to a limit. */
 function repeats(e, limit) {
   const rule = Object.fromEntries(e.RRULE.split(';').map((x) => x.split('=')));
+  const { w: first, zone } = e.DTSTART;
+  const s = new Date(first);
+  const every = +(rule.INTERVAL || 1);
+  const until = rule.UNTIL ? when(rule.UNTIL, { TZID: zone }).ms + (rule.UNTIL.includes('T') ? 0 : DAY - 1) : Infinity;
+  if (until < Date.now()) return [];
   const known = ['FREQ', 'INTERVAL', 'COUNT', 'UNTIL', 'BYDAY', 'BYMONTHDAY', 'BYMONTH', 'WKST'];
   const odd = Object.keys(rule).filter((k) => !known.includes(k));
   if (odd.length || !/^(DAILY|WEEKLY|MONTHLY|YEARLY)$/.test(rule.FREQ) || (rule.FREQ === 'YEARLY' && rule.BYDAY)) {
     throw new Error(`Can't work out how "${e.SUMMARY}" repeats: ${e.RRULE}`);
   }
-  const { w: first, zone } = e.DTSTART;
-  const s = new Date(first);
-  const every = +(rule.INTERVAL || 1);
-  const until = rule.UNTIL ? when(rule.UNTIL, { TZID: zone }).ms + (rule.UNTIL.includes('T') ? 0 : DAY - 1) : Infinity;
   const byDay = rule.BYDAY?.split(',');
   const byDate = rule.BYMONTHDAY?.split(',').map(Number);
   const byMonth = rule.BYMONTH?.split(',').map(Number);
@@ -136,6 +139,7 @@ function link(uid, original) {
 const plain = (s = '') => s.replace(/\\([nN,;\\])/g, (_, c) => (/n/i.test(c) ? '\n' : c));
 
 /* Events that have not ended, soonest first, each repeat on its own. */
+const skipped = [];
 async function load() {
   let ics;
   if (process.env.EVENTS_ICS_FILE) ics = readFileSync(process.env.EVENTS_ICS_FILE, 'utf8');
@@ -164,7 +168,14 @@ async function load() {
     };
     if (!e.RRULE) add(e.DTSTART.ms, e['RECURRENCE-ID']);
     else {
-      for (const w of repeats(e, now + 400 * DAY)) {
+      let starts = [];
+      try {
+        starts = repeats(e, now + 400 * DAY);
+      } catch (error) {
+        skipped.push(plain(e.SUMMARY).replace(/\s+/g, ' '));
+        console.log(`::warning::Left out: ${error.message.replace(/\s+/g, ' ')}`);
+      }
+      for (const w of starts) {
         const ms = instant(w, zone);
         if (!e.EXDATE.includes(ms) && !moved.has(`${e.UID} ${ms}`)) add(ms, { ms, allDay });
       }
@@ -252,3 +263,4 @@ for (const { file, max } of PAGES) {
   if (next !== html) writeFileSync(path, next);
   console.log(`${file}: ${list.length} events${next === html ? ', no change' : ''}.`);
 }
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `skipped=${skipped.join('; ')}\n`);
