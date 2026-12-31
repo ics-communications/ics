@@ -1,27 +1,19 @@
 # Old addresses whose pages are still being built. Delete a line when its page lands.
-/about/our-story
-/academics
-/academics/master-of-arts-in-philosophy
-/academics/phd-program
-/academics/master-of-worldview-studies
-/academics/educational-leadership/christian-educator-certificates
-/academics/tst-affiliation
-/academics/transcript-request
-/admissions
-/admissions/admission-requirements-modes-of-study
-/admissions/financial-aid
-/admissions/tuition-fees
-/admissions/international-students
-/research
-/research/about-the-cprse
-/research/justice-and-faith-research-project
-/research/tri-agency-research-support-fund
-/events
-/faq
-/continuing-edge
-/critical-faith-podcast
 # Linked from page text, not in the menu
 /about/accreditation-and-governance
 /about/accreditation-and-governance/board-of-trustees
 /about/accreditation-and-governance/senate
 /about/annual-reports
+# Linked from the menu pages; built with the off-menu pages
+/academics/program-design
+/academics/educational-leadership/ma-el-program-design
+/academics/master-of-worldview-studies/art-religion-and-theology
+/academics/master-of-worldview-studies/art-religion-and-theology/mws-art-course-options
+/academics/phd-program/phddissertations
+/admissions/masters-theses
+/admissions/master-of-arts-alumni
+/old-pages/student-services
+/cprse
+/research/art-talks
+/research/book-series
+/research/toronto-interfaculty-colloquium
