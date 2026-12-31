@@ -291,6 +291,8 @@
 }
 .fold > summary::-webkit-details-marker { display: none; }
 .fold > summary h2, .fold > summary h3 { font: inherit; color: inherit; margin: 0; }
+/* A sentence or two that shows while the fold is closed. */
+.fold__lead { max-width: 44rem; margin-top: 0.35rem; font-family: var(--sans); font-size: 1rem; font-weight: 400; line-height: 1.65; color: var(--text-body); }
 /* A drawn chevron that turns over when the answer is open. */
 .fold > summary::after {
   content: '';
