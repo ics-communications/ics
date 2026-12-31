@@ -147,7 +147,7 @@
 .entry__body { grid-column: 2; min-width: 0; }
 .entry__body > * + * { margin-top: 1.6rem; }
 .columns + .columns, .tiles + .columns { margin-top: 3rem; }
-.entry [id], .entry[id] { scroll-margin-top: 6rem; }
+.entry [id], .entry[id], .columns [id] { scroll-margin-top: 6rem; }
 
 .band__title {
   font-family: var(--serif);
