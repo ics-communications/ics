@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search | Institute for Christian Studies</title>
+<meta name="description" content="Search the Institute for Christian Studies website.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/search.css">
+<script src="../js/search.js" defer></script>
+</head>
+<body>
+<main class="search-page" id="main" data-search-page>
+  <div class="container">
+    <h1 class="search-page__title">Search</h1>
+    <form class="search-form" role="search" method="get">
+      <label class="search-form__label" for="search-page-q">Search this site</label>
+      <div class="search-form__row">
+        <input class="search-form__input" id="search-page-q" type="search" name="q" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+        <button class="search-form__go" type="submit">Search</button>
+      </div>
+    </form>
+    <noscript><p class="search-page__note">Search needs JavaScript. You can also write to <a href="mailto:info@icscanada.edu">info@icscanada.edu</a>.</p></noscript>
+    <p class="search-status" role="status"></p>
+    <ol class="search-hits" role="list"></ol>
+  </div>
+</main>
+</body>
+</html>

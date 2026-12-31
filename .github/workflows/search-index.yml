@@ -1,0 +1,53 @@
+# Rebuild search/search-index.json whenever a page changes, so new and edited
+# pages turn up in search without anyone having to remember.
+#
+# The calendar and timetable syncs commit as github-actions, and GitHub does
+# not start push workflows for those commits, so this also runs after them.
+
+name: Update search index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'search/other-sites.json'
+      - 'scripts/build_search_index.py'
+      - '.github/workflows/search-index.yml'
+  workflow_run:
+    workflows: ['Sync academic calendar', 'Sync course timetable']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: search-index
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Rebuild the index from the pages
+        run: python3 scripts/build_search_index.py
+
+      - name: Commit if it changed
+        run: |
+          git add search/search-index.json
+          if git diff --cached --quiet; then
+            echo "Index unchanged."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update search index"
+          git pull --rebase origin main
+          git push origin HEAD:main
