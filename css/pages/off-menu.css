@@ -1,0 +1,39 @@
+/* ============================================================
+   off-menu
+   Small additions for pages outside the menu. Loaded AFTER
+   css/content.css, which supplies the layout and the text.
+   ============================================================ */
+
+/* The slash between steps of the trail. */
+.page-hero__trail { color: var(--accent-on-wine); }
+
+/* People and their posts, in two columns. */
+.people { gap: 1.8rem 3rem; }
+.people h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+.people ul { list-style: none; }
+.people ul, .people p { line-height: 1.7; }
+.people + .link-row { margin-top: 2rem; }
+
+/* Report and book covers keep their full shape. */
+.tiles--covers { grid-template-columns: repeat(auto-fill, minmax(min(12rem, 45%), 1fr)); }
+.tiles--covers .tile__media { aspect-ratio: 3 / 4; }
+.tiles--covers .tile__title { font-size: 1.05rem; }
+
+/* Term lists: three years of three terms. */
+.terms { grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
+
+.course-codes, .title-list { list-style: none; border-top: 1px solid var(--rule); }
+.course-codes li, .title-list li { padding: 0.7rem 0; border-bottom: 1px solid var(--rule); line-height: 1.6; }
+.course-codes li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; }
+.course-codes span { color: var(--accent-muted); font-weight: 600; font-size: 0.9rem; }
+.title-list strong { display: block; font-weight: 600; color: var(--text-dark); }
+
+.term-table { width: 100%; border-collapse: collapse; line-height: 1.55; }
+.term-table th, .term-table td { padding: 0.75rem 0.9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.term-table thead th { color: var(--wine); }
+.term-table .term-table__term { background: var(--wine); color: var(--cream); font-family: var(--serif); }
+.term-table td:last-child { width: 32%; font-style: italic; }
+.term-table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.figure--banner + .entry { margin-top: 2.8rem; }
+.columns .video + h3 { margin-top: 1rem; }
