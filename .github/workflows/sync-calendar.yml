@@ -18,6 +18,7 @@ on:
     - cron: '0 * * * *'   # every hour, on the hour (UTC)
   workflow_dispatch:       # "Run workflow" button, for an urgent edit
   push:
+    branches: [main]
     # Re-run when the sync itself changes, so a fix takes effect at once.
     paths:
       - 'scripts/sync-calendar.mjs'

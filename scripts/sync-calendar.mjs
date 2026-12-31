@@ -228,7 +228,12 @@ function renderEvent(e, termStart) {
 
   /* target="_blank" is written into the markup, not left to js/site.js,
      so it works without JavaScript too. */
-  const title = e.link
+  /* The sheet holds full addresses. One on this site becomes a relative link
+     (this page sits one folder down), so it works on a preview path too. */
+  const local = /^https?:\/\/www\.icscanada\.edu\/(.*)$/.exec(e.link || '');
+  const title = local
+    ? `<a class="cal-ev__link" href="../${esc(local[1])}">${esc(e.title)}</a>`
+    : e.link
     ? `<a class="cal-ev__link" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.title)}</a>`
     : esc(e.title);
 
