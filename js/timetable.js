@@ -79,6 +79,13 @@
     return { current: current, upcoming: upcoming, past: past };
   }
 
+  /* True from one calendar month before the term's first day. */
+  function opensSoon(term, now) {
+    var start = parseISO(term.getAttribute('data-start'));
+    if (!start) return false;
+    return now >= new Date(start.getFullYear(), start.getMonth() - 1, start.getDate());
+  }
+
   function label(term, text, modifier) {
     var head = term.querySelector('.tt-term__head');
     if (!head) return;
@@ -316,18 +323,23 @@
     var now = today();
     var groups = classify(terms, now);
 
-    /* If no term is running — a gap between terms — the next one to start
-       leads the page, so the top of the page is never empty. */
+    /* The next term leads once it is a month away, the same rule the
+       catalogue at courses.icscanada.edu uses for its default term. The
+       term still running follows it. In a gap between terms the next one
+       leads too, so the top of the page is never empty. */
     var lead = groups.current;
+    var running = null;
     var rest = groups.upcoming;
 
-    if (!lead && rest.length) {
+    if (rest.length && (!lead || opensSoon(rest[0], now))) {
+      if (lead) running = lead;
       lead = rest[0];
       rest = rest.slice(1);
     }
 
     var order = [];
     if (lead) order.push(lead);
+    if (running) order.push(running);
     order = order.concat(rest);
 
     /* Re-append in the order we just decided. Moving the existing nodes,
@@ -344,6 +356,11 @@
         lead.classList.add('tt-term--next');
         label(lead, 'Starts soon', 'next');
       }
+    }
+
+    if (running) {
+      running.classList.add('tt-term--current');
+      label(running, 'Current term', 'current');
     }
 
     rest.forEach(function (term) { label(term, 'Upcoming', 'upcoming'); });

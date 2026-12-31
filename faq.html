@@ -88,74 +88,96 @@
     </a>
     <nav class="ics-header__nav" aria-label="Main navigation">
       <ul class="ics-nav">
-        <li class="ics-nav__item"><a class="ics-nav__link" href="./">Home</a><button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-1" aria-label="Home submenu"><span class="ics-nav__caret" aria-hidden="true"></span></button>
+        <li class="ics-nav__item ics-nav__item--active"><a class="ics-nav__link" href="admissions/">Admissions</a><button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-1" aria-label="Admissions submenu"><span class="ics-nav__caret" aria-hidden="true"></span></button>
           <ul class="ics-dropdown" id="nav-1">
-            <li><a class="ics-dropdown__link" href="https://sites.google.com/a/icscanada.edu/intranet">Sign In (staff &amp; students)</a></li>
-            <li><a class="ics-dropdown__link" href="https://sites.google.com/a/icscanada.edu/boardmaterials/">Board Member Portal</a></li>
-          </ul>
-        </li>
-        <li class="ics-nav__item ics-nav__item--active"><a class="ics-nav__link" href="admissions/">Admissions</a><button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-2" aria-label="Admissions submenu"><span class="ics-nav__caret" aria-hidden="true"></span></button>
-          <ul class="ics-dropdown" id="nav-2">
             <li><a class="ics-dropdown__link" href="admissions/maphd-application-form">MA/PhD Application Form</a></li>
             <li><a class="ics-dropdown__link" href="admissions/">Prospective Students</a></li>
             <li><a class="ics-dropdown__link" href="admissions/admission-requirements-modes-of-study">Admission Requirements &amp; Modes of Study</a></li>
-            <li><a class="ics-dropdown__link" href="admissions/financial-aid">Financial Aid</a></li>
             <li><a class="ics-dropdown__link" href="admissions/tuition-fees">2026-2027 Tuition &amp; Fees</a></li>
+            <li><a class="ics-dropdown__link" href="admissions/financial-aid">Financial Aid</a></li>
             <li><a class="ics-dropdown__link" href="admissions/international-students">International Students</a></li>
-            <li><a class="ics-dropdown__link" href="admissions/junior-member-handbook">Junior Member Handbook</a></li>
             <li><a class="ics-dropdown__link" href="faq" aria-current="page">FAQ</a></li>
           </ul>
         </li>
-        <li class="ics-nav__item"><a class="ics-nav__link" href="academics/">Academics</a><button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-3" aria-label="Academics submenu"><span class="ics-nav__caret" aria-hidden="true"></span></button>
-          <ul class="ics-dropdown" id="nav-3">
-            <li><a class="ics-dropdown__link" href="https://courses.icscanada.edu/">Courses and Syllabi</a></li>
-            <li><a class="ics-dropdown__link" href="academics/academic-calendar">Academic Calendar</a></li>
-            <li><a class="ics-dropdown__link" href="academics/course-timetable">Course Timetable</a></li>
-            <li><a class="ics-dropdown__link" href="academics/">Programs</a></li>
-            <li><a class="ics-dropdown__link" href="academics/phd-program/">PhD Program</a></li>
-            <li><a class="ics-dropdown__link" href="academics/master-of-arts-in-philosophy">MA in Philosophy</a></li>
-            <li><a class="ics-dropdown__link" href="https://education.icscanada.edu/mael">MA-EL: MA(Phil) in Educational Leadership</a></li>
-            <li><a class="ics-dropdown__link" href="https://education.icscanada.edu/mwse">MWS-E: Master of Worldview Studies in Education</a></li>
-            <li><a class="ics-dropdown__link" href="academics/master-of-worldview-studies/">Master of Worldview Studies</a></li>
-            <li><a class="ics-dropdown__link" href="https://art-in-orvieto.icscanada.edu/">ART in Orvieto</a></li>
-            <li><a class="ics-dropdown__link" href="academics/educational-leadership/christian-educator-certificates">Christian Educator Certificates</a></li>
-            <li><a class="ics-dropdown__link" href="continuing-edge">Continuing Ed/ge</a></li>
-            <li><a class="ics-dropdown__link" href="academics/tst-affiliation">TST Affiliation</a></li>
-            <li><a class="ics-dropdown__link" href="academics/transcript-request">Transcript Request</a></li>
-          </ul>
+        <li class="ics-nav__item ics-nav__item--panel"><a class="ics-nav__link" href="academics/">Programs</a><button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-2" aria-label="Programs submenu"><span class="ics-nav__caret" aria-hidden="true"></span></button>
+          <div class="ics-dropdown ics-dropdown--panel" id="nav-2">
+            <div class="ics-dropdown__col"><span class="ics-dropdown__group">Philosophy</span>
+              <ul>
+                <li><a class="ics-dropdown__link" href="academics/master-of-arts-in-philosophy">MA in Philosophy</a></li>
+                <li><a class="ics-dropdown__link" href="academics/phd-program/">PhD Program</a></li>
+                <li><a class="ics-dropdown__link" href="academics/tst-affiliation">TST Affiliation</a></li>
+              </ul>
+            </div>
+            <div class="ics-dropdown__col"><a class="ics-dropdown__group" href="https://education.icscanada.edu/">Teacher Education</a>
+              <ul>
+                <li><a class="ics-dropdown__link" href="https://education.icscanada.edu/mwse">MWS in Education (MWS-E)</a></li>
+                <li><a class="ics-dropdown__link" href="https://education.icscanada.edu/mael">MA in Educational Leadership (MA-EL)</a></li>
+                <li><a class="ics-dropdown__link" href="https://education.icscanada.edu/educator-certificates">Christian Educator Certificates</a></li>
+              </ul>
+            </div>
+            <div class="ics-dropdown__col"><span class="ics-dropdown__group">Lifelong Learning</span>
+              <ul>
+                <li><a class="ics-dropdown__link" href="academics/master-of-worldview-studies/">Master of Worldview Studies</a></li>
+                <li><a class="ics-dropdown__link" href="https://art-in-orvieto.icscanada.edu/">ART in Orvieto</a></li>
+                <li><a class="ics-dropdown__link" href="https://f2bf.icscanada.edu/">Free to be Faithful</a></li>
+              </ul>
+            </div>
+            <div class="ics-dropdown__col"><span class="ics-dropdown__group">Courses &amp; Dates</span>
+              <ul>
+                <li><a class="ics-dropdown__link" href="https://courses.icscanada.edu/">Courses and Syllabi</a></li>
+                <li><a class="ics-dropdown__link" href="academics/course-timetable">Course Timetable</a></li>
+                <li><a class="ics-dropdown__link" href="academics/academic-calendar">Academic Calendar</a></li>
+                <li><a class="ics-dropdown__link" href="academics/transcript-request">Transcript Request</a></li>
+              </ul>
+            </div>
+          </div>
         </li>
-        <li class="ics-nav__item"><a class="ics-nav__link" href="https://f2bf.icscanada.edu/">Free to be Faithful</a></li>
-        <li class="ics-nav__item"><a class="ics-nav__link" href="research/">Research</a><button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-5" aria-label="Research submenu"><span class="ics-nav__caret" aria-hidden="true"></span></button>
-          <ul class="ics-dropdown" id="nav-5">
+        <li class="ics-nav__item"><a class="ics-nav__link" href="research/">Research</a><button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-3" aria-label="Research submenu"><span class="ics-nav__caret" aria-hidden="true"></span></button>
+          <ul class="ics-dropdown" id="nav-3">
             <li><a class="ics-dropdown__link" href="research/">Centre for Philosophy, Religion &amp; Social Ethics</a></li>
             <li><a class="ics-dropdown__link" href="research/about-the-cprse">About the CPRSE</a></li>
-            <li><a class="ics-dropdown__link" href="http://research-portal.icscanada.edu/">Research Portal</a></li>
+            <li><a class="ics-dropdown__link" href="research/portal/">Research Portal</a></li>
             <li><a class="ics-dropdown__link" href="research/justice-and-faith-research-project">Justice and Faith Research Project</a></li>
             <li><a class="ics-dropdown__link" href="research/tri-agency-research-support-fund">Tri-agency Research Support Fund</a></li>
             <li><a class="ics-dropdown__link" href="critical-faith-podcast">Critical Faith Podcast</a></li>
-            <li><a class="ics-dropdown__link" href="http://www.groundmotive.net/">Ground Motive Forum</a></li>
+            <li><a class="ics-dropdown__link" href="https://instituteforchristianstudies.substack.com/s/ground-motive">Ground Motive</a></li>
           </ul>
         </li>
-        <li class="ics-nav__item"><a class="ics-nav__link" href="events">Events</a></li>
-        <li class="ics-nav__item"><a class="ics-nav__link" href="https://faculty.icscanada.edu/">Faculty</a></li>
-        <li class="ics-nav__item"><button class="ics-nav__link ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-8">Resources<span class="ics-nav__caret" aria-hidden="true"></span></button>
-          <ul class="ics-dropdown" id="nav-8">
-            <li><a class="ics-dropdown__link" href="https://library.icscanada.edu/">Library</a></li>
-            <li><a class="ics-dropdown__link" href="https://ir.icscanada.edu/">Repository</a></li>
-          </ul>
-        </li>
-        <li class="ics-nav__item"><a class="ics-nav__link" href="https://art-in-orvieto.icscanada.edu/">ART in Orvieto</a></li>
-        <li class="ics-nav__item"><a class="ics-nav__link" href="about/">About</a><button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-10" aria-label="About submenu"><span class="ics-nav__caret" aria-hidden="true"></span></button>
-          <ul class="ics-dropdown" id="nav-10">
-            <li><a class="ics-dropdown__link" href="about/employment-opportunities">Employment Opportunities</a></li>
-            <li><a class="ics-dropdown__link" href="https://perspective.icscanada.edu/">Perspective Newsletter</a></li>
-            <li><a class="ics-dropdown__link" href="about/our-story">Our Story</a></li>
-            <li><a class="ics-dropdown__link" href="about/mission-educational-creed">Mission &amp; Educational Creed</a></li>
+        <li class="ics-nav__item"><button class="ics-nav__link ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-4">People<span class="ics-nav__caret" aria-hidden="true"></span></button>
+          <ul class="ics-dropdown" id="nav-4">
+            <li><a class="ics-dropdown__link" href="https://faculty.icscanada.edu/">Faculty</a></li>
             <li><a class="ics-dropdown__link" href="about/administrative-staff">Administrative Staff</a></li>
-            <li><a class="ics-dropdown__link" href="about/become-a-member">Become a Member</a></li>
-            <li><a class="ics-dropdown__link" href="about/accessibility-policy">Accessibility Policy</a></li>
-            <li><a class="ics-dropdown__link" href="about/privacy-policy">Privacy Policy</a></li>
           </ul>
+        </li>
+        <li class="ics-nav__item"><button class="ics-nav__link ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-5">Supporters<span class="ics-nav__caret" aria-hidden="true"></span></button>
+          <ul class="ics-dropdown" id="nav-5">
+            <li><a class="ics-dropdown__link" href="about/become-a-member">Become a Member</a></li>
+            <li><a class="ics-dropdown__link" href="https://donate.icscanada.edu/">Donate</a></li>
+          </ul>
+        </li>
+        <li class="ics-nav__item ics-nav__item--panel"><a class="ics-nav__link" href="about/">About</a><button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-6" aria-label="About submenu"><span class="ics-nav__caret" aria-hidden="true"></span></button>
+          <div class="ics-dropdown ics-dropdown--panel" id="nav-6">
+            <div class="ics-dropdown__col"><span class="ics-dropdown__group">The Institute</span>
+              <ul>
+                <li><a class="ics-dropdown__link" href="about/our-story">Our Story</a></li>
+                <li><a class="ics-dropdown__link" href="about/mission-educational-creed">Mission &amp; Educational Creed</a></li>
+                <li><a class="ics-dropdown__link" href="events">Events</a></li>
+                <li><a class="ics-dropdown__link" href="https://perspective.icscanada.edu/">Perspective Magazine</a></li>
+                <li><a class="ics-dropdown__link" href="about/employment-opportunities">Employment Opportunities</a></li>
+                <li><a class="ics-dropdown__link" href="about/accessibility-policy">Accessibility Policy</a></li>
+                <li><a class="ics-dropdown__link" href="about/privacy-policy">Privacy Policy</a></li>
+              </ul>
+            </div>
+            <div class="ics-dropdown__col"><span class="ics-dropdown__group">Resources</span>
+              <ul>
+                <li><a class="ics-dropdown__link" href="https://library.icscanada.edu/">Library</a></li>
+                <li><a class="ics-dropdown__link" href="https://ir.icscanada.edu/">Repository</a></li>
+                <li><a class="ics-dropdown__link" href="admissions/junior-member-handbook">Junior Member Handbook</a></li>
+                <li><a class="ics-dropdown__link" href="https://sites.google.com/a/icscanada.edu/intranet">Sign In (staff &amp; students)</a></li>
+                <li><a class="ics-dropdown__link" href="https://sites.google.com/a/icscanada.edu/boardmaterials/">Board Member Portal</a></li>
+              </ul>
+            </div>
+          </div>
         </li>
       </ul>
     </nav>
@@ -166,74 +188,96 @@
     </div>
   </div>
 </header>
+<script>
+  /* One row when the whole menu fits, otherwise the menu button. Runs here so
+     the header never changes shape after it is drawn. */
+  (function () {
+    var header = document.querySelector('.ics-header'), inner = header.firstElementChild, last = 0;
+    function fit() {
+      var w = header.clientWidth;
+      if (!header.classList.contains('is-wide') && w <= last) return;
+      last = w;
+      header.classList.add('is-wide');
+      header.classList.toggle('is-wide', inner.scrollWidth <= inner.clientWidth);
+    }
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(header);
+    else window.addEventListener('resize', fit);
+  })();
+</script>
 <div class="ics-mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
   <button class="ics-mobile-menu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
   <nav aria-label="Menu">
     <a class="ics-mobile-menu__link site-search-open" href="search/" data-site-search>Search</a>
-    <details class="ics-mobile-menu__group">
-      <summary class="ics-mobile-menu__link">Home<span class="ics-nav__caret" aria-hidden="true"></span></summary>
-      <a class="ics-mobile-menu__sublink" href="./">Home</a>
-      <a class="ics-mobile-menu__sublink" href="https://sites.google.com/a/icscanada.edu/intranet">Sign In (staff &amp; students)</a>
-      <a class="ics-mobile-menu__sublink" href="https://sites.google.com/a/icscanada.edu/boardmaterials/">Board Member Portal</a>
-    </details>
+    <a class="ics-mobile-menu__link" href="./">Home</a>
     <details class="ics-mobile-menu__group" open>
       <summary class="ics-mobile-menu__link">Admissions<span class="ics-nav__caret" aria-hidden="true"></span></summary>
       <a class="ics-mobile-menu__sublink" href="admissions/maphd-application-form">MA/PhD Application Form</a>
       <a class="ics-mobile-menu__sublink" href="admissions/">Prospective Students</a>
       <a class="ics-mobile-menu__sublink" href="admissions/admission-requirements-modes-of-study">Admission Requirements &amp; Modes of Study</a>
-      <a class="ics-mobile-menu__sublink" href="admissions/financial-aid">Financial Aid</a>
       <a class="ics-mobile-menu__sublink" href="admissions/tuition-fees">2026-2027 Tuition &amp; Fees</a>
+      <a class="ics-mobile-menu__sublink" href="admissions/financial-aid">Financial Aid</a>
       <a class="ics-mobile-menu__sublink" href="admissions/international-students">International Students</a>
-      <a class="ics-mobile-menu__sublink" href="admissions/junior-member-handbook">Junior Member Handbook</a>
       <a class="ics-mobile-menu__sublink" href="faq" aria-current="page">FAQ</a>
     </details>
     <details class="ics-mobile-menu__group">
-      <summary class="ics-mobile-menu__link">Academics<span class="ics-nav__caret" aria-hidden="true"></span></summary>
-      <a class="ics-mobile-menu__sublink" href="https://courses.icscanada.edu/">Courses and Syllabi</a>
-      <a class="ics-mobile-menu__sublink" href="academics/academic-calendar">Academic Calendar</a>
-      <a class="ics-mobile-menu__sublink" href="academics/course-timetable">Course Timetable</a>
-      <a class="ics-mobile-menu__sublink" href="academics/">Programs</a>
-      <a class="ics-mobile-menu__sublink" href="academics/phd-program/">PhD Program</a>
+      <summary class="ics-mobile-menu__link">Programs<span class="ics-nav__caret" aria-hidden="true"></span></summary>
+      <a class="ics-mobile-menu__sublink" href="academics/">Programs overview</a>
+      <span class="ics-mobile-menu__heading">Philosophy</span>
       <a class="ics-mobile-menu__sublink" href="academics/master-of-arts-in-philosophy">MA in Philosophy</a>
-      <a class="ics-mobile-menu__sublink" href="https://education.icscanada.edu/mael">MA-EL: MA(Phil) in Educational Leadership</a>
-      <a class="ics-mobile-menu__sublink" href="https://education.icscanada.edu/mwse">MWS-E: Master of Worldview Studies in Education</a>
+      <a class="ics-mobile-menu__sublink" href="academics/phd-program/">PhD Program</a>
+      <a class="ics-mobile-menu__sublink" href="academics/tst-affiliation">TST Affiliation</a>
+      <a class="ics-mobile-menu__heading" href="https://education.icscanada.edu/">Teacher Education</a>
+      <a class="ics-mobile-menu__sublink" href="https://education.icscanada.edu/mwse">MWS in Education (MWS-E)</a>
+      <a class="ics-mobile-menu__sublink" href="https://education.icscanada.edu/mael">MA in Educational Leadership (MA-EL)</a>
+      <a class="ics-mobile-menu__sublink" href="https://education.icscanada.edu/educator-certificates">Christian Educator Certificates</a>
+      <span class="ics-mobile-menu__heading">Lifelong Learning</span>
       <a class="ics-mobile-menu__sublink" href="academics/master-of-worldview-studies/">Master of Worldview Studies</a>
       <a class="ics-mobile-menu__sublink" href="https://art-in-orvieto.icscanada.edu/">ART in Orvieto</a>
-      <a class="ics-mobile-menu__sublink" href="academics/educational-leadership/christian-educator-certificates">Christian Educator Certificates</a>
-      <a class="ics-mobile-menu__sublink" href="continuing-edge">Continuing Ed/ge</a>
-      <a class="ics-mobile-menu__sublink" href="academics/tst-affiliation">TST Affiliation</a>
+      <a class="ics-mobile-menu__sublink" href="https://f2bf.icscanada.edu/">Free to be Faithful</a>
+      <span class="ics-mobile-menu__heading">Courses &amp; Dates</span>
+      <a class="ics-mobile-menu__sublink" href="https://courses.icscanada.edu/">Courses and Syllabi</a>
+      <a class="ics-mobile-menu__sublink" href="academics/course-timetable">Course Timetable</a>
+      <a class="ics-mobile-menu__sublink" href="academics/academic-calendar">Academic Calendar</a>
       <a class="ics-mobile-menu__sublink" href="academics/transcript-request">Transcript Request</a>
     </details>
-    <a class="ics-mobile-menu__link" href="https://f2bf.icscanada.edu/">Free to be Faithful</a>
     <details class="ics-mobile-menu__group">
       <summary class="ics-mobile-menu__link">Research<span class="ics-nav__caret" aria-hidden="true"></span></summary>
       <a class="ics-mobile-menu__sublink" href="research/">Centre for Philosophy, Religion &amp; Social Ethics</a>
       <a class="ics-mobile-menu__sublink" href="research/about-the-cprse">About the CPRSE</a>
-      <a class="ics-mobile-menu__sublink" href="http://research-portal.icscanada.edu/">Research Portal</a>
+      <a class="ics-mobile-menu__sublink" href="research/portal/">Research Portal</a>
       <a class="ics-mobile-menu__sublink" href="research/justice-and-faith-research-project">Justice and Faith Research Project</a>
       <a class="ics-mobile-menu__sublink" href="research/tri-agency-research-support-fund">Tri-agency Research Support Fund</a>
       <a class="ics-mobile-menu__sublink" href="critical-faith-podcast">Critical Faith Podcast</a>
-      <a class="ics-mobile-menu__sublink" href="http://www.groundmotive.net/">Ground Motive Forum</a>
+      <a class="ics-mobile-menu__sublink" href="https://instituteforchristianstudies.substack.com/s/ground-motive">Ground Motive</a>
     </details>
-    <a class="ics-mobile-menu__link" href="events">Events</a>
-    <a class="ics-mobile-menu__link" href="https://faculty.icscanada.edu/">Faculty</a>
     <details class="ics-mobile-menu__group">
-      <summary class="ics-mobile-menu__link">Resources<span class="ics-nav__caret" aria-hidden="true"></span></summary>
-      <a class="ics-mobile-menu__sublink" href="https://library.icscanada.edu/">Library</a>
-      <a class="ics-mobile-menu__sublink" href="https://ir.icscanada.edu/">Repository</a>
+      <summary class="ics-mobile-menu__link">People<span class="ics-nav__caret" aria-hidden="true"></span></summary>
+      <a class="ics-mobile-menu__sublink" href="https://faculty.icscanada.edu/">Faculty</a>
+      <a class="ics-mobile-menu__sublink" href="about/administrative-staff">Administrative Staff</a>
     </details>
-    <a class="ics-mobile-menu__link" href="https://art-in-orvieto.icscanada.edu/">ART in Orvieto</a>
+    <details class="ics-mobile-menu__group">
+      <summary class="ics-mobile-menu__link">Supporters<span class="ics-nav__caret" aria-hidden="true"></span></summary>
+      <a class="ics-mobile-menu__sublink" href="about/become-a-member">Become a Member</a>
+      <a class="ics-mobile-menu__sublink" href="https://donate.icscanada.edu/">Donate</a>
+    </details>
     <details class="ics-mobile-menu__group">
       <summary class="ics-mobile-menu__link">About<span class="ics-nav__caret" aria-hidden="true"></span></summary>
-      <a class="ics-mobile-menu__sublink" href="about/">About</a>
-      <a class="ics-mobile-menu__sublink" href="about/employment-opportunities">Employment Opportunities</a>
-      <a class="ics-mobile-menu__sublink" href="https://perspective.icscanada.edu/">Perspective Newsletter</a>
+      <a class="ics-mobile-menu__sublink" href="about/">About overview</a>
+      <span class="ics-mobile-menu__heading">The Institute</span>
       <a class="ics-mobile-menu__sublink" href="about/our-story">Our Story</a>
       <a class="ics-mobile-menu__sublink" href="about/mission-educational-creed">Mission &amp; Educational Creed</a>
-      <a class="ics-mobile-menu__sublink" href="about/administrative-staff">Administrative Staff</a>
-      <a class="ics-mobile-menu__sublink" href="about/become-a-member">Become a Member</a>
+      <a class="ics-mobile-menu__sublink" href="events">Events</a>
+      <a class="ics-mobile-menu__sublink" href="https://perspective.icscanada.edu/">Perspective Magazine</a>
+      <a class="ics-mobile-menu__sublink" href="about/employment-opportunities">Employment Opportunities</a>
       <a class="ics-mobile-menu__sublink" href="about/accessibility-policy">Accessibility Policy</a>
       <a class="ics-mobile-menu__sublink" href="about/privacy-policy">Privacy Policy</a>
+      <span class="ics-mobile-menu__heading">Resources</span>
+      <a class="ics-mobile-menu__sublink" href="https://library.icscanada.edu/">Library</a>
+      <a class="ics-mobile-menu__sublink" href="https://ir.icscanada.edu/">Repository</a>
+      <a class="ics-mobile-menu__sublink" href="admissions/junior-member-handbook">Junior Member Handbook</a>
+      <a class="ics-mobile-menu__sublink" href="https://sites.google.com/a/icscanada.edu/intranet">Sign In (staff &amp; students)</a>
+      <a class="ics-mobile-menu__sublink" href="https://sites.google.com/a/icscanada.edu/boardmaterials/">Board Member Portal</a>
     </details>
   </nav>
   <a class="ics-mobile-menu__link ics-mobile-menu__link--donate" href="https://donate.icscanada.edu/">Donate</a>
@@ -265,20 +309,21 @@
           <li><a href="admissions/">Programs Overview</a></li>
           <li><a href="academics/master-of-arts-in-philosophy">MA</a></li>
           <li><a href="academics/phd-program/">PHD</a></li>
-          <li><a href="https://education.icscanada.edu/mael/">MA-EL</a></li>
+          <li><a href="https://education.icscanada.edu/mael">MA-EL</a></li>
+          <li><a href="https://education.icscanada.edu/mwse">MWS-E</a></li>
           <li><a href="academics/master-of-worldview-studies/">MWS-ART</a></li>
         </ul>
       </div>
       <div>
         <h3>Fees</h3>
         <div class="prose">
-          <p>Find information on course, registration costs and program fees on our <a href="admissions/tuition-fees">Tuition &amp; Fees page</a>.</p>
+          <p>Find information on course, registration costs and program fees on our <a href="admissions/tuition-fees">Tuition &amp; Fees page</a>. MWS-E and MA-EL costs are on the <a href="https://education.icscanada.edu/courses/#tuition">education site</a>.</p>
         </div>
       </div>
       <div>
         <h3>Inquiries</h3>
         <div class="prose">
-          <p>For inquiries and to register, please email our <a href="mailto:academic-registrar@icscanada.edu">Registrar</a>.</p>
+          <p>For inquiries and to register, please email our <a href="mailto:academic-registrar@icscanada.edu">Registrar</a>. For the MWS-E and MA-EL, email the Program Director, <a href="mailto:evanderboom@icscanada.edu">Dr. Edith van der Boom</a>.</p>
         </div>
       </div>
     </div>
@@ -307,6 +352,20 @@
             <summary><h3>Is ICS accredited?</h3></summary>
             <div class="prose">
               <p>Yes. In Canada, provincial governments have jurisdiction over higher education and the granting of academic degrees. The Institute for Christian Studies operates under a charter granted by the Ontario Legislature in the Institute for Christian Studies Act, 1983 (amended in 1992 and 2005).</p>
+            </div>
+          </details>
+          <details class="fold">
+            <summary><h3>What is the MWS-E, and how is it different from the MA-EL?</h3></summary>
+            <div class="prose">
+              <p>The Master of Worldview Studies in Education (MWS-E) is a part-time, fully online master’s degree for K–12 teachers and school administrators who want to keep working full-time. It takes about 2.5 years at one course per term.</p>
+              <p>Both programs share the same education courses. The MWS-E is six courses with an action project and a summative paper, or seven courses with a major research paper. The MA-EL is ten courses plus a praxis and project, and is the better preparation for doctoral study.</p>
+              <p>Read more about the <a href="https://education.icscanada.edu/mwse">MWS-E</a>, its <a href="https://education.icscanada.edu/mwse-faq">frequently asked questions</a> and the <a href="https://education.icscanada.edu/mael">MA-EL</a>.</p>
+            </div>
+          </details>
+          <details class="fold">
+            <summary><h3>When can I start the MWS-E, and how do I apply?</h3></summary>
+            <div class="prose">
+              <p>There are three entry points a year. Applications are due April 1 for a summer start, August 1 for a fall start and December 1 for a winter start. Applicants need a four-year baccalaureate degree or its equivalent, with an overall average of B+, and proficiency in English. <a href="https://education.icscanada.edu/mwse-apply">Apply to the MWS-E online</a>.</p>
             </div>
           </details>
           <details class="fold">
@@ -342,7 +401,7 @@
           <details class="fold">
             <summary><h3>Are ICS online classes synchronous or asynchronous? Do I need to be present at a specific day and time for each class period?</h3></summary>
             <div class="prose">
-              <p>Formats change depending on instructor preference or course initiatives. Most of our summer term intensive courses meet twice a week in an online seminar format, and participants are expected to be present for those meetings. Other MWS courses may have options for students who prefer to do an online class at their own pace, without designated meeting times, and some MWS courses include an option for both synchronous and asynchronous participation. Check with our Registrar for more information about the format of specific classes.</p>
+              <p>Formats change depending on instructor preference or course initiatives. Most of our summer term intensive courses meet twice a week in an online seminar format, and participants are expected to be present for those meetings. Other MWS courses may have options for students who prefer to do an online class at their own pace, without designated meeting times, and some MWS courses include an option for both synchronous and asynchronous participation. MWS-E and MA-EL courses combine work at your own pace with about six live Zoom sessions per course. Check with our Registrar for more information about the format of specific classes.</p>
             </div>
           </details>
         </div>

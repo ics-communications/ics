@@ -1,6 +1,6 @@
 # ics
 
-The interim website of the Institute for Christian Studies, www.icscanada.edu, moved from Google Sites. Plain HTML, CSS and JavaScript for GitHub Pages. It is a facelift: the menu and the page addresses are the ones the old site had.
+The interim website of the Institute for Christian Studies, www.icscanada.edu, moved from Google Sites. Plain HTML, CSS and JavaScript for GitHub Pages. It is a facelift: the page addresses are the ones the old site had. The menu is grouped the way the reorganized site groups it.
 
 ## Layout
 
@@ -9,6 +9,7 @@ index.html                 landing page
 about/ academics/ admissions/ research/   one file per page, at its old address
 partials/                  the one source for the header, menu, footer and head tags
   menu.json                the whole menu, used for the desktop bar and the phone menu
+  portal.json              every work in the Research Portal
 css/styles.css             shared design system: fonts, colours, buttons, footer, forms
 css/header.css             the header
 css/pages/<name>.css       what one page needs beyond the shared rules
@@ -51,7 +52,19 @@ To forward an old address, add it to `forwards.json` and run `node scripts/build
 
 To preview locally: `npx http-server -c-1`.
 
+## Research Portal
+
+`research/portal/` is written from `partials/portal.json`, which was imported from the old Blogger portal. To add or correct a work, edit that file, put its picture in `assets/images/research-portal/`, then run:
+
+```bash
+node scripts/build-portal.mjs
+node scripts/build-chrome.mjs
+```
+
 ## Academic calendar and course timetable
+
+On both pages the next term moves to the top one month before it starts, as in the catalogue at courses.icscanada.edu.
+
 
 Both are written into the page from a Google Sheet every hour by GitHub Actions. Edit the sheet, not the markup between the `CALENDAR` or `TIMETABLE` comments.
 

@@ -6,7 +6,7 @@
   /* Phone menu */
   var burger = document.querySelector('.ics-burger');
   var menu = document.getElementById('mobileMenu');
-  var desktop = window.matchMedia('(min-width: 1201px)');
+  var header = document.querySelector('.ics-header');
 
   /* While the menu is open, the page behind it can't be reached. */
   function setPageInert(on) {
@@ -37,7 +37,10 @@
     menu.addEventListener('click', function (e) {
       if (e.target.closest('a')) closeMenu();
     });
-    desktop.addEventListener('change', closeMenu);
+    /* header.html adds is-wide when the full menu fits again. */
+    window.addEventListener('resize', function () {
+      if (header.classList.contains('is-wide')) closeMenu();
+    });
   }
 
   /* Dropdowns open on hover in CSS. The arrow buttons open them for

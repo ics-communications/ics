@@ -1,6 +1,9 @@
 /* Site header: the masthead of perspective.icscanada.edu (assets/chrome.css)
-   carrying the full icscanada.edu menu. Black bar, white uppercase links, red
-   underline, red Donate button, full-screen menu at 1200px and below.
+   with the menu organized as in ics-site-reorg: a few sections, and a panel
+   with one column per group where a section is long. Black bar, white
+   uppercase links, red underline, red Donate button. The row always stays on
+   one line: header.html adds .is-wide when it fits, otherwise the header is
+   logo, search, Donate and a button for the full-screen menu.
    The markup comes from partials/header.html and partials/menu.json. */
 .ics-header,
 .ics-mobile-menu {
@@ -8,6 +11,7 @@
   --brand-red:  #D31145;
   --paper:      #FFFFFF;
   --nav-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --pad: clamp(16px, 4vw, 64px);
 }
 
 :where(.ics-header) ul { margin: 0; padding: 0; }
@@ -29,26 +33,30 @@
 }
 
 .ics-header__inner {
+  position: relative;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 0 clamp(16px, 4vw, 64px);
+  padding: 0 var(--pad);
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 16px;
-  padding-top: 18px;
+  gap: 12px;
+  min-height: 69px;
 }
+.ics-header__inner > * { flex-shrink: 0; }
 
-.ics-header__logo-link { display: flex; align-items: center; flex-shrink: 0; }
-.ics-header__logo-img  { height: 53px; width: auto; display: block; }
+.ics-header__logo-link { display: flex; align-items: center; margin-right: auto; }
+.ics-header__logo-img  { height: 30px; width: auto; display: block; }
+.ics-header__actions { display: flex; align-items: center; gap: 12px; }
 
-/* Eleven menu items do not fit beside the logo, so the menu takes its own
-   row under it. From 1800px there is room for one row, as on Perspective. */
-.ics-header__nav { order: 3; flex: 0 0 100%; }
-.ics-header__actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-.ics-nav { display: flex; align-items: center; justify-content: space-between; list-style: none; margin: 8px -10px 0; }
+.js .ics-header__nav { display: none; }
+.js .ics-header.is-wide .ics-header__nav { display: block; align-self: stretch; }
+.js .ics-header:not(.is-wide) .ics-burger { display: flex; }
+.ics-header.is-wide .ics-header__inner { min-height: 88px; }
+.ics-header.is-wide .ics-header__logo-img { height: 46px; }
+
+.ics-nav { display: flex; align-items: stretch; height: 100%; list-style: none; }
 .ics-nav__item { position: relative; display: flex; align-items: center; }
+.ics-nav__item--panel { position: static; }
 
 .ics-nav__link {
   display: inline-flex;
@@ -136,9 +144,6 @@
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   z-index: 200;
 }
-/* The last groups open leftward so they stay on the screen. */
-.ics-nav__item:nth-last-child(-n+4) .ics-dropdown { left: auto; right: 0; }
-.ics-nav__item:nth-last-child(-n+4) .ics-dropdown__link { text-align: right; }
 .ics-nav__item:hover .ics-dropdown,
 .ics-nav__toggle[aria-expanded="true"] + .ics-dropdown,
 html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
@@ -157,7 +162,6 @@ html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
   letter-spacing: 0.08em;
   line-height: 1.6;
   text-transform: uppercase;
-  text-align: left;
   color: var(--paper);
 }
 .ics-dropdown__link:hover,
@@ -167,6 +171,43 @@ html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
   text-decoration-color: var(--brand-red);
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
+}
+
+/* Panels: one column per group, lined up with the right edge of the bar. */
+.ics-dropdown--panel {
+  left: auto;
+  right: var(--pad);
+  display: flex;
+  gap: 0 16px;
+  padding: 22px 12px 18px;
+}
+.ics-dropdown--panel ul { list-style: none; }
+.ics-dropdown--panel .ics-dropdown__link {
+  padding: 5px 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+}
+.ics-dropdown--panel .ics-dropdown__link:hover,
+.ics-dropdown--panel .ics-dropdown__link[aria-current] { color: var(--paper); }
+.ics-dropdown__group {
+  display: block;
+  margin-bottom: 6px;
+  padding: 5px 12px 9px;
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+  font-family: var(--nav-sans);
+  font-size: 12.8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255,255,255,0.66);
+}
+a.ics-dropdown__group { color: var(--paper); }
+a.ics-dropdown__group:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--brand-red);
+  text-underline-offset: 4px;
 }
 
 .ics-burger {
@@ -256,6 +297,17 @@ html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
   text-transform: uppercase;
   color: rgba(255,255,255,0.8);
 }
+.ics-mobile-menu__heading {
+  display: block;
+  padding: 18px 0 4px;
+  font-family: var(--nav-sans);
+  font-size: 13.6px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.62);
+}
+a.ics-mobile-menu__heading { color: var(--paper); }
 .ics-mobile-menu__sublink:hover { color: var(--paper); }
 .ics-mobile-menu [aria-current] {
   color: var(--paper);
@@ -275,24 +327,16 @@ html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
 }
 .skip-link:focus { top: 16px; }
 
-@media (min-width: 1800px) {
-  .ics-header__inner { flex-wrap: nowrap; max-width: 1800px; min-height: 100px; padding-top: 0; }
-  .ics-header__nav { order: 0; flex: 1 1 auto; }
-  .ics-nav { justify-content: flex-end; margin: 0; }
-}
-@media (max-width: 1200px) {
-  .js .ics-header__nav,
+/* Without JavaScript the menu wraps under the logo. */
+html:not(.js) .ics-header__inner { flex-wrap: wrap; }
+html:not(.js) .ics-nav { flex-wrap: wrap; }
+
+/* On phones Donate moves into the menu. */
+@media (max-width: 480px) {
   .ics-nav__link--donate { display: none; }
-  .js .ics-burger { display: flex; }
-  .ics-header__inner { padding: 0 clamp(16px, 4vw, 32px); min-height: 69px; }
-  .ics-header__logo-img { height: 30px; }
-  html:not(.js) .ics-nav { flex-wrap: wrap; justify-content: flex-start; }
 }
 @media (max-width: 360px) {
   .ics-header__logo-img { height: 26px; }
-}
-@media (min-width: 1201px) {
-  .ics-mobile-menu { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ics-dropdown, .ics-burger span, .ics-nav__caret { transition: none !important; }

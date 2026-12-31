@@ -47,12 +47,14 @@ function routeOf(file) {
 
 const isLocal = (href) => href && href.startsWith('/');
 
-/* The section a page belongs to: the menu group that lists it, else the
-   group whose landing page shares its first folder. */
+/* A menu item can be a group with items of its own. */
+const flat = (items = []) => items.flatMap((i) => (i.items ? [...(i.href ? [i] : []), ...flat(i.items)] : [i]));
+
+/* The section a page belongs to: the menu section that lists it, else the
+   one whose landing page shares its first folder. */
 function sectionOf(route) {
-  if (route === '/') return MENU.find((m) => m.href === '/');
-  return MENU.find((m) => m.href === route || (m.items || []).some((i) => i.href === route))
-    || MENU.find((m) => isLocal(m.href) && m.href !== '/' && route.startsWith(m.href));
+  return MENU.find((m) => m.href === route || flat(m.items).some((i) => i.href === route))
+    || MENU.find((m) => isLocal(m.href) && route.startsWith(m.href));
 }
 
 function menus(route, root) {
@@ -62,26 +64,38 @@ function menus(route, root) {
     const current = item.href === route ? ' aria-current="page"' : '';
     return `<a class="${cls}" href="${esc(url(item.href))}"${current}>${esc(item.label)}</a>`;
   };
+  const heading = (g, cls) => (g.href ? link(g, cls) : `<span class="${cls}">${esc(g.label)}</span>`);
+
+  /* A section with groups opens a panel with one column per group. */
+  const panel = (m, id) => {
+    const list = (items, pad) => items.map((i) => `${pad}<li>${link(i, 'ics-dropdown__link')}</li>`).join('\n');
+    if (!m.items.some((i) => i.items)) return `          <ul class="ics-dropdown" id="${id}">\n${list(m.items, '            ')}\n          </ul>`;
+    const cols = m.items.map((g) => `            <div class="ics-dropdown__col">${heading(g, 'ics-dropdown__group')}\n              <ul>\n${list(g.items, '                ')}\n              </ul>\n            </div>`).join('\n');
+    return `          <div class="ics-dropdown ics-dropdown--panel" id="${id}">\n${cols}\n          </div>`;
+  };
 
   const desktop = MENU.map((m, n) => {
     const id = `nav-${n + 1}`;
     const active = m === section ? ' ics-nav__item--active' : '';
     if (!m.items) return `        <li class="ics-nav__item${active}">${link(m, 'ics-nav__link')}</li>`;
+    const wide = m.items.some((i) => i.items) ? ' ics-nav__item--panel' : '';
     const caret = '<span class="ics-nav__caret" aria-hidden="true"></span>';
     const top = m.href
       ? `${link(m, 'ics-nav__link')}<button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="${id}" aria-label="${esc(m.label)} submenu">${caret}</button>`
       : `<button class="ics-nav__link ics-nav__toggle" type="button" aria-expanded="false" aria-controls="${id}">${esc(m.label)}${caret}</button>`;
-    const items = m.items.map((i) => `            <li>${link(i, 'ics-dropdown__link')}</li>`).join('\n');
-    return `        <li class="ics-nav__item${active}">${top}\n          <ul class="ics-dropdown" id="${id}">\n${items}\n          </ul>\n        </li>`;
+    return `        <li class="ics-nav__item${wide}${active}">${top}\n${panel(m, id)}\n        </li>`;
   }).join('\n');
 
-  const mobile = MENU.map((m) => {
+  const sub = (i) => `      ${link(i, 'ics-mobile-menu__sublink')}`;
+  const mobile = [`    ${link({ label: 'Home', href: '/' }, 'ics-mobile-menu__link')}`, ...MENU.map((m) => {
     if (!m.items) return `    ${link(m, 'ics-mobile-menu__link')}`;
     /* The section's own page comes first, unless the list already has it. */
-    const own = m.href && !m.items.some((i) => i.href === m.href) ? [m] : [];
-    const items = [...own, ...m.items].map((i) => `      ${link(i, 'ics-mobile-menu__sublink')}`).join('\n');
+    const own = m.href && !flat(m.items).some((i) => i.href === m.href) ? [{ label: `${m.label} overview`, href: m.href }] : [];
+    const items = [...own.map(sub), ...m.items.map((i) => (i.items
+      ? `      ${heading(i, 'ics-mobile-menu__heading')}\n${i.items.map(sub).join('\n')}`
+      : sub(i)))].join('\n');
     return `    <details class="ics-mobile-menu__group"${m === section ? ' open' : ''}>\n      <summary class="ics-mobile-menu__link">${esc(m.label)}<span class="ics-nav__caret" aria-hidden="true"></span></summary>\n${items}\n    </details>`;
-  }).join('\n');
+  })].join('\n');
 
   return { desktop, mobile };
 }

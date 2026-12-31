@@ -175,6 +175,9 @@
       h.score = h.per.reduce(function (sum, s, i) {
         return sum + s * Math.log(1 + pages.length / (df[i] || 1));   // rare words say more
       }, 0);
+      // A single work in the portal comes after the site's own pages, unless
+      // its title is what was typed.
+      if (/research\/portal\/./.test(h.page.url)) h.score *= 0.5;
       if (h.page.ft === phrase) h.score += 30;
       else if (words.length > 1 && h.page.ft.indexOf(phrase) >= 0) h.score += 15;
     });

@@ -59,6 +59,18 @@
 .page-hero--open .page-hero__photo + .page-hero__veil {
   background: linear-gradient(90deg, var(--wine-deep) 0%, rgba(122,10,28,0.92) 28%, rgba(122,10,28,0.5) 60%);
 }
+/* A person, shown whole: the picture keeps its height at the right edge and
+   fades out to the left. */
+.page-hero--portrait { display: grid; align-items: center; min-height: 23rem; }
+.page-hero--portrait .container { width: 100%; }
+.page-hero--portrait .page-hero__photo {
+  left: auto;
+  width: auto;
+  max-width: none;
+  object-fit: fill;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%);
+  mask-image: linear-gradient(90deg, transparent, #000 40%);
+}
 .page-hero .container { position: relative; }
 .page-hero__trail {
   font-size: 0.82rem;
@@ -426,4 +438,40 @@
   .page-hero, .closing { background: none; }
   .page-hero__photo, .page-hero__veil, .closing__photo, .closing__veil, .video, .player { display: none; }
   .page-hero__title, .page-hero__trail a, .closing h2 { color: #000; }
+}
+
+/* --------------------------------------- report cards (Justice and Faith) */
+.reports { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+.report {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--rule-soft);
+  border-top: 4px solid var(--accent);
+}
+.report__chart { padding: 1.5rem; border-bottom: 1px solid var(--rule-soft); }
+.report__chart img { display: block; width: 100%; height: 14rem; object-fit: contain; }
+.report__body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem; }
+.report__kind { margin: 0 0 .35rem; font-size: .85rem; font-weight: 600; color: var(--accent); }
+.report__title { margin: 0 0 .6rem; font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; color: var(--wine); }
+/* The whole card opens the report. */
+.report__title a::after { content: ""; position: absolute; inset: 0; }
+.report:hover .report__title a { text-decoration: underline; }
+.report:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.report__meta { margin: auto 0 0; padding-top: 1rem; font-size: .9rem; }
+.reports__ask { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2.5rem; }
+.reports__ask p { margin: 0; font-size: 1.15rem; }
+@media (max-width: 760px) { .reports { grid-template-columns: 1fr; } }
+
+/* On phones the face sits above the title. */
+@media (max-width: 700px) {
+  .page-hero--portrait { align-items: end; min-height: 25rem; padding-bottom: 2.2rem; }
+  .page-hero--portrait .page-hero__photo {
+    right: -8rem;
+    height: 17rem;
+    -webkit-mask-image: linear-gradient(0deg, transparent, #000 25%);
+    mask-image: linear-gradient(0deg, transparent, #000 25%);
+  }
+  .page-hero--portrait .page-hero__photo + .page-hero__veil { background: rgba(122, 10, 28, 0.55); }
 }
