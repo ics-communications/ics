@@ -12,7 +12,7 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  /* Crimson core, ICS brand red */
+  /* Crimson core — ICS brand red */
   --wine:        #9B0D24;
   --wine-deep:   #7A0A1C;
   --wine-mid:    #BE0B28;
@@ -27,7 +27,7 @@
   --accent-pale:  #EEDACA;
   --accent-deep:  #7A4020;
 
-  /* Warm Umber, tertiary */
+  /* Warm Umber — tertiary */
   --teal:         #7A5C3A;
   --teal-light:   #A07A4E;
   --teal-muted:   #6B4E30;
@@ -40,7 +40,7 @@
   --parchment:   #F0E9DD;
   --text-dark:   #2E1318;
   --text-body:   #3A3330;
-  --text-muted:  #706963;
+  --text-muted:  #857E78;
   --text-on-dark:#E8C2C2;
   --border-light:rgba(155,13,36,0.08);
 
@@ -68,10 +68,6 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 a { text-decoration: none; color: inherit; }
-::selection { background: var(--accent-pale); color: var(--text-dark); }
-:where(a, button, summary):focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
-.site-footer :focus-visible { outline: 2px solid var(--accent-on-wine); outline-offset: 3px; }
-#main:focus { outline: none; }
 
 .container {
   max-width: 1200px;
@@ -154,7 +150,7 @@ a { text-decoration: none; color: inherit; }
 .btn-arrow:hover::after { transform: translateX(3px); }
 
 /* ================================================================
-   HERO, Campaign-forward, ~60vh
+   HERO — Campaign-forward, ~60vh
    ================================================================ */
 .hero {
   position: relative;
@@ -559,7 +555,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* ================================================================
-   WHO WE ARE, mission strip
+   WHO WE ARE — mission strip
    ================================================================ */
 .mission-strip {
   background: var(--wine);
@@ -616,7 +612,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* ================================================================
-   PRESIDENT, portrait beside name, role and bio
+   PRESIDENT — portrait beside name, role and bio
    ================================================================ */
 .president {
   padding: 4.5rem 0 5rem;
@@ -785,7 +781,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* ================================================================
-   PROGRAMS, 3 groups
+   PROGRAMS — 3 groups
    ================================================================ */
 .programs {
   padding: 4.5rem 0 5rem;
@@ -922,7 +918,7 @@ a { text-decoration: none; color: inherit; }
 .program-group--teal .program-group__link:hover { color: var(--teal-deep); }
 
 /* ================================================================
-   MWS-E SPOTLIGHT, full-width feature
+   MWS-E SPOTLIGHT — full-width feature
    ================================================================ */
 .spotlight {
   position: relative;
@@ -1221,7 +1217,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* ================================================================
-   FEEDS, Facebook + Events
+   FEEDS — Facebook + Events
    ================================================================ */
 .feeds {
   padding: 0 0 5rem;
@@ -1446,6 +1442,8 @@ a { text-decoration: none; color: inherit; }
 .events-widget__scroll::-webkit-scrollbar-track { background: transparent; }
 .events-widget__scroll::-webkit-scrollbar-thumb { background: rgba(155,13,36,0.12); border-radius: 4px; }
 
+.events-widget__loading,
+.events-widget__error,
 .events-widget__empty {
   text-align: center;
   padding: 3rem 1.5rem;
@@ -1462,6 +1460,16 @@ a { text-decoration: none; color: inherit; }
   transition: color 0.2s ease;
 }
 .events-widget__empty-link:hover { color: var(--wine); }
+
+.events-widget__loading-spinner {
+  width: 26px; height: 26px;
+  border: 2.5px solid var(--border-light);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 0.8rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 
 .event-card {
   display: grid;
@@ -1515,8 +1523,6 @@ a { text-decoration: none; color: inherit; }
 }
 
 .event-card__info { min-width: 0; }
-/* The card is a link, so its parts are spans laid out as blocks. */
-.event-card__title, .event-card__time, .event-card__location { display: block; }
 
 .event-card__title {
   font-family: var(--serif);
@@ -1682,10 +1688,6 @@ a { text-decoration: none; color: inherit; }
   font-style: normal;
 }
 
-.footer__email { color: var(--accent-on-wine); }
-.footer__email:hover,
-.footer__bottom a:hover { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
-
 .footer__heading {
   font-size: 0.65rem;
   font-weight: 700;
@@ -1714,7 +1716,7 @@ a { text-decoration: none; color: inherit; }
   justify-content: space-between;
   align-items: center;
   font-size: 0.75rem;
-  color: rgba(232,194,194,0.85);
+  color: rgba(212,172,172,0.5);
 }
 
 .footer__social {
@@ -1741,7 +1743,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* ================================================================
-   FORMS, the card form first built for the membership page, shared
+   FORMS — the card form first built for the membership page, shared
    so every on-site form reads the same: square cream card, copper
    top rule, wine labels and focus.
    ================================================================ */
@@ -2051,7 +2053,7 @@ select.rsvp-form__input {
 }
 
 /* ================================================================
-   RESPONSIVE, TABLET (max-width: 1024px)
+   RESPONSIVE — TABLET (max-width: 1024px)
    ================================================================ */
 @media (max-width: 1024px) {
   .spotlight__grid { gap: 2.5rem; }
@@ -2061,7 +2063,7 @@ select.rsvp-form__input {
 }
 
 /* ================================================================
-   RESPONSIVE, MOBILE (max-width: 768px)
+   RESPONSIVE — MOBILE (max-width: 768px)
    ================================================================ */
 @media (max-width: 768px) {
   /* Scale down base font for mobile */
@@ -2225,7 +2227,7 @@ select.rsvp-form__input {
 }
 
 /* ================================================================
-   RESPONSIVE, SMALL MOBILE (max-width: 480px)
+   RESPONSIVE — SMALL MOBILE (max-width: 480px)
    ================================================================ */
 @media (max-width: 480px) {
   html { font-size: 95%; }
@@ -2284,7 +2286,7 @@ select.rsvp-form__input {
 }
 
 /* ================================================================
-   RESPONSIVE, VERY SMALL (max-width: 360px)
+   RESPONSIVE — VERY SMALL (max-width: 360px)
    ================================================================ */
 @media (max-width: 360px) {
   html { font-size: 90%; }
@@ -2346,7 +2348,13 @@ select.rsvp-form__input {
     transform: none;
     transition: none;
   }
+  .events-widget__loading-spinner {
+    animation: none;
+  }
   .btn, .program-group, .course-card, .announce__cta {
     transition: none;
   }
 }
+
+/* The skip link moves focus here; the page itself needs no outline. */
+#main:focus { outline: none; }

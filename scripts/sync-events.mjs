@@ -181,9 +181,6 @@ function shape(e) {
   const zone = timed ? ZONE : 'UTC';
   const start = new Date(timed ? e.start.dateTime : `${e.start.date}T00:00:00Z`);
   const end = new Date(timed ? e.end.dateTime : `${e.end.date}T00:00:00Z`);
-  /* All-day events end on the day after their last day. */
-  const last = timed ? end : new Date(end.getTime() - 86400000);
-  const long = (d) => part(d, { month: 'long', day: 'numeric' }, zone);
   const clock = (d) => part(d, { hour: 'numeric', minute: '2-digit', hour12: true }, zone)
     .replace(':00', '').replace(/a\.?m\.?/i, 'AM').replace(/p\.?m\.?/i, 'PM');
   return {
@@ -195,8 +192,7 @@ function shape(e) {
     month: part(start, { month: 'short' }, zone).replace('.', ''),
     monthYear: part(start, { month: 'long', year: 'numeric' }, zone),
     day: part(start, { day: 'numeric' }, zone),
-    when: timed ? `${clock(start)} to ${clock(end)} ET`
-      : last > start ? `${long(start)} to ${long(last)}` : 'All day',
+    when: timed ? clock(start) : 'All day',
     first: timed ? part(start, { year: 'numeric', month: '2-digit', day: '2-digit' }, ZONE) : e.start.date,
     /* The moment the event is over, for js/events.js. */
     over: timed ? e.end.dateTime : e.end.date,
@@ -210,13 +206,13 @@ function cards(events) {
   return events.map((e) => {
     const divider = e.monthYear === month ? '' : `<div class="events-month-divider">${e.monthYear}</div>\n`;
     month = e.monthYear;
-    return `${divider}<a class="event-card" href="${esc(e.url)}" target="_blank" rel="noopener" data-start="${e.first}" data-over="${e.over}">`
-      + `<span class="event-card__date-badge"><span class="event-card__month">${e.month}</span><span class="event-card__day">${e.day}</span></span>`
-      + `<span class="event-card__info"><span class="event-card__title">${esc(e.title)}</span>`
-      + `<span class="event-card__time">${e.when}</span>`
-      + (e.location ? `<span class="event-card__location">${esc(e.location)}</span>` : '')
-      + (e.description ? `<span class="event-card__description">${esc(e.description)}</span>` : '')
-      + '</span></a>';
+    return `${divider}<a class="event-card" href="${esc(e.url)}" target="_blank" rel="noopener" data-start="${e.first}" data-over="${e.over}"${e.timed ? ` data-at="${e.raw.start.dateTime}"` : ''} style="text-decoration:none">`
+      + `<div class="event-card__date-badge"><span class="event-card__month">${e.month}</span><span class="event-card__day">${e.day}</span></div>`
+      + `<div class="event-card__info"><div class="event-card__title">${esc(e.title)}</div>`
+      + `<div class="event-card__time">${e.when}</div>`
+      + (e.location ? `<div class="event-card__location">${esc(e.location)}</div>` : '')
+      + (e.description ? `<div class="event-card__description">${esc(e.description)}</div>` : '')
+      + '</div></a>';
   }).join('\n');
 }
 

@@ -7,7 +7,7 @@
 
    The page is set as a ledger rather than a grid of cards: a
    ruled date column, month names standing in the margin, and
-   one surface, the term actually running, lifted off the
+   one surface — the term actually running — lifted off the
    page ground. A reader scanning for a single deadline should
    find it by running a finger down one aligned column.
    ============================================================ */
@@ -68,7 +68,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent-on-wine);
+  color: var(--accent-light);
   margin-bottom: 1rem;
   font-family: inherit;
   opacity: initial;
@@ -208,8 +208,8 @@
 .cal-term__status--past     { background: var(--cal-past); }
 
 /* The one surface lifted off the page ground: the term actually
-   running. Uses the site's card idiom, hairline box, 3px accent
-   rule along the top, so it reads as part of the same family. */
+   running. Uses the site's card idiom — hairline box, 3px accent
+   rule along the top — so it reads as part of the same family. */
 .cal-term--current {
   background: var(--cream-warm);
   border: 1px solid var(--cal-rule-soft);
@@ -371,7 +371,7 @@
 }
 
 /* Category: a dot plus a word. Deliberately not a coloured bar down
-   the side of every row, at this row count that reads as noise. */
+   the side of every row — at this row count that reads as noise. */
 .cal-ev__cat {
   display: inline-flex;
   align-items: center;
@@ -406,7 +406,7 @@
   color: var(--wine);
 }
 
-/* Passed, but still readable, a student may be checking what a
+/* Passed, but still readable — a student may be checking what a
    deadline was, not only when the next one is. */
 .cal-ev.is-past .cal-ev__day,
 .cal-ev.is-past .cal-ev__title {

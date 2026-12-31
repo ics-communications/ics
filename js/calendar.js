@@ -1,4 +1,4 @@
-/* Academic Calendar, put the reader's own "now" into the page.
+/* Academic Calendar — put the reader's own "now" into the page.
 
    The page ships from scripts/sync-calendar.mjs with every term already in
    the markup, oldest first, so it is complete and readable with no
@@ -12,7 +12,7 @@
        marks where today falls, and the next date is called out.
 
    Without this file the visitor still gets the whole calendar in
-   chronological order, worse, but never broken. Nothing here fetches.
+   chronological order — worse, but never broken. Nothing here fetches.
 
    Usage: <script src="../js/calendar.js" defer></script>. */
 (function () {
@@ -76,7 +76,7 @@
       var end = parseISO(term.getAttribute('data-end'));
 
       /* A term with unreadable dates is left where it is rather than
-         guessed at, it stays visible, which is the safe failure. */
+         guessed at — it stays visible, which is the safe failure. */
       if (!start || !end) { upcoming.push(term); return; }
 
       if (now > end) past.push(term);
@@ -166,7 +166,7 @@
       'Dates for the coming term are not published yet'));
     box.appendChild(el('p', 'cal-empty__body',
       'Every term listed here has finished. The calendar for the term ahead ' +
-      'is usually posted a few months in advance. Past terms are below, and ' +
+      'is usually posted a few months in advance — past terms are below, and ' +
       'the Registrar can confirm a date in the meantime.'));
 
     var link = el('a', 'inline-link', 'academic-registrar@icscanada.edu');
@@ -203,7 +203,7 @@
     });
 
     /* When nothing current or upcoming is left, the archive is the only
-       content there is, so it opens rather than hiding behind a click. */
+       content there is — so it opens rather than hiding behind a click. */
     if (openByDefault) box.open = true;
 
     box.appendChild(body);
@@ -254,7 +254,7 @@
     var now = today();
     var groups = classify(terms, now);
 
-    /* If no term is running, a gap between terms, the next one to start
+    /* If no term is running — a gap between terms — the next one to start
        leads the page, so the top of the page is never empty. */
     var lead = groups.current;
     var rest = groups.upcoming;
@@ -269,8 +269,8 @@
     order = order.concat(rest);
 
     /* Re-append in the order we just decided. Moving the existing nodes,
-       rather than rebuilding them, keeps the markup, and the print
-       stylesheet, working on exactly what the reader sees. Terms that end
+       rather than rebuilding them, keeps the markup — and the print
+       stylesheet — working on exactly what the reader sees. Terms that end
        up in the archive are moved out of this container below. */
     order.forEach(function (term) {
       host.appendChild(term);
