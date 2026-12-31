@@ -1,16 +1,15 @@
 [
   { "label": "Programs", "href": "/academics/", "items": [
-    { "label": "Philosophy", "items": [
+    { "label": "Philosophy", "href": "/academics/philosophy", "items": [
       { "label": "MA in Philosophy", "href": "/academics/master-of-arts-in-philosophy" },
-      { "label": "PhD Program", "href": "/academics/phd-program/" },
-      { "label": "TST Affiliation", "href": "/academics/tst-affiliation" }
+      { "label": "PhD Program", "href": "/academics/phd-program/" }
     ] },
     { "label": "Teacher Education", "href": "https://education.icscanada.edu/", "items": [
       { "label": "MWS in Education (MWS-E)", "href": "https://education.icscanada.edu/mwse" },
       { "label": "MA in Educational Leadership (MA-EL)", "href": "https://education.icscanada.edu/mael" },
       { "label": "Christian Educator Certificates", "href": "https://education.icscanada.edu/educator-certificates" }
     ] },
-    { "label": "Lifelong Learning", "items": [
+    { "label": "Lifelong Learning", "href": "/academics/lifelong-learning", "items": [
       { "label": "Master of Worldview Studies", "href": "/academics/master-of-worldview-studies/" },
       { "label": "ART in Orvieto", "href": "https://art-in-orvieto.icscanada.edu/" },
       { "label": "Free to be Faithful", "href": "https://f2bf.icscanada.edu/" }
@@ -30,7 +29,7 @@
     { "label": "MA/PhD Application Form", "href": "/admissions/maphd-application-form" },
     { "label": "Prospective Students", "href": "/admissions/" },
     { "label": "Admission Requirements & Modes of Study", "href": "/admissions/admission-requirements-modes-of-study" },
-    { "label": "2026-2027 Tuition & Fees", "href": "/admissions/tuition-fees" },
+    { "label": "Tuition & Fees", "href": "/admissions/tuition-fees" },
     { "label": "Financial Aid", "href": "/admissions/financial-aid" },
     { "label": "International Students", "href": "/admissions/international-students" },
     { "label": "FAQ", "href": "/faq" }
@@ -48,11 +47,10 @@
     { "label": "The Institute", "items": [
       { "label": "Our Story", "href": "/about/our-story" },
       { "label": "Mission & Educational Creed", "href": "/about/mission-educational-creed" },
+      { "label": "TST Affiliation", "href": "/academics/tst-affiliation" },
       { "label": "Events", "href": "/events" },
       { "label": "Perspective Magazine", "href": "https://perspective.icscanada.edu/" },
-      { "label": "Employment Opportunities", "href": "/about/employment-opportunities" },
-      { "label": "Accessibility Policy", "href": "/about/accessibility-policy" },
-      { "label": "Privacy Policy", "href": "/about/privacy-policy" }
+      { "label": "Employment Opportunities", "href": "/about/employment-opportunities" }
     ] },
     { "label": "Support ICS", "items": [
       { "label": "Become a Member", "href": "/about/become-a-member" },

@@ -5,7 +5,8 @@
    Each page needs: a title and a description that no other page uses; one
    official address (canonical) that matches where the page is; the same
    address in og:url; one h1; an alt on every image; and structured data that
-   parses. Forwarding pages and 404.html are left out. */
+   parses. Any fee on a program page must also be in the fee table.
+   Forwarding pages and 404.html are left out. */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +16,8 @@ const SKIP = new Set(['.git', '.github', 'node_modules', 'partials', 'templates'
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory()
   ? (SKIP.has(e.name) ? [] : walk(join(dir, e.name))) : e.name.endsWith('.html') ? [join(dir, e.name)] : []));
 
+/* Program pages repeat a few amounts from the fee table. */
+const FEES = readFileSync(join(ROOT, 'admissions/tuition-fees.html'), 'utf8');
 const problems = [];
 const seen = new Map();
 let count = 0;
@@ -42,6 +45,12 @@ for (const file of walk(ROOT)) {
   if (canonical ? canonical !== url : !noindex) say(`canonical is ${canonical || 'missing'}, expected ${url}`);
   const og = get(/<meta property="og:url" content="([^"]+)"/);
   if (og ? og !== url : !noindex) say(`og:url is ${og || 'missing'}, expected ${url}`);
+
+  if (/^academics\/(philosophy|phd-program|master-of)/.test(name)) {
+    for (const [fee] of html.matchAll(/\$\d[\d,]*/g)) {
+      if (!FEES.includes(fee)) say(`${fee} is not on the Tuition & Fees page`);
+    }
+  }
 
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) say(`${h1} h1 headings, expected 1`);

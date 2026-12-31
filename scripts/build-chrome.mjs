@@ -5,12 +5,14 @@
      node scripts/build-chrome.mjs --check   change nothing, fail if any page
                                              is out of date
 
-   Sources: partials/head.html, header.html, footer.html and menu.json.
+   Sources: partials/head.html, header.html, footer.html, menu.json and
+   programs.json.
    Each page carries marker pairs, and only what sits between them changes:
 
      <!-- site:head --> ... <!-- /site:head -->
      <!-- site:header --> ... <!-- /site:header -->
      <!-- site:footer --> ... <!-- /site:footer -->
+     <!-- site:program --> ... <!-- /site:program -->   pages in programs.json
 
    Every link is written relative to the page, so the site works both on a
    preview path such as /ics/ and at the root of the domain. */
@@ -28,6 +30,7 @@ const HEAD = partial('head.html');
 const HEADER = partial('header.html');
 const FOOTER = partial('footer.html');
 const MENU = JSON.parse(partial('menu.json'));
+const PROGRAMS = JSON.parse(partial('programs.json'));
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -53,6 +56,7 @@ const flat = (items = []) => items.flatMap((i) => (i.items ? [...(i.href ? [i] :
 /* The section a page belongs to: the menu section that lists it, else the
    one whose landing page shares its first folder. */
 function sectionOf(route) {
+  if (PROGRAMS.some((p) => p.pages.includes(route))) return MENU.find((m) => m.href === '/academics/');
   return MENU.find((m) => m.href === route || flat(m.items).some((i) => i.href === route))
     || MENU.find((m) => isLocal(m.href) && route.startsWith(m.href));
 }
@@ -101,6 +105,39 @@ function menus(route, root) {
   return { desktop, mobile };
 }
 
+/* The side navigation of a degree program. Under the current page it lists
+   that page's own sections, read from their headings. */
+function programNav(route, root, html) {
+  const program = PROGRAMS.find((p) => p.pages.includes(route));
+  if (!program) return '';
+  const url = (href) => esc(isLocal(href) ? root + href.slice(1) : href);
+  const sections = [...html.matchAll(/<section class="entry" id="([^"]+)">\s*(?:<div>)?<h2 class="entry__title">([\s\S]*?)<\/h2>/g)]
+    .map(([, id, title]) => `              <li><a href="#${id}">${title.replace(/<[^>]+>/g, '').trim()}</a></li>`).join('\n');
+  const item = (i) => {
+    const here = i.href === route;
+    const list = here && sections ? `\n            <ul class="program-nav__sections">\n${sections}\n            </ul>\n          ` : '';
+    return `          <li><a href="${url(i.href)}"${here ? ' aria-current="page"' : ''}>${esc(i.label)}</a>${list}</li>`;
+  };
+  const groups = program.groups.map((g) => `        <p class="program-nav__label">${esc(g.label)}</p>\n        <ul>\n${g.items.map(item).join('\n')}\n        </ul>`).join('\n');
+  const { apply } = program;
+  return `    <nav class="program-nav" aria-label="${esc(program.name)}">
+      <details open>
+        <summary>In this program</summary>
+${groups}
+        <a class="btn btn-accent program-nav__apply" href="${url(apply.href)}">${esc(apply.label)}${apply.note ? ` (${esc(apply.note)})` : ''}</a>
+      </details>
+    </nav>
+    <script>
+      /* Open beside the page, folded above it on a small screen. */
+      (function () {
+        var small = window.matchMedia('(max-width: 900px)'), box = document.querySelector('.program-nav details');
+        function set() { box.open = !small.matches; }
+        set();
+        small.addEventListener('change', set);
+      })();
+    </script>`;
+}
+
 function fill(html, name, content) {
   const re = new RegExp(`(<!-- site:${name} -->)[\\s\\S]*?(<!-- /site:${name} -->)`);
   return html.replace(re, (_, a, b) => `${a}\n${content}\n${b}`);
@@ -136,6 +173,7 @@ for (const file of pages()) {
   let next = fill(html, 'head', put(HEAD));
   next = fill(next, 'header', put(HEADER));
   next = fill(next, 'footer', put(FOOTER));
+  next = fill(next, 'program', programNav(route, root, html));
   if (next !== html) write(file, next);
 
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);

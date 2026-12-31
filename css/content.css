@@ -18,6 +18,7 @@
      6  Facts              .fact-ledger  .notice
      7  Pictures and media .figure  .tile  .video  .player
      8  Closing band       .closing
+     9  Degree programs    .program  .program-nav  .glance  .compare
    ============================================================ */
 
 :root {
@@ -412,6 +413,84 @@
 .closing p strong { font-weight: 600; }
 .closing :focus-visible { outline-color: var(--accent-on-wine); }
 
+/* -------------------------------------------- 9 degree programs */
+/* The program's own navigation on the left, its page on the right. The
+   navigation is written by scripts/build-chrome.mjs from programs.json. */
+.program {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 46rem);
+  column-gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+.program__main { min-width: 0; }
+.program__main > .entry { grid-template-columns: minmax(0, 1fr); }
+.program__main > .entry:first-child { border-top: 0; padding-top: 0; }
+.program__main > .entry:last-child { padding-bottom: 0; }
+.program__main .entry__body { grid-column: 1; }
+
+.program-nav {
+  position: sticky;
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin-left: -0.6rem;
+  padding-left: 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.program-nav summary { display: none; }
+.program-nav ul { list-style: none; }
+.program-nav__label { font-weight: 600; color: var(--text-dark); padding-bottom: 0.45rem; border-bottom: 1px solid var(--rule); margin-bottom: 0.35rem; }
+ul + .program-nav__label { margin-top: 1.4rem; }
+.program-nav li a {
+  display: flex;
+  align-items: center;
+  min-height: 2.1rem;
+  padding: 0.3rem 0.4rem;
+  margin-left: -0.4rem;
+  color: var(--text-body);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
+}
+.program-nav li a:hover { color: var(--wine); text-decoration-color: currentColor; }
+.program-nav li a[aria-current] { color: var(--wine); font-weight: 600; text-decoration-color: var(--accent); }
+.program-nav__sections { padding: 0 0 0.4rem 0.9rem; font-size: 0.86rem; }
+.program-nav__sections li a { min-height: 1.9rem; }
+.program-nav__apply { width: 100%; justify-content: center; margin-top: 1.5rem; text-align: center; }
+.program-nav :focus-visible { outline-offset: -2px; }
+.program-nav__apply:focus-visible { outline-color: var(--cream); outline-offset: -5px; }
+/* In a short window the list scrolls and Apply stays in view. */
+@media (min-width: 901px) and (max-height: 800px) {
+  .program-nav__apply { position: sticky; bottom: 0; margin-top: 1rem; box-shadow: 0 -0.8rem 0.8rem var(--cream); }
+  .program-nav__apply:hover { transform: none; box-shadow: 0 -0.8rem 0.8rem var(--cream); }
+}
+@media (pointer: coarse) { .program-nav li a, .program-nav__sections li a { min-height: 44px; } }
+
+/* The facts a prospective student asks for first. */
+.glance { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
+.glance:has(.figure) { grid-template-columns: minmax(0, 1fr) 9rem; }
+.entry__body.glance > * { margin-top: 0; }
+.glance .fact-ledger > div { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); }
+.glance dd a, .compare a { color: var(--accent-muted); text-decoration: underline; text-underline-offset: 0.22em; text-decoration-color: rgba(168, 90, 50, 0.4); }
+.glance dd a:hover, .compare a:hover { color: var(--wine); text-decoration-color: currentColor; }
+
+.compare { width: 100%; max-width: 60rem; border-collapse: collapse; line-height: 1.6; color: var(--text-body); }
+.compare th, .compare td { padding: 0.95rem 2rem 0.95rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.compare thead > tr > * { border-bottom: 2px solid var(--wine); font-family: var(--serif); font-size: 1.15rem; }
+.compare thead a { color: var(--wine); }
+.compare tbody th { width: 12rem; font-weight: 600; color: var(--text-dark); }
+.compare__title { margin-bottom: 0.8rem; }
+.compare__next { margin-top: 2rem; }
+@media (max-width: 1100px) {
+  .glance:has(.figure) { grid-template-columns: minmax(0, 1fr); }
+  .glance .figure { display: none; }
+  .glance .fact-ledger > div { grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); }
+}
+
 /* ------------------------------------------------ narrow screens */
 @media (max-width: 900px) {
   .page-hero { padding: 3rem 0 2.8rem; }
@@ -420,15 +499,43 @@
   .entry { grid-template-columns: minmax(0, 1fr); padding: 2.2rem 0; }
   .entry__body { grid-column: 1; }
   .fold > .prose { padding-right: 0; }
+  .program { grid-template-columns: minmax(0, 1fr); row-gap: 2.4rem; }
+  .program-nav { position: static; max-height: none; margin-left: 0; padding-left: 0; border: 1px solid var(--rule); background: var(--cream-warm); }
+  .program-nav summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--wine);
+    cursor: pointer;
+    list-style: none;
+  }
+  .program-nav summary::-webkit-details-marker { display: none; }
+  .program-nav summary::after { content: ''; width: 0.5rem; height: 0.5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .program-nav [open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .program-nav [open] { padding-bottom: 1rem; }
+  .program-nav details > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
+  .program-nav__label { margin-top: 0.6rem; }
+  .program-nav li a, .program-nav__sections li a { min-height: 44px; }
+  .program-nav__apply { width: calc(100% - 2rem); }
 }
 @media (max-width: 700px) {
+  /* The table turns into one block per question. */
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: auto; }
+  .compare tr { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+  .compare tbody th, .compare tbody td { padding: 0.2rem 0; border: 0; }
+  .compare tbody td::before { content: attr(data-program) ': '; font-weight: 600; color: var(--wine); }
   .player--month { display: none; }
 }
 @media (max-width: 480px) {
   .btn-row { flex-direction: column; align-items: stretch; }
   .btn-row .btn { justify-content: center; }
   .link-row { flex-direction: column; }
-  .fact-ledger > div { grid-template-columns: minmax(0, 1fr); }
+  .fact-ledger > div, .glance .fact-ledger > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .tile__media img, .fold > summary::after, .text-link::after, .link-ledger a::after { transition: none; }
@@ -436,6 +543,8 @@
 }
 @media print {
   .page-hero, .closing { background: none; }
+  .program-nav { display: none; }
+  .program { display: block; }
   .page-hero__photo, .page-hero__veil, .closing__photo, .closing__veil, .video, .player { display: none; }
   .page-hero__title, .page-hero__trail a, .closing h2 { color: #000; }
 }

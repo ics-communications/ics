@@ -9,6 +9,7 @@ index.html                 landing page
 about/ academics/ admissions/ research/   one file per page, at its old address
 partials/                  the one source for the header, menu, footer and head tags
   menu.json                the whole menu, used for the desktop bar and the phone menu
+  programs.json            the side navigation of the PhD, MA and MWS pages
   portal.json              every work in the Research Portal
 css/styles.css             shared design system: fonts, colours, buttons, footer, forms
 css/header.css             the header
@@ -33,7 +34,7 @@ Edit the file in `partials/`, then run:
 node scripts/build-chrome.mjs
 ```
 
-It rewrites the part of every page between the `site:head`, `site:header` and `site:footer` comments, marks the current page in the menu, and updates `sitemap.xml`. Don't edit between those comments by hand. The "Site header and links" workflow does the same on `main`.
+It rewrites the part of every page between the `site:head`, `site:header`, `site:footer` and `site:program` comments, marks the current page in the menu, and updates `sitemap.xml`. Don't edit between those comments by hand. The "Site header and links" workflow does the same on `main`.
 
 ## Adding a page
 
@@ -51,6 +52,12 @@ The second one checks what search engines read: a unique title and description, 
 To forward an old address, add it to `forwards.json` and run `node scripts/build-forwards.mjs`.
 
 To preview locally: `npx http-server -c-1`.
+
+## Program pages
+
+The PhD, MA and MWS pages share a side navigation written from `partials/programs.json`. Each program lists its pages, its links and its Apply button. The sections under the current page come from the page's own headings, so they need no upkeep.
+
+The program pages and `academics/philosophy.html` repeat tuition amounts from `admissions/tuition-fees.html`. When fees change, update the fee table first, then run `check-pages.mjs`: it names any program page that still shows an old amount.
 
 ## Research Portal
 

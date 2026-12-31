@@ -113,4 +113,25 @@
     if (!a.target) a.target = '_blank';
     if (a.target === '_blank' && a.rel.indexOf('noopener') === -1) a.rel = (a.rel + ' noopener').trim();
   });
+
+  /* In a program's side navigation, mark the section being read. */
+  var spots = Array.prototype.map.call(document.querySelectorAll('.program-nav__sections a'), function (a) {
+    return { link: a, el: document.getElementById(a.getAttribute('href').split('#')[1]) };
+  }).filter(function (s) { return s.el; });
+  if (spots.length) {
+    var queued = false;
+    var mark = function () {
+      queued = false;
+      var line = window.innerHeight * 0.2, now = null;
+      spots.forEach(function (s) { if (s.el.getBoundingClientRect().top <= line) now = s; });
+      spots.forEach(function (s) {
+        if (s === now) s.link.setAttribute('aria-current', 'true');
+        else s.link.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', function () {
+      if (!queued) { queued = true; requestAnimationFrame(mark); }
+    }, { passive: true });
+    mark();
+  }
 })();

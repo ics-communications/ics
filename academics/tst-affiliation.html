@@ -49,8 +49,8 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Academics",
-          "item": "https://www.icscanada.edu/academics/"
+          "name": "About",
+          "item": "https://www.icscanada.edu/about/"
         },
         {
           "@type": "ListItem",
@@ -88,13 +88,12 @@
     </a>
     <nav class="ics-header__nav" aria-label="Main navigation">
       <ul class="ics-nav">
-        <li class="ics-nav__item ics-nav__item--panel ics-nav__item--active"><a class="ics-nav__link" href="../academics/" aria-current="true">Programs</a><button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-1" aria-label="Programs submenu"><span class="ics-nav__caret" aria-hidden="true"></span></button>
+        <li class="ics-nav__item ics-nav__item--panel"><a class="ics-nav__link" href="../academics/">Programs</a><button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-1" aria-label="Programs submenu"><span class="ics-nav__caret" aria-hidden="true"></span></button>
           <div class="ics-dropdown ics-dropdown--panel" id="nav-1">
-            <div class="ics-dropdown__col"><span class="ics-dropdown__group">Philosophy</span>
+            <div class="ics-dropdown__col"><a class="ics-dropdown__group" href="../academics/philosophy">Philosophy</a>
               <ul>
                 <li><a class="ics-dropdown__link" href="../academics/master-of-arts-in-philosophy">MA in Philosophy</a></li>
                 <li><a class="ics-dropdown__link" href="../academics/phd-program/">PhD Program</a></li>
-                <li><a class="ics-dropdown__link" href="../academics/tst-affiliation" aria-current="page">TST Affiliation</a></li>
               </ul>
             </div>
             <div class="ics-dropdown__col"><a class="ics-dropdown__group" href="https://education.icscanada.edu/">Teacher Education</a>
@@ -104,7 +103,7 @@
                 <li><a class="ics-dropdown__link" href="https://education.icscanada.edu/educator-certificates">Christian Educator Certificates</a></li>
               </ul>
             </div>
-            <div class="ics-dropdown__col"><span class="ics-dropdown__group">Lifelong Learning</span>
+            <div class="ics-dropdown__col"><a class="ics-dropdown__group" href="../academics/lifelong-learning">Lifelong Learning</a>
               <ul>
                 <li><a class="ics-dropdown__link" href="../academics/master-of-worldview-studies/">Master of Worldview Studies</a></li>
                 <li><a class="ics-dropdown__link" href="https://art-in-orvieto.icscanada.edu/">ART in Orvieto</a></li>
@@ -132,7 +131,7 @@
             <li><a class="ics-dropdown__link" href="../admissions/maphd-application-form">MA/PhD Application Form</a></li>
             <li><a class="ics-dropdown__link" href="../admissions/">Prospective Students</a></li>
             <li><a class="ics-dropdown__link" href="../admissions/admission-requirements-modes-of-study">Admission Requirements &amp; Modes of Study</a></li>
-            <li><a class="ics-dropdown__link" href="../admissions/tuition-fees">2026-2027 Tuition &amp; Fees</a></li>
+            <li><a class="ics-dropdown__link" href="../admissions/tuition-fees">Tuition &amp; Fees</a></li>
             <li><a class="ics-dropdown__link" href="../admissions/financial-aid">Financial Aid</a></li>
             <li><a class="ics-dropdown__link" href="../admissions/international-students">International Students</a></li>
             <li><a class="ics-dropdown__link" href="../faq">FAQ</a></li>
@@ -149,17 +148,16 @@
             <li><a class="ics-dropdown__link" href="https://instituteforchristianstudies.substack.com/s/ground-motive">Ground Motive</a></li>
           </ul>
         </li>
-        <li class="ics-nav__item ics-nav__item--panel"><a class="ics-nav__link" href="../about/">About</a><button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-5" aria-label="About submenu"><span class="ics-nav__caret" aria-hidden="true"></span></button>
+        <li class="ics-nav__item ics-nav__item--panel ics-nav__item--active"><a class="ics-nav__link" href="../about/" aria-current="true">About</a><button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-5" aria-label="About submenu"><span class="ics-nav__caret" aria-hidden="true"></span></button>
           <div class="ics-dropdown ics-dropdown--panel" id="nav-5">
             <div class="ics-dropdown__col"><span class="ics-dropdown__group">The Institute</span>
               <ul>
                 <li><a class="ics-dropdown__link" href="../about/our-story">Our Story</a></li>
                 <li><a class="ics-dropdown__link" href="../about/mission-educational-creed">Mission &amp; Educational Creed</a></li>
+                <li><a class="ics-dropdown__link" href="../academics/tst-affiliation" aria-current="page">TST Affiliation</a></li>
                 <li><a class="ics-dropdown__link" href="../events">Events</a></li>
                 <li><a class="ics-dropdown__link" href="https://perspective.icscanada.edu/">Perspective Magazine</a></li>
                 <li><a class="ics-dropdown__link" href="../about/employment-opportunities">Employment Opportunities</a></li>
-                <li><a class="ics-dropdown__link" href="../about/accessibility-policy">Accessibility Policy</a></li>
-                <li><a class="ics-dropdown__link" href="../about/privacy-policy">Privacy Policy</a></li>
               </ul>
             </div>
             <div class="ics-dropdown__col"><span class="ics-dropdown__group">Support ICS</span>
@@ -183,6 +181,7 @@
     </nav>
     <div class="ics-header__actions">
       <a class="site-search-open" href="../search/" data-site-search>Search</a>
+      <a class="ics-nav__link ics-nav__link--apply" href="../admissions/#how-to-apply">Apply</a>
       <a class="ics-nav__link ics-nav__link--donate" href="https://donate.icscanada.edu/">Donate</a>
       <button class="ics-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
@@ -215,18 +214,17 @@
   <nav aria-label="Menu">
     <a class="ics-mobile-menu__link site-search-open" href="../search/" data-site-search>Search</a>
     <a class="ics-mobile-menu__link" href="../">Home</a>
-    <details class="ics-mobile-menu__group" open>
+    <details class="ics-mobile-menu__group">
       <summary class="ics-mobile-menu__link">Programs<span class="ics-nav__caret" aria-hidden="true"></span></summary>
       <a class="ics-mobile-menu__sublink" href="../academics/">Programs overview</a>
-      <span class="ics-mobile-menu__heading">Philosophy</span>
+      <a class="ics-mobile-menu__heading" href="../academics/philosophy">Philosophy</a>
       <a class="ics-mobile-menu__sublink" href="../academics/master-of-arts-in-philosophy">MA in Philosophy</a>
       <a class="ics-mobile-menu__sublink" href="../academics/phd-program/">PhD Program</a>
-      <a class="ics-mobile-menu__sublink" href="../academics/tst-affiliation" aria-current="page">TST Affiliation</a>
       <a class="ics-mobile-menu__heading" href="https://education.icscanada.edu/">Teacher Education</a>
       <a class="ics-mobile-menu__sublink" href="https://education.icscanada.edu/mwse">MWS in Education (MWS-E)</a>
       <a class="ics-mobile-menu__sublink" href="https://education.icscanada.edu/mael">MA in Educational Leadership (MA-EL)</a>
       <a class="ics-mobile-menu__sublink" href="https://education.icscanada.edu/educator-certificates">Christian Educator Certificates</a>
-      <span class="ics-mobile-menu__heading">Lifelong Learning</span>
+      <a class="ics-mobile-menu__heading" href="../academics/lifelong-learning">Lifelong Learning</a>
       <a class="ics-mobile-menu__sublink" href="../academics/master-of-worldview-studies/">Master of Worldview Studies</a>
       <a class="ics-mobile-menu__sublink" href="https://art-in-orvieto.icscanada.edu/">ART in Orvieto</a>
       <a class="ics-mobile-menu__sublink" href="https://f2bf.icscanada.edu/">Free to be Faithful</a>
@@ -246,7 +244,7 @@
       <a class="ics-mobile-menu__sublink" href="../admissions/maphd-application-form">MA/PhD Application Form</a>
       <a class="ics-mobile-menu__sublink" href="../admissions/">Prospective Students</a>
       <a class="ics-mobile-menu__sublink" href="../admissions/admission-requirements-modes-of-study">Admission Requirements &amp; Modes of Study</a>
-      <a class="ics-mobile-menu__sublink" href="../admissions/tuition-fees">2026-2027 Tuition &amp; Fees</a>
+      <a class="ics-mobile-menu__sublink" href="../admissions/tuition-fees">Tuition &amp; Fees</a>
       <a class="ics-mobile-menu__sublink" href="../admissions/financial-aid">Financial Aid</a>
       <a class="ics-mobile-menu__sublink" href="../admissions/international-students">International Students</a>
       <a class="ics-mobile-menu__sublink" href="../faq">FAQ</a>
@@ -261,17 +259,16 @@
       <a class="ics-mobile-menu__sublink" href="../critical-faith-podcast">Critical Faith Podcast</a>
       <a class="ics-mobile-menu__sublink" href="https://instituteforchristianstudies.substack.com/s/ground-motive">Ground Motive</a>
     </details>
-    <details class="ics-mobile-menu__group">
+    <details class="ics-mobile-menu__group" open>
       <summary class="ics-mobile-menu__link">About<span class="ics-nav__caret" aria-hidden="true"></span></summary>
       <a class="ics-mobile-menu__sublink" href="../about/">About overview</a>
       <span class="ics-mobile-menu__heading">The Institute</span>
       <a class="ics-mobile-menu__sublink" href="../about/our-story">Our Story</a>
       <a class="ics-mobile-menu__sublink" href="../about/mission-educational-creed">Mission &amp; Educational Creed</a>
+      <a class="ics-mobile-menu__sublink" href="../academics/tst-affiliation" aria-current="page">TST Affiliation</a>
       <a class="ics-mobile-menu__sublink" href="../events">Events</a>
       <a class="ics-mobile-menu__sublink" href="https://perspective.icscanada.edu/">Perspective Magazine</a>
       <a class="ics-mobile-menu__sublink" href="../about/employment-opportunities">Employment Opportunities</a>
-      <a class="ics-mobile-menu__sublink" href="../about/accessibility-policy">Accessibility Policy</a>
-      <a class="ics-mobile-menu__sublink" href="../about/privacy-policy">Privacy Policy</a>
       <span class="ics-mobile-menu__heading">Support ICS</span>
       <a class="ics-mobile-menu__sublink" href="../about/become-a-member">Become a Member</a>
       <a class="ics-mobile-menu__sublink" href="https://donate.icscanada.edu/">Donate</a>
@@ -283,7 +280,10 @@
       <a class="ics-mobile-menu__sublink" href="https://sites.google.com/a/icscanada.edu/boardmaterials/">Board Member Portal</a>
     </details>
   </nav>
-  <a class="ics-mobile-menu__link ics-mobile-menu__link--donate" href="https://donate.icscanada.edu/">Donate</a>
+  <div class="ics-mobile-menu__actions">
+    <a class="ics-mobile-menu__link ics-mobile-menu__link--apply" href="../admissions/#how-to-apply">Apply</a>
+    <a class="ics-mobile-menu__link ics-mobile-menu__link--donate" href="https://donate.icscanada.edu/">Donate</a>
+  </div>
 </div>
 <!-- /site:header -->
 <main id="main">
@@ -291,7 +291,7 @@
   <img class="page-hero__photo" src="../assets/images/content/ics-door-59-st-george.jpg" alt="" width="1240" height="620">
   <div class="page-hero__veil"></div>
   <div class="container">
-    <p class="page-hero__trail"><a href="./">Academics</a></p>
+    <p class="page-hero__trail"><a href="../about/">About</a></p>
     <h1 class="page-hero__title">TST Affiliation</h1>
   </div>
 </section>
