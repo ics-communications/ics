@@ -223,7 +223,7 @@ function renderEvent(e, termStart) {
      date; the title attribute spells it out for anyone who does not know
      the convention, and the visually-hidden span for screen readers. */
   const mark = e.tentative
-    ? ' <abbr class="cal-ev__tentative" title="Tentative: this date may change">*</abbr>'
+    ? ' <abbr class="cal-ev__tentative" title="Tentative — this date may change">*</abbr>'
     : '';
 
   /* target="_blank" is written into the markup, not left to js/site.js,

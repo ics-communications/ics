@@ -68,7 +68,7 @@ Both are written into the page from a Google Sheet every hour by GitHub Actions.
 
 ## Events
 
-`scripts/sync-events.mjs` writes upcoming events from the ICS Google Calendar into `index.html` and `events.html` every hour, between the `EVENTS` comments, with matching structured data. Edit the calendar, not that markup. Give an event a time and a location, or Online, so search engines can list it.
+`scripts/sync-events.mjs` writes upcoming events from the ICS Google Calendar into `index.html` and `events.html` every hour, between the `EVENTS` comments, with matching structured data. Edit the calendar, not that markup. Give an event a time and a location, or Online, so search engines can list it. An event with a repeat the script does not know is left out, and the rest still update. If an update fails or leaves an event out, the workflow opens an issue assigned to the repository owner, and closes it when all is well again.
 
 ## Kept in step by hand
 

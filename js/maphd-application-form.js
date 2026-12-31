@@ -1,4 +1,4 @@
-/* Apply to the MA or PhD: the page's own small behaviours.
+/* Apply to the MA or PhD — the page's own small behaviours.
 
    The form itself is run by js/application.js (a copy of the philosophy
    site's script). This file only does two things around it:

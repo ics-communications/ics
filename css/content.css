@@ -25,6 +25,8 @@
   --rule-soft: rgba(155, 13, 36, 0.08);
 }
 
+:where(a, button, summary):focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+
 /* ------------------------------------------------- 1 page hero */
 .page-hero {
   position: relative;
@@ -361,6 +363,7 @@
 .event-list .event-card { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
 .event-list .event-card__title { display: block; font-size: 1rem; line-height: 1.45; }
 .event-list .event-card__time, .event-list .event-card__location { font-size: 0.9rem; white-space: normal; }
+.event-list .event-card__location { color: var(--text-body); }
 .event-list .event-card__description { display: block; max-width: 68ch; font-size: 0.95rem; line-height: 1.65; opacity: 1; overflow-wrap: anywhere; }
 
 .partner-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem 3.5rem; background: #fff; border: 1px solid var(--rule); padding: 1.8rem 2rem; }

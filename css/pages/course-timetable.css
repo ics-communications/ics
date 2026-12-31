@@ -7,7 +7,7 @@
 
    The page is the registrar's weekly timetable, kept as a
    timetable: time slots down the left, weekdays across, one
-   course to a square, title, code, instructor and nothing
+   course to a square — title, code, instructor and nothing
    else. Everything a reader might want beyond that (the
    description, the reading list, the syllabus, how to
    register) lives on the course catalogue, and every title
@@ -89,7 +89,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent-on-wine);
+  color: var(--accent-light);
   margin-bottom: 1rem;
   font-family: inherit;
   opacity: initial;
@@ -130,7 +130,7 @@
 /* --------------------------------------------------- filter bar */
 /* Ships with `hidden` in the markup and is revealed by
    js/timetable.js. With no JavaScript every course is already
-   visible, which is the answer this control would have given, so
+   visible — which is the answer this control would have given — so
    showing a dead control would be worse than showing none.
 
    Sits below the hero rather than in the sticky rail: it is a
@@ -185,7 +185,7 @@
   min-height: 1.25rem;
 }
 /* Written in by js/timetable.js beside the count. A button, because it
-   acts on the page rather than going anywhere, but set as the sentence
+   acts on the page rather than going anywhere — but set as the sentence
    it sits in, not as another chip. */
 .tt-filter__clear {
   font: inherit;
@@ -304,8 +304,8 @@
 .tt-term__status--past     { background: var(--tt-quiet); }
 
 /* The one surface lifted off the page ground: the term actually
-   running. Uses the site's card idiom, hairline box, 3px accent
-   rule along the top, so it reads as part of the same family as
+   running. Uses the site's card idiom — hairline box, 3px accent
+   rule along the top — so it reads as part of the same family as
    the calendar's current term. */
 .tt-term--current {
   background: var(--cream-warm);
@@ -320,7 +320,7 @@
    column header, the slot is a row header, so a screen reader can
    say "Wednesday, 18:00 – 21:00" on any square. Below about 46rem
    it scrolls sideways inside its own box rather than crushing five
-   columns of course titles into a phone, the page itself never
+   columns of course titles into a phone — the page itself never
    scrolls horizontally. */
 .tt-grid__scroll {
   overflow-x: auto;
@@ -373,7 +373,7 @@
 }
 
 /* The slot, set like the calendar's date column: serif, tabular,
-   standing in the margin, and pinned to the left edge, so scrolling
+   standing in the margin — and pinned to the left edge, so scrolling
    sideways on a phone never leaves a square without a time on it. */
 .tt-grid__time {
   font-family: var(--serif);
