@@ -305,6 +305,15 @@
 }
 .fact-ledger dt { font-family: var(--serif); font-weight: 700; color: var(--wine); line-height: 1.5; }
 
+.fee-table { width: 100%; border-collapse: collapse; }
+.fee-table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fee-table th, .fee-table td { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; font-weight: 400; }
+.fee-table th[scope="row"] { width: 46%; padding-right: 1.5rem; }
+.fee-table td { font-weight: 600; }
+.fee-table .fee-table__group { padding: 2.4rem 0 0.7rem; border-bottom: 2px solid var(--wine); font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--wine); }
+.fee-table tbody:first-of-type .fee-table__group { padding-top: 0; }
+.fee-table__note { display: block; font-size: 0.9rem; font-weight: 400; }
+
 .notice {
   padding: 1.5rem 1.7rem;
   background: var(--cream-warm);
