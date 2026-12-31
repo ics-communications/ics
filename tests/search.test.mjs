@@ -125,6 +125,7 @@ if (await burger.count()) {
   await page.locator('.ics-mobile-menu a[data-site-search]').click();
   await page.keyboard.type('privacy');
   await page.keyboard.press('Escape');
+  await page.waitForTimeout(100);                 // focus returns just after the close
   ok('from the phone menu, one Escape closes search and returns to the header', await page.evaluate(() => !document.querySelector('.search-dialog').open
     && document.activeElement.closest('.ics-header') !== null && document.activeElement.hasAttribute('data-site-search')));
 }

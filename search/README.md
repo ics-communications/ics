@@ -16,5 +16,5 @@ whenever a page changes, so do not edit it by hand.
   of `js/search.js`.
 
 To see new pages in search on your own computer, run
-`python3 scripts/build_search_index.py`. To test, run
-`node tests/search.test.mjs` (needs Playwright).
+`node scripts/build-chrome.mjs` and then `python3 scripts/build_search_index.py`.
+To test, run `node tests/search.test.mjs` (needs Playwright).
