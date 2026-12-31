@@ -183,7 +183,8 @@ for (const file of pages()) {
 
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
   const hidden = /<meta name="robots" content="[^"]*noindex/.test(html);
-  if (canonical && canonical[1].startsWith(SITE) && !hidden) urls.push(canonical[1]);
+  const forward = html.includes('http-equiv="refresh"');
+  if (canonical && canonical[1].startsWith(SITE) && !hidden && !forward) urls.push(canonical[1]);
 }
 
 write(join(ROOT, 'sitemap.xml'),

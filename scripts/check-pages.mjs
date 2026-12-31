@@ -25,7 +25,11 @@ let count = 0;
 for (const file of walk(ROOT)) {
   const name = relative(ROOT, file).split(sep).join('/');
   const html = readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
-  if (name === '404.html' || html.includes('http-equiv="refresh"')) continue;
+  if (html.includes('http-equiv="refresh"')) {
+    if (/<meta name="robots"[^>]*noindex/.test(html)) problems.push(`${name}: forwards elsewhere, so it must not be noindex`);
+    continue;
+  }
+  if (name === '404.html') continue;
   count += 1;
   const say = (m) => problems.push(`${name}: ${m}`);
   const get = (re) => (html.match(re) || [])[1];
