@@ -40,7 +40,10 @@ Copy a simple page such as `about/privacy-policy.html`, change the title, descri
 
 ```bash
 node scripts/check-links.mjs
+node scripts/check-pages.mjs
 ```
+
+The second one checks what search engines read: a unique title and description, the page's one official address, image descriptions and structured data. The sitemap updates itself.
 
 `scripts/pending-pages.txt` lists linked pages that are still being built.
 
@@ -62,6 +65,10 @@ Both are written into the page from a Google Sheet every hour by GitHub Actions.
 - Keep GitHub Pages on "Deploy from a branch". Commits made by these workflows do not start a custom deploy workflow.
 - GitHub pauses scheduled workflows after 60 days without activity. Any push restarts them.
 - The column rules for both sheets are in the README of the `ics-site` repository.
+
+## Events
+
+`scripts/sync-events.mjs` writes upcoming events from the ICS Google Calendar into `index.html` every hour, between the `EVENTS` comments, with matching structured data. It fills `events.html` too if that page has the same comments.
 
 ## Kept in step by hand
 
