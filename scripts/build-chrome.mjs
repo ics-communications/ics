@@ -106,36 +106,41 @@ function menus(route, root) {
 }
 
 /* The side navigation of a degree program. Under the current page it lists
-   that page's own sections, read from their headings. */
+   that page's own sections, read from their headings. A page that belongs to
+   one program gets that program's navigation. A page that several programs
+   link to gets one per program, each in a <template>; js/program-nav.js shows
+   the one the reader came from, named by ?program= in the link. */
 function programNav(route, root, html) {
-  const program = PROGRAMS.find((p) => p.pages.includes(route));
-  if (!program) return '';
-  const url = (href) => esc(isLocal(href) ? root + href.slice(1) : href);
+  const src = `    <script src="${root}js/program-nav.js"></script>`;
+  const own = PROGRAMS.find((p) => p.pages.includes(route));
+  if (own) return `${programMenu(own, route, root, html)}\n${src}`;
+  const sharing = PROGRAMS.filter((p) => p.groups.some((g) => g.items.some((i) => i.href === route)));
+  if (!sharing.length) return '';
+  return `${sharing.map((p) => `    <template data-program="${p.key}">\n${programMenu(p, route, root, html)}\n    </template>`).join('\n')}\n${src}`;
+}
+
+function programMenu(program, route, root, html) {
+  const url = (href) => esc(isLocal(href)
+    ? root + href.slice(1) + (program.pages.includes(href) ? '' : `?program=${program.key}`)
+    : href);
   const sections = [...html.matchAll(/<section class="entry" id="([^"]+)">\s*(?:<div>)?<h2 class="entry__title">([\s\S]*?)<\/h2>/g)]
     .map(([, id, title]) => `              <li><a href="#${id}">${title.replace(/<[^>]+>/g, '').trim()}</a></li>`).join('\n');
   const item = (i) => {
     const here = i.href === route;
     const list = here && sections ? `\n            <ul class="program-nav__sections">\n${sections}\n            </ul>\n          ` : '';
-    return `          <li><a href="${url(i.href)}"${here ? ' aria-current="page"' : ''}>${esc(i.label)}</a>${list}</li>`;
+    const out = isLocal(i.href) ? '' : '<span class="program-nav__out" aria-hidden="true">↗</span>';
+    return `          <li><a href="${url(i.href)}"${here ? ' aria-current="page"' : ''}>${esc(i.label)}${out}</a>${list}</li>`;
   };
   const groups = program.groups.map((g) => `        <p class="program-nav__label">${esc(g.label)}</p>\n        <ul>\n${g.items.map(item).join('\n')}\n        </ul>`).join('\n');
   const { apply } = program;
+  const applyTo = esc(isLocal(apply.href) ? root + apply.href.slice(1) : apply.href);
   return `    <nav class="program-nav" aria-label="${esc(program.name)}">
       <details open>
-        <summary>In this program</summary>
+        <summary>In the ${esc(program.name)}</summary>
 ${groups}
-        <a class="btn btn-accent program-nav__apply" href="${url(apply.href)}">${esc(apply.label)}${apply.note ? ` (${esc(apply.note)})` : ''}</a>
+        <a class="btn btn-accent program-nav__apply" href="${applyTo}">${esc(apply.label)}${apply.note ? ` (${esc(apply.note)})` : ''}</a>
       </details>
-    </nav>
-    <script>
-      /* Open beside the page, folded above it on a small screen. */
-      (function () {
-        var small = window.matchMedia('(max-width: 900px)'), box = document.querySelector('.program-nav details');
-        function set() { box.open = !small.matches; }
-        set();
-        small.addEventListener('change', set);
-      })();
-    </script>`;
+    </nav>`;
 }
 
 function fill(html, name, content) {

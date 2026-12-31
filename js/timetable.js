@@ -304,9 +304,11 @@
     bar.hidden = false;
 
     /* A link to /academics/course-timetable#mael opens on that program.
-       Anything else in the hash — a term anchor — is left to the browser. */
+       Anything else in the hash — a term anchor — is left to the browser. A link
+       from a program's own navigation says ?program=ma instead. */
     var fromHash = window.location.hash.replace(/^#/, '');
-    apply(known[fromHash] ? fromHash : 'all', false);
+    var fromLink = new URLSearchParams(window.location.search).get('program');
+    apply(known[fromHash] ? fromHash : known[fromLink] ? fromLink : 'all', false);
   }
 
   /* ------------------------------------------------------------- main */

@@ -57,6 +57,10 @@ To preview locally: `npx http-server -c-1`.
 
 The PhD, MA and MWS pages share a side navigation written from `partials/programs.json`. Each program lists its pages, its links and its Apply button. The sections under the current page come from the page's own headings, so they need no upkeep.
 
+Pages that several programs share (tuition, faculty, the timetable and so on) are one page each, not a copy per program. Links from a program's navigation end in `?program=ma`, `phd` or `mws`, and `js/program-nav.js` then shows that program's navigation beside the page. To share another page, add it to the lists in `programs.json`, wrap its content in `<div class="program-shell">` as `admissions/tuition-fees.html` does, and run `build-chrome.mjs`.
+
+`academics/faculty.html` is a short list of names, titles and portraits that links to faculty.icscanada.edu. When someone joins, leaves or changes title there, change it here too.
+
 The program pages and `academics/philosophy.html` repeat tuition amounts from `admissions/tuition-fees.html`. When fees change, update the fee table first, then run `check-pages.mjs`: it names any program page that still shows an old amount.
 
 ## Research Portal

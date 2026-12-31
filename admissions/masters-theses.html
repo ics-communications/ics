@@ -306,13 +306,13 @@
 <!-- site:program -->
     <nav class="program-nav" aria-label="MA in Philosophy">
       <details open>
-        <summary>In this program</summary>
+        <summary>In the MA in Philosophy</summary>
         <p class="program-nav__label">The program</p>
         <ul>
           <li><a href="../academics/master-of-arts-in-philosophy">MA in Philosophy</a></li>
-          <li><a href="../academics/program-design">Fields of Study</a></li>
-          <li><a href="https://courses.icscanada.edu/?program=ma">MA Courses</a></li>
-          <li><a href="https://faculty.icscanada.edu/">Faculty</a></li>
+          <li><a href="../academics/program-design?program=ma">Fields of Study</a></li>
+          <li><a href="../academics/course-timetable?program=ma">MA Courses</a></li>
+          <li><a href="../academics/faculty?program=ma">Faculty</a></li>
           <li><a href="../admissions/masters-theses" aria-current="page">Completed Theses</a>
             <ul class="program-nav__sections">
               <li><a href="#about-the-collection">About the collection</a></li>
@@ -321,27 +321,19 @@
             </ul>
           </li>
           <li><a href="../admissions/master-of-arts-alumni">Where Graduates Go</a></li>
-          <li><a href="../academics/tst-affiliation">TST Affiliation</a></li>
+          <li><a href="../academics/tst-affiliation?program=ma">TST Affiliation</a></li>
         </ul>
         <p class="program-nav__label">Costs and admission</p>
         <ul>
-          <li><a href="../admissions/tuition-fees">Tuition &amp; Fees</a></li>
-          <li><a href="../admissions/financial-aid">Financial Aid</a></li>
-          <li><a href="../admissions/admission-requirements-modes-of-study">Admission Requirements</a></li>
-          <li><a href="../admissions/international-students">International Students</a></li>
+          <li><a href="../admissions/tuition-fees?program=ma">Tuition &amp; Fees</a></li>
+          <li><a href="../admissions/financial-aid?program=ma">Financial Aid</a></li>
+          <li><a href="../admissions/admission-requirements-modes-of-study?program=ma">Admission Requirements</a></li>
+          <li><a href="../admissions/international-students?program=ma">International Students</a></li>
         </ul>
         <a class="btn btn-accent program-nav__apply" href="../admissions/maphd-application-form">Apply to the MA</a>
       </details>
     </nav>
-    <script>
-      /* Open beside the page, folded above it on a small screen. */
-      (function () {
-        var small = window.matchMedia('(max-width: 900px)'), box = document.querySelector('.program-nav details');
-        function set() { box.open = !small.matches; }
-        set();
-        small.addEventListener('change', set);
-      })();
-    </script>
+    <script src="../js/program-nav.js"></script>
 <!-- /site:program -->
     <div class="program__main">
 <section class="entry" id="about-the-collection">

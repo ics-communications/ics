@@ -312,7 +312,7 @@
 <!-- site:program -->
     <nav class="program-nav" aria-label="Master of Worldview Studies">
       <details open>
-        <summary>In this program</summary>
+        <summary>In the Master of Worldview Studies</summary>
         <p class="program-nav__label">The program</p>
         <ul>
           <li><a href="../../../academics/master-of-worldview-studies/">About the MWS</a></li>
@@ -326,28 +326,20 @@
               <li><a href="#assorted-tst-courses">Assorted TST Courses</a></li>
             </ul>
           </li>
-          <li><a href="https://faculty.icscanada.edu/">Faculty</a></li>
-          <li><a href="https://courses.icscanada.edu/?program=mws">All MWS Courses</a></li>
-          <li><a href="https://art-in-orvieto.icscanada.edu/">ART in Orvieto</a></li>
+          <li><a href="../../../academics/faculty?program=mws">Faculty</a></li>
+          <li><a href="../../../academics/course-timetable?program=mws">MWS Courses</a></li>
+          <li><a href="https://art-in-orvieto.icscanada.edu/">ART in Orvieto<span class="program-nav__out" aria-hidden="true">↗</span></a></li>
         </ul>
         <p class="program-nav__label">Costs and admission</p>
         <ul>
-          <li><a href="../../../admissions/tuition-fees">Tuition &amp; Fees</a></li>
-          <li><a href="../../../admissions/admission-requirements-modes-of-study">Admission Requirements</a></li>
-          <li><a href="../../../admissions/international-students">International Students</a></li>
+          <li><a href="../../../admissions/tuition-fees?program=mws">Tuition &amp; Fees</a></li>
+          <li><a href="../../../admissions/admission-requirements-modes-of-study?program=mws">Admission Requirements</a></li>
+          <li><a href="../../../admissions/international-students?program=mws">International Students</a></li>
         </ul>
         <a class="btn btn-accent program-nav__apply" href="../../../assets/documents/mws-art-application-form.pdf">Apply to the MWS-ART (PDF form)</a>
       </details>
     </nav>
-    <script>
-      /* Open beside the page, folded above it on a small screen. */
-      (function () {
-        var small = window.matchMedia('(max-width: 900px)'), box = document.querySelector('.program-nav details');
-        function set() { box.open = !small.matches; }
-        set();
-        small.addEventListener('change', set);
-      })();
-    </script>
+    <script src="../../../js/program-nav.js"></script>
 <!-- /site:program -->
     <div class="program__main">
 <div class="prose band__intro">

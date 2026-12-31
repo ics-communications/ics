@@ -429,7 +429,7 @@
   column-gap: clamp(2.5rem, 6vw, 5.5rem);
   align-items: start;
 }
-.program__main { min-width: 0; }
+.program__main, .program-shell__main { min-width: 0; }
 .program__main > .entry { grid-template-columns: minmax(0, 1fr); }
 .program__main > .entry:first-child { border-top: 0; padding-top: 0; }
 .program__main > .entry:last-child { padding-bottom: 0; }
@@ -476,6 +476,37 @@ ul + .program-nav__label { margin-top: 1.4rem; }
   .program-nav__apply:hover { transform: none; box-shadow: 0 -0.8rem 0.8rem var(--cream); }
 }
 @media (pointer: coarse) { .program-nav li a, .program-nav__sections li a { min-height: 44px; } }
+
+/* A page that several programs share. js/program-nav.js adds --on when the
+   reader comes from a program: the bands then stand in one column beside the
+   program's navigation. */
+.program-shell--on {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 46rem);
+  column-gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+.program-shell--wide.program-shell--on { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 2.5rem; }
+.program-shell--on .program-shell__main .container { max-width: none; padding-left: 0; padding-right: 0; }
+.program-shell--on .band { padding: 0; background: none; border: 0; }
+.program-shell--on .band + .band { padding: 0; margin-top: 2.8rem; background: none; border: 0; }
+.program-shell--on .entry { grid-template-columns: minmax(0, 1fr); }
+.program-shell--on .entry__body { grid-column: 1; }
+.program-nav__out { margin-left: 0.35rem; font-size: 0.85em; color: var(--accent); }
+
+/* Faculty: a portrait beside each name. */
+.people { list-style: none; }
+.people li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); column-gap: 1.3rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.people li:first-child { padding-top: 0; }
+.people li:last-child { border-bottom: 0; }
+.people img { width: 5rem; height: 5rem; object-fit: cover; border-radius: 50%; }
+.people h3 { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; line-height: 1.35; color: var(--text-dark); }
+.people h3 a { display: inline-block; padding: 0.3rem 0; color: var(--wine); text-decoration: underline; text-decoration-color: var(--accent-pale); text-underline-offset: 0.2em; }
+.people h3 a:hover { text-decoration-color: var(--accent); }
+.people p { line-height: 1.6; color: var(--text-body); }
 
 /* The facts a prospective student asks for first. */
 .glance { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
@@ -532,6 +563,7 @@ ul + .program-nav__label { margin-top: 1.4rem; }
   .program-list h3 a { padding: 0.6rem 0; }
   .program-list > li { padding: 0.8rem 0 1.2rem; }
   .program { grid-template-columns: minmax(0, 1fr); row-gap: 2.4rem; }
+  .program-shell--on, .program-shell--wide.program-shell--on { grid-template-columns: minmax(0, 1fr); row-gap: 2.4rem; padding: 2.8rem 2rem; }
   .program-nav { position: static; max-height: none; margin-left: 0; padding-left: 0; border: 1px solid var(--rule); background: var(--cream-warm); }
   .program-nav summary {
     display: flex;
@@ -565,7 +597,9 @@ ul + .program-nav__label { margin-top: 1.4rem; }
   .streams a { padding: 0.8rem 0; border-top: 1px solid var(--rule); }
   .player--month { display: none; }
 }
+@media (max-width: 768px) { .program-shell--on.program-shell--on { padding-left: 1.25rem; padding-right: 1.25rem; } }
 @media (max-width: 480px) {
+  .program-shell--on.program-shell--on { padding-left: 1rem; padding-right: 1rem; }
   .btn-row { flex-direction: column; align-items: stretch; }
   .btn-row .btn { justify-content: center; }
   .link-row { flex-direction: column; }
@@ -578,7 +612,7 @@ ul + .program-nav__label { margin-top: 1.4rem; }
 @media print {
   .page-hero, .closing { background: none; }
   .program-nav { display: none; }
-  .program { display: block; }
+  .program, .program-shell--on { display: block; }
   .page-hero__photo, .page-hero__veil, .closing__photo, .closing__veil, .video, .player { display: none; }
   .page-hero__title, .page-hero__trail a, .closing h2 { color: #000; }
 }
