@@ -5,13 +5,13 @@
     { "title": "Faculty", "label": "Faculty site", "url": "https://faculty.icscanada.edu/", "description": "ICS faculty profiles.", "words": "faculty professors senior members instructors teachers mentors" },
     { "title": "Library", "label": "Library site", "url": "https://library.icscanada.edu/", "description": "The ICS library.", "words": "library books catalogue" },
     { "title": "Institutional Repository", "label": "Repository site", "url": "https://ir.icscanada.edu/", "description": "The ICS institutional repository.", "words": "repository theses dissertations publications papers" },
-    { "title": "Research Portal", "label": "Research site", "url": "http://research-portal.icscanada.edu", "description": "The ICS research portal.", "words": "research" },
     { "title": "Donate", "label": "Donations site", "url": "https://donate.icscanada.edu/", "description": "Give to the Institute for Christian Studies.", "words": "donate donation give giving gift support" },
     { "title": "MA-EL: MA(Phil) in Educational Leadership", "label": "Education site", "url": "https://education.icscanada.edu/mael", "description": "Master of Arts program in educational leadership.", "words": "mael ma-el masters education principals teachers" },
     { "title": "MWS-E: Master of Worldview Studies in Education", "label": "Education site", "url": "https://education.icscanada.edu/mwse", "description": "Master of Worldview Studies program for educators.", "words": "mwse mws-e masters education teachers" },
     { "title": "ART in Orvieto", "label": "ART in Orvieto site", "url": "https://art-in-orvieto.icscanada.edu/", "description": "The ICS ART in Orvieto program.", "words": "art orvieto italy summer" },
     { "title": "Free to be Faithful", "label": "Free to be Faithful site", "url": "https://f2bf.icscanada.edu", "description": "The Free to be Faithful site.", "words": "f2bf" },
     { "title": "Perspective", "label": "Perspective site", "url": "https://perspective.icscanada.edu/", "description": "The ICS magazine.", "words": "perspective newsletter magazine news" },
-    { "title": "Ground Motive", "label": "Ground Motive site", "url": "http://www.groundmotive.net/", "description": "The Ground Motive forum.", "words": "groundmotive blog forum" }
+    { "title": "Ground Motive", "label": "Substack", "url": "https://instituteforchristianstudies.substack.com/s/ground-motive", "description": "Ground Motive, on the ICS Substack.", "words": "groundmotive blog forum" },
+    { "title": "Christian Educator Certificates", "label": "Education site", "url": "https://education.icscanada.edu/educator-certificates", "description": "Certificates for Christian teachers and school leaders.", "words": "cstc cilc csac certificate teachers principals educational leadership" }
   ]
 }

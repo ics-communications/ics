@@ -41,7 +41,7 @@
 /* overrides css/styles.css; the trailing declarations
    pin back values the shared rule would otherwise impose */
 .hero__eyebrow {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -246,7 +246,7 @@
   position: relative;
 }
 .creed-summary__label {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;

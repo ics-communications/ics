@@ -34,7 +34,7 @@
 }
 .page-hero__eyebrow {
   font-family: var(--sans);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -107,7 +107,7 @@
 }
 .policy-contact__eyebrow {
   font-family: var(--sans);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;

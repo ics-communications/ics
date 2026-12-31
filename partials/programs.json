@@ -1,0 +1,72 @@
+[
+  {
+    "key": "phd",
+    "name": "PhD Program",
+    "pages": ["/academics/phd-program/", "/academics/phd-program/phddissertations"],
+    "groups": [
+      { "label": "The program", "items": [
+        { "label": "PhD Program", "href": "/academics/phd-program/" },
+        { "label": "Fields of Study", "href": "/academics/program-design" },
+        { "label": "PhD Courses", "href": "/academics/course-timetable" },
+        { "label": "Faculty", "href": "/academics/faculty" },
+        { "label": "Completed Dissertations", "href": "/academics/phd-program/phddissertations" },
+        { "label": "TST Affiliation", "href": "/academics/tst-affiliation" }
+      ] },
+      { "label": "Costs and admission", "items": [
+        { "label": "Tuition & Fees", "href": "/admissions/tuition-fees" },
+        { "label": "Financial Aid", "href": "/admissions/financial-aid" },
+        { "label": "Admission Requirements", "href": "/admissions/admission-requirements-modes-of-study" },
+        { "label": "International Students", "href": "/admissions/international-students" }
+      ] }
+    ],
+    "apply": { "label": "Apply to the PhD", "href": "/admissions/maphd-application-form" }
+  },
+  {
+    "key": "ma",
+    "name": "MA in Philosophy",
+    "pages": ["/academics/master-of-arts-in-philosophy", "/admissions/masters-theses", "/admissions/master-of-arts-alumni"],
+    "groups": [
+      { "label": "The program", "items": [
+        { "label": "MA in Philosophy", "href": "/academics/master-of-arts-in-philosophy" },
+        { "label": "Fields of Study", "href": "/academics/program-design" },
+        { "label": "MA Courses", "href": "/academics/course-timetable" },
+        { "label": "Faculty", "href": "/academics/faculty" },
+        { "label": "Completed Theses", "href": "/admissions/masters-theses" },
+        { "label": "Where Graduates Go", "href": "/admissions/master-of-arts-alumni" },
+        { "label": "TST Affiliation", "href": "/academics/tst-affiliation" }
+      ] },
+      { "label": "Costs and admission", "items": [
+        { "label": "Tuition & Fees", "href": "/admissions/tuition-fees" },
+        { "label": "Financial Aid", "href": "/admissions/financial-aid" },
+        { "label": "Admission Requirements", "href": "/admissions/admission-requirements-modes-of-study" },
+        { "label": "International Students", "href": "/admissions/international-students" }
+      ] }
+    ],
+    "apply": { "label": "Apply to the MA", "href": "/admissions/maphd-application-form" }
+  },
+  {
+    "key": "mws",
+    "name": "Master of Worldview Studies",
+    "pages": [
+      "/academics/master-of-worldview-studies/",
+      "/academics/master-of-worldview-studies/art-religion-and-theology/",
+      "/academics/master-of-worldview-studies/art-religion-and-theology/mws-art-course-options"
+    ],
+    "groups": [
+      { "label": "The program", "items": [
+        { "label": "About the MWS", "href": "/academics/master-of-worldview-studies/" },
+        { "label": "Art, Religion & Theology (MWS‑ART)", "href": "/academics/master-of-worldview-studies/art-religion-and-theology/" },
+        { "label": "MWS-ART Course Options", "href": "/academics/master-of-worldview-studies/art-religion-and-theology/mws-art-course-options" },
+        { "label": "Faculty", "href": "/academics/faculty" },
+        { "label": "MWS Courses", "href": "/academics/course-timetable" },
+        { "label": "ART in Orvieto", "href": "https://art-in-orvieto.icscanada.edu/" }
+      ] },
+      { "label": "Costs and admission", "items": [
+        { "label": "Tuition & Fees", "href": "/admissions/tuition-fees" },
+        { "label": "Admission Requirements", "href": "/admissions/admission-requirements-modes-of-study" },
+        { "label": "International Students", "href": "/admissions/international-students" }
+      ] }
+    ],
+    "apply": { "label": "Apply to the MWS-ART", "note": "PDF form", "href": "/assets/documents/mws-art-application-form.pdf" }
+  }
+]

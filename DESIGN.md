@@ -258,7 +258,10 @@ Square and confident.
 - **Hover:** lifts 3px; the top border shifts to rose wine.
 
 ### Header (web)
-The masthead of perspective.icscanada.edu: black bar, white uppercase links at 12.8px, 1.5px masthead red (#D31145) underlines, a red Donate button. Its colours and type belong to the bar and do not appear on the page below. The eleven menu items sit on their own row under the logo, and on one row from 1800px. At 1200px and below, a full-screen menu replaces them, with each section opening in place.
+The masthead of perspective.icscanada.edu: black bar, white uppercase links at 12.8px, 1.5px masthead red (#D31145) underlines, a red Donate button and beside it an outlined Apply button, so only Donate carries colour. Its colours and type belong to the bar and do not appear on the page below. The bar is always one row. The menu has five sections, and the large ones open a panel with a column per group. Whenever the row does not fit beside the logo, a full-screen menu replaces it, with each section opening in place.
+
+### Program navigation (web)
+The pages of the PhD, MA and MWS have their own navigation on the left: the program's pages with the current page's sections beneath it, then costs and admission, then a copper Apply button. It stays in view while the page scrolls. At 900px and below it folds into one row above the text, named for the program. Tuition, financial aid, admission requirements, international students, fields of study, TST affiliation, the timetable and faculty belong to several programs: there the navigation appears only when the reader comes from a program, and the page stands alone otherwise. Links that leave the site carry a small arrow. Each program page opens with At a Glance, a fact ledger of length, tuition, aid, requirements and deadline.
 
 ### Footer
 Wine-deep ground with rose-mist text. Headings are Outfit 700 uppercase, tracked, in light copper, and links turn light copper on hover. Separated by hairlines.

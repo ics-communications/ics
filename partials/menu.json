@@ -1,59 +1,67 @@
 [
-  { "label": "Home", "href": "/", "items": [
-    { "label": "Sign In (staff & students)", "href": "https://sites.google.com/a/icscanada.edu/intranet" },
-    { "label": "Board Member Portal", "href": "https://sites.google.com/a/icscanada.edu/boardmaterials/" }
+  { "label": "Programs", "href": "/academics/", "items": [
+    { "label": "Philosophy", "href": "/academics/philosophy", "items": [
+      { "label": "MA in Philosophy", "href": "/academics/master-of-arts-in-philosophy" },
+      { "label": "PhD Program", "href": "/academics/phd-program/" }
+    ] },
+    { "label": "Teacher Education", "href": "https://education.icscanada.edu/", "items": [
+      { "label": "MWS in Education (MWS-E)", "href": "https://education.icscanada.edu/mwse" },
+      { "label": "MA in Educational Leadership (MA-EL)", "href": "https://education.icscanada.edu/mael" },
+      { "label": "Christian Educator Certificates", "href": "https://education.icscanada.edu/educator-certificates" }
+    ] },
+    { "label": "Lifelong Learning", "href": "/academics/lifelong-learning", "items": [
+      { "label": "Master of Worldview Studies", "href": "/academics/master-of-worldview-studies/" },
+      { "label": "ART in Orvieto", "href": "https://art-in-orvieto.icscanada.edu/" },
+      { "label": "Free to be Faithful", "href": "https://f2bf.icscanada.edu/" }
+    ] },
+    { "label": "Courses & Dates", "items": [
+      { "label": "Courses and Syllabi", "href": "https://courses.icscanada.edu/" },
+      { "label": "Course Timetable", "href": "/academics/course-timetable" },
+      { "label": "Academic Calendar", "href": "/academics/academic-calendar" },
+      { "label": "Transcript Request", "href": "/academics/transcript-request" }
+    ] }
+  ] },
+  { "label": "People", "items": [
+    { "label": "Faculty", "href": "https://faculty.icscanada.edu/" },
+    { "label": "Administrative Staff", "href": "/about/administrative-staff" }
   ] },
   { "label": "Admissions", "href": "/admissions/", "items": [
     { "label": "MA/PhD Application Form", "href": "/admissions/maphd-application-form" },
     { "label": "Prospective Students", "href": "/admissions/" },
     { "label": "Admission Requirements & Modes of Study", "href": "/admissions/admission-requirements-modes-of-study" },
+    { "label": "Tuition & Fees", "href": "/admissions/tuition-fees" },
     { "label": "Financial Aid", "href": "/admissions/financial-aid" },
-    { "label": "2026-2027 Tuition & Fees", "href": "/admissions/tuition-fees" },
     { "label": "International Students", "href": "/admissions/international-students" },
-    { "label": "Junior Member Handbook", "href": "/admissions/junior-member-handbook" },
     { "label": "FAQ", "href": "/faq" }
   ] },
-  { "label": "Academics", "href": "/academics/", "items": [
-    { "label": "Courses and Syllabi", "href": "https://courses.icscanada.edu/" },
-    { "label": "Academic Calendar", "href": "/academics/academic-calendar" },
-    { "label": "Course Timetable", "href": "/academics/course-timetable" },
-    { "label": "Programs", "href": "/academics/" },
-    { "label": "PhD Program", "href": "/academics/phd-program/" },
-    { "label": "MA in Philosophy", "href": "/academics/master-of-arts-in-philosophy" },
-    { "label": "MA-EL: MA(Phil) in Educational Leadership", "href": "https://education.icscanada.edu/mael" },
-    { "label": "MWS-E: Master of Worldview Studies in Education", "href": "https://education.icscanada.edu/mwse" },
-    { "label": "Master of Worldview Studies", "href": "/academics/master-of-worldview-studies/" },
-    { "label": "ART in Orvieto", "href": "https://art-in-orvieto.icscanada.edu/" },
-    { "label": "Christian Educator Certificates", "href": "/academics/educational-leadership/christian-educator-certificates" },
-    { "label": "Continuing Ed/ge", "href": "/continuing-edge" },
-    { "label": "TST Affiliation", "href": "/academics/tst-affiliation" },
-    { "label": "Transcript Request", "href": "/academics/transcript-request" }
-  ] },
-  { "label": "Free to be Faithful", "href": "https://f2bf.icscanada.edu/" },
   { "label": "Research", "href": "/research/", "items": [
     { "label": "Centre for Philosophy, Religion & Social Ethics", "href": "/research/" },
     { "label": "About the CPRSE", "href": "/research/about-the-cprse" },
-    { "label": "Research Portal", "href": "http://research-portal.icscanada.edu/" },
+    { "label": "Research Portal", "href": "/research/portal/" },
     { "label": "Justice and Faith Research Project", "href": "/research/justice-and-faith-research-project" },
     { "label": "Tri-agency Research Support Fund", "href": "/research/tri-agency-research-support-fund" },
     { "label": "Critical Faith Podcast", "href": "/critical-faith-podcast" },
-    { "label": "Ground Motive Forum", "href": "http://www.groundmotive.net/" }
+    { "label": "Ground Motive", "href": "https://instituteforchristianstudies.substack.com/s/ground-motive" }
   ] },
-  { "label": "Events", "href": "/events" },
-  { "label": "Faculty", "href": "https://faculty.icscanada.edu/" },
-  { "label": "Resources", "items": [
-    { "label": "Library", "href": "https://library.icscanada.edu/" },
-    { "label": "Repository", "href": "https://ir.icscanada.edu/" }
-  ] },
-  { "label": "ART in Orvieto", "href": "https://art-in-orvieto.icscanada.edu/" },
   { "label": "About", "href": "/about/", "items": [
-    { "label": "Employment Opportunities", "href": "/about/employment-opportunities" },
-    { "label": "Perspective Newsletter", "href": "https://perspective.icscanada.edu/" },
-    { "label": "Our Story", "href": "/about/our-story" },
-    { "label": "Mission & Educational Creed", "href": "/about/mission-educational-creed" },
-    { "label": "Administrative Staff", "href": "/about/administrative-staff" },
-    { "label": "Become a Member", "href": "/about/become-a-member" },
-    { "label": "Accessibility Policy", "href": "/about/accessibility-policy" },
-    { "label": "Privacy Policy", "href": "/about/privacy-policy" }
+    { "label": "The Institute", "items": [
+      { "label": "Our Story", "href": "/about/our-story" },
+      { "label": "Mission & Educational Creed", "href": "/about/mission-educational-creed" },
+      { "label": "TST Affiliation", "href": "/academics/tst-affiliation" },
+      { "label": "Events", "href": "/events" },
+      { "label": "Perspective Magazine", "href": "https://perspective.icscanada.edu/" },
+      { "label": "Employment Opportunities", "href": "/about/employment-opportunities" }
+    ] },
+    { "label": "Support ICS", "items": [
+      { "label": "Become a Member", "href": "/about/become-a-member" },
+      { "label": "Donate", "href": "https://donate.icscanada.edu/" }
+    ] },
+    { "label": "Resources", "items": [
+      { "label": "Library", "href": "https://library.icscanada.edu/" },
+      { "label": "Repository", "href": "https://ir.icscanada.edu/" },
+      { "label": "Junior Member Handbook", "href": "/admissions/junior-member-handbook" },
+      { "label": "Sign In (staff & students)", "href": "https://sites.google.com/a/icscanada.edu/intranet" },
+      { "label": "Board Member Portal", "href": "https://sites.google.com/a/icscanada.edu/boardmaterials/" }
+    ] }
   ] }
 ]

@@ -1,6 +1,6 @@
 # ics
 
-The interim website of the Institute for Christian Studies, www.icscanada.edu, moved from Google Sites. Plain HTML, CSS and JavaScript for GitHub Pages. It is a facelift: the menu and the page addresses are the ones the old site had.
+The interim website of the Institute for Christian Studies, www.icscanada.edu, moved from Google Sites. Plain HTML, CSS and JavaScript for GitHub Pages. It is a facelift: the page addresses are the ones the old site had. The menu is grouped the way the reorganized site groups it.
 
 ## Layout
 
@@ -9,6 +9,8 @@ index.html                 landing page
 about/ academics/ admissions/ research/   one file per page, at its old address
 partials/                  the one source for the header, menu, footer and head tags
   menu.json                the whole menu, used for the desktop bar and the phone menu
+  programs.json            the side navigation of the PhD, MA and MWS pages
+  portal.json              every work in the Research Portal
 css/styles.css             shared design system: fonts, colours, buttons, footer, forms
 css/header.css             the header
 css/pages/<name>.css       what one page needs beyond the shared rules
@@ -32,7 +34,7 @@ Edit the file in `partials/`, then run:
 node scripts/build-chrome.mjs
 ```
 
-It rewrites the part of every page between the `site:head`, `site:header` and `site:footer` comments, marks the current page in the menu, and updates `sitemap.xml`. Don't edit between those comments by hand. The "Site header and links" workflow does the same on `main`.
+It rewrites the part of every page between the `site:head`, `site:header`, `site:footer` and `site:program` comments, marks the current page in the menu, and updates `sitemap.xml`. Don't edit between those comments by hand. The "Site header and links" workflow does the same on `main`.
 
 ## Adding a page
 
@@ -51,7 +53,29 @@ To forward an old address, add it to `forwards.json` and run `node scripts/build
 
 To preview locally: `npx http-server -c-1`.
 
+## Program pages
+
+The PhD, MA and MWS pages share a side navigation written from `partials/programs.json`. Each program lists its pages, its links and its Apply button. The sections under the current page come from the page's own headings, so they need no upkeep.
+
+Pages that several programs share (tuition, faculty, the timetable and so on) are one page each, not a copy per program. Links from a program's navigation end in `?program=ma`, `phd` or `mws`, and `js/program-nav.js` then shows that program's navigation beside the page. To share another page, add it to the lists in `programs.json`, wrap its content in `<div class="program-shell">` as `admissions/tuition-fees.html` does, and run `build-chrome.mjs`.
+
+`academics/faculty.html` is a short list of names, titles and portraits that links to faculty.icscanada.edu. When someone joins, leaves or changes title there, change it here too.
+
+The program pages and `academics/philosophy.html` repeat tuition amounts from `admissions/tuition-fees.html`. When fees change, update the fee table first, then run `check-pages.mjs`: it names any program page that still shows an old amount.
+
+## Research Portal
+
+`research/portal/` is written from `partials/portal.json`, which was imported from the old Blogger portal. To add or correct a work, edit that file, put its picture in `assets/images/research-portal/`, then run:
+
+```bash
+node scripts/build-portal.mjs
+node scripts/build-chrome.mjs
+```
+
 ## Academic calendar and course timetable
+
+On both pages the next term moves to the top one month before it starts, as in the catalogue at courses.icscanada.edu.
+
 
 Both are written into the page from a Google Sheet every hour by GitHub Actions. Edit the sheet, not the markup between the `CALENDAR` or `TIMETABLE` comments.
 

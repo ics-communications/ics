@@ -85,7 +85,7 @@
 /* overrides css/styles.css; the trailing declarations
    pin back values the shared rule would otherwise impose */
 .hero__eyebrow {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -142,7 +142,7 @@
   padding: 1.5rem 0 1.4rem;
 }
 .tt-filter__label {
-  font-size: 0.66rem;
+  font-size: max(0.66rem, 12px);
   font-weight: 700;
   letter-spacing: 0.17em;
   text-transform: uppercase;
@@ -263,7 +263,7 @@
   margin-bottom: 2rem;
 }
 .tt-term__code {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -289,7 +289,7 @@
    ever present when the page knows the reader's date. */
 .tt-term__status {
   display: inline-block;
-  font-size: 0.64rem;
+  font-size: max(0.64rem, 12px);
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -354,7 +354,7 @@
 
 .tt-grid thead th {
   font-family: var(--sans);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 12px);
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -444,7 +444,7 @@
   white-space: nowrap;
 }
 .tt-cell__code {
-  font-size: 0.74rem;
+  font-size: max(0.74rem, 12px);
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--accent-muted);
@@ -472,7 +472,7 @@
 }
 .tt-off__title {
   font-family: var(--sans);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, 12px);
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -565,7 +565,7 @@
   gap: 0.5rem;
   cursor: pointer;
   list-style: none;
-  font-size: 0.72rem;
+  font-size: max(0.72rem, 12px);
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -620,7 +620,7 @@
   max-width: 72ch;
 }
 .tt-notes__title {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, 12px);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -817,7 +817,7 @@
     display: block;
     margin-top: 0.8rem;
     font-family: var(--sans);
-    font-size: 0.72rem;
+    font-size: max(0.72rem, 12px);
     color: #444;
   }
 }

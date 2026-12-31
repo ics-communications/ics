@@ -5,12 +5,14 @@
      node scripts/build-chrome.mjs --check   change nothing, fail if any page
                                              is out of date
 
-   Sources: partials/head.html, header.html, footer.html and menu.json.
+   Sources: partials/head.html, header.html, footer.html, menu.json and
+   programs.json.
    Each page carries marker pairs, and only what sits between them changes:
 
      <!-- site:head --> ... <!-- /site:head -->
      <!-- site:header --> ... <!-- /site:header -->
      <!-- site:footer --> ... <!-- /site:footer -->
+     <!-- site:program --> ... <!-- /site:program -->   pages in programs.json
 
    Every link is written relative to the page, so the site works both on a
    preview path such as /ics/ and at the root of the domain. */
@@ -28,6 +30,7 @@ const HEAD = partial('head.html');
 const HEADER = partial('header.html');
 const FOOTER = partial('footer.html');
 const MENU = JSON.parse(partial('menu.json'));
+const PROGRAMS = JSON.parse(partial('programs.json'));
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -47,43 +50,97 @@ function routeOf(file) {
 
 const isLocal = (href) => href && href.startsWith('/');
 
-/* The section a page belongs to: the menu group that lists it, else the
-   group whose landing page shares its first folder. */
+/* A menu item can be a group with items of its own. */
+const flat = (items = []) => items.flatMap((i) => (i.items ? [...(i.href ? [i] : []), ...flat(i.items)] : [i]));
+
+/* The section a page belongs to: the menu section that lists it, else the
+   one whose landing page shares its first folder. */
 function sectionOf(route) {
-  if (route === '/') return MENU.find((m) => m.href === '/');
-  return MENU.find((m) => m.href === route || (m.items || []).some((i) => i.href === route))
-    || MENU.find((m) => isLocal(m.href) && m.href !== '/' && route.startsWith(m.href));
+  if (PROGRAMS.some((p) => p.pages.includes(route))) return MENU.find((m) => m.href === '/academics/');
+  return MENU.find((m) => m.href === route || flat(m.items).some((i) => i.href === route))
+    || MENU.find((m) => isLocal(m.href) && route.startsWith(m.href));
 }
 
 function menus(route, root) {
   const section = sectionOf(route);
   const url = (href) => (isLocal(href) ? (root + href.slice(1)) || './' : href);
   const link = (item, cls) => {
-    const current = item.href === route ? ' aria-current="page"' : '';
+    const current = item.href === route ? ' aria-current="page"' : item === section ? ' aria-current="true"' : '';
     return `<a class="${cls}" href="${esc(url(item.href))}"${current}>${esc(item.label)}</a>`;
+  };
+  const heading = (g, cls) => (g.href ? link(g, cls) : `<span class="${cls}">${esc(g.label)}</span>`);
+
+  /* A section with groups opens a panel with one column per group. Lists in
+     the right half of the bar line up with their section's right edge. */
+  const panel = (m, id, end) => {
+    const list = (items, pad) => items.map((i) => `${pad}<li>${link(i, 'ics-dropdown__link')}</li>`).join('\n');
+    if (!m.items.some((i) => i.items)) return `          <ul class="ics-dropdown${end}" id="${id}">\n${list(m.items, '            ')}\n          </ul>`;
+    const cols = m.items.map((g) => `            <div class="ics-dropdown__col">${heading(g, 'ics-dropdown__group')}\n              <ul>\n${list(g.items, '                ')}\n              </ul>\n            </div>`).join('\n');
+    return `          <div class="ics-dropdown ics-dropdown--panel" id="${id}">\n${cols}\n          </div>`;
   };
 
   const desktop = MENU.map((m, n) => {
     const id = `nav-${n + 1}`;
     const active = m === section ? ' ics-nav__item--active' : '';
     if (!m.items) return `        <li class="ics-nav__item${active}">${link(m, 'ics-nav__link')}</li>`;
+    const wide = m.items.some((i) => i.items) ? ' ics-nav__item--panel' : '';
     const caret = '<span class="ics-nav__caret" aria-hidden="true"></span>';
     const top = m.href
       ? `${link(m, 'ics-nav__link')}<button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="${id}" aria-label="${esc(m.label)} submenu">${caret}</button>`
       : `<button class="ics-nav__link ics-nav__toggle" type="button" aria-expanded="false" aria-controls="${id}">${esc(m.label)}${caret}</button>`;
-    const items = m.items.map((i) => `            <li>${link(i, 'ics-dropdown__link')}</li>`).join('\n');
-    return `        <li class="ics-nav__item${active}">${top}\n          <ul class="ics-dropdown" id="${id}">\n${items}\n          </ul>\n        </li>`;
+    return `        <li class="ics-nav__item${wide}${active}">${top}\n${panel(m, id, n >= MENU.length / 2 ? ' ics-dropdown--end' : '')}\n        </li>`;
   }).join('\n');
 
-  const mobile = MENU.map((m) => {
+  const sub = (i) => `      ${link(i, 'ics-mobile-menu__sublink')}`;
+  const mobile = [`    ${link({ label: 'Home', href: '/' }, 'ics-mobile-menu__link')}`, ...MENU.map((m) => {
     if (!m.items) return `    ${link(m, 'ics-mobile-menu__link')}`;
     /* The section's own page comes first, unless the list already has it. */
-    const own = m.href && !m.items.some((i) => i.href === m.href) ? [m] : [];
-    const items = [...own, ...m.items].map((i) => `      ${link(i, 'ics-mobile-menu__sublink')}`).join('\n');
+    const own = m.href && !flat(m.items).some((i) => i.href === m.href) ? [{ label: `${m.label} overview`, href: m.href }] : [];
+    const items = [...own.map(sub), ...m.items.map((i) => (i.items
+      ? `      ${heading(i, 'ics-mobile-menu__heading')}\n${i.items.map(sub).join('\n')}`
+      : sub(i)))].join('\n');
     return `    <details class="ics-mobile-menu__group"${m === section ? ' open' : ''}>\n      <summary class="ics-mobile-menu__link">${esc(m.label)}<span class="ics-nav__caret" aria-hidden="true"></span></summary>\n${items}\n    </details>`;
-  }).join('\n');
+  })].join('\n');
 
   return { desktop, mobile };
+}
+
+/* The side navigation of a degree program. Under the current page it lists
+   that page's own sections, read from their headings. A page that belongs to
+   one program gets that program's navigation. A page that several programs
+   link to gets one per program, each in a <template>; js/program-nav.js shows
+   the one the reader came from, named by ?program= in the link. */
+function programNav(route, root, html) {
+  const src = `    <script src="${root}js/program-nav.js"></script>`;
+  const own = PROGRAMS.find((p) => p.pages.includes(route));
+  if (own) return `${programMenu(own, route, root, html)}\n${src}`;
+  const sharing = PROGRAMS.filter((p) => p.groups.some((g) => g.items.some((i) => i.href === route)));
+  if (!sharing.length) return '';
+  return `${sharing.map((p) => `    <template data-program="${p.key}">\n${programMenu(p, route, root, html)}\n    </template>`).join('\n')}\n${src}`;
+}
+
+function programMenu(program, route, root, html) {
+  const url = (href) => esc(isLocal(href)
+    ? root + href.slice(1) + (program.pages.includes(href) ? '' : `?program=${program.key}`)
+    : href);
+  const sections = [...html.matchAll(/<section class="entry" id="([^"]+)">\s*(?:<div>)?<h2 class="entry__title">([\s\S]*?)<\/h2>/g)]
+    .map(([, id, title]) => `              <li><a href="#${id}">${title.replace(/<[^>]+>/g, '').trim()}</a></li>`).join('\n');
+  const item = (i) => {
+    const here = i.href === route;
+    const list = here && sections ? `\n            <ul class="program-nav__sections">\n${sections}\n            </ul>\n          ` : '';
+    const out = isLocal(i.href) ? '' : '<span class="program-nav__out" aria-hidden="true">↗</span>';
+    return `          <li><a href="${url(i.href)}"${here ? ' aria-current="page"' : ''}>${esc(i.label)}${out}</a>${list}</li>`;
+  };
+  const groups = program.groups.map((g) => `        <p class="program-nav__label">${esc(g.label)}</p>\n        <ul>\n${g.items.map(item).join('\n')}\n        </ul>`).join('\n');
+  const { apply } = program;
+  const applyTo = esc(isLocal(apply.href) ? root + apply.href.slice(1) : apply.href);
+  return `    <nav class="program-nav" aria-label="${esc(program.name)}">
+      <details open>
+        <summary>In the ${esc(program.name)}</summary>
+${groups}
+        <a class="btn btn-accent program-nav__apply" href="${applyTo}">${esc(apply.label)}${apply.note ? ` (${esc(apply.note)})` : ''}</a>
+      </details>
+    </nav>`;
 }
 
 function fill(html, name, content) {
@@ -121,6 +178,7 @@ for (const file of pages()) {
   let next = fill(html, 'head', put(HEAD));
   next = fill(next, 'header', put(HEADER));
   next = fill(next, 'footer', put(FOOTER));
+  next = fill(next, 'program', programNav(route, root, html));
   if (next !== html) write(file, next);
 
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);

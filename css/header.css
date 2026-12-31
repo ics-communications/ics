@@ -1,6 +1,9 @@
 /* Site header: the masthead of perspective.icscanada.edu (assets/chrome.css)
-   carrying the full icscanada.edu menu. Black bar, white uppercase links, red
-   underline, red Donate button, full-screen menu at 1200px and below.
+   with the menu organized as in ics-site-reorg: a few sections, and a panel
+   with one column per group where a section is long. Black bar, white
+   uppercase links, red underline, red Donate button. The row always stays on
+   one line: header.html adds .is-wide when it fits, otherwise the header is
+   logo, search, Donate and a button for the full-screen menu.
    The markup comes from partials/header.html and partials/menu.json. */
 .ics-header,
 .ics-mobile-menu {
@@ -8,6 +11,7 @@
   --brand-red:  #D31145;
   --paper:      #FFFFFF;
   --nav-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --pad: clamp(16px, 4vw, 64px);
 }
 
 :where(.ics-header) ul { margin: 0; padding: 0; }
@@ -16,9 +20,10 @@
 
 .ics-header :focus-visible,
 .ics-mobile-menu :focus-visible {
-  outline: 2px solid var(--brand-red);
+  outline: 2px solid var(--paper);
   outline-offset: 3px;
 }
+.ics-nav__link + .ics-nav__toggle:focus-visible { outline-offset: -3px; }
 
 .ics-header {
   background: var(--ink);
@@ -29,26 +34,30 @@
 }
 
 .ics-header__inner {
+  position: relative;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 0 clamp(16px, 4vw, 64px);
+  padding: 0 var(--pad);
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 16px;
-  padding-top: 18px;
+  gap: 12px;
+  min-height: 69px;
 }
+.ics-header__inner > * { flex-shrink: 0; }
 
-.ics-header__logo-link { display: flex; align-items: center; flex-shrink: 0; }
-.ics-header__logo-img  { height: 53px; width: auto; display: block; }
+.ics-header__logo-link { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
+.ics-header__logo-img  { height: 30px; width: auto; display: block; }
+.ics-header__actions { display: flex; align-items: center; gap: 12px; }
 
-/* Eleven menu items do not fit beside the logo, so the menu takes its own
-   row under it. From 1800px there is room for one row, as on Perspective. */
-.ics-header__nav { order: 3; flex: 0 0 100%; }
-.ics-header__actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-.ics-nav { display: flex; align-items: center; justify-content: space-between; list-style: none; margin: 8px -10px 0; }
+.js .ics-header__nav { display: none; }
+.js .ics-header.is-wide .ics-header__nav { display: block; align-self: stretch; }
+.js .ics-header:not(.is-wide) .ics-burger { display: flex; }
+.ics-header.is-wide .ics-header__inner { min-height: 88px; }
+.ics-header.is-wide .ics-header__logo-img { height: 46px; }
+
+.ics-nav { display: flex; align-items: stretch; height: 100%; list-style: none; }
 .ics-nav__item { position: relative; display: flex; align-items: center; }
+.ics-nav__item--panel { position: static; }
 
 .ics-nav__link {
   display: inline-flex;
@@ -83,8 +92,22 @@
   text-decoration-thickness: 1.5px;
 }
 
-/* Donate: the one call to action in the bar, a small square ICS-red button */
+/* Apply and Donate share a square shape. Donate alone is filled with ICS red;
+   Apply is an outline, so the two never compete. */
+.ics-nav__link--apply {
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.ics-nav__link--apply:hover {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--paper);
+  text-decoration: none;
+}
 .ics-nav__link--donate {
+  min-height: 44px;
   padding: 13px 18px;
   background: var(--brand-red);
   transition: background-color 0.2s ease;
@@ -93,7 +116,6 @@
   background: #A80D37;
   text-decoration: none;
 }
-.ics-nav__link--donate:focus-visible { outline-color: var(--paper); }
 
 .ics-nav__caret {
   display: inline-block;
@@ -136,16 +158,14 @@
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   z-index: 200;
 }
-/* The last groups open leftward so they stay on the screen. */
-.ics-nav__item:nth-last-child(-n+4) .ics-dropdown { left: auto; right: 0; }
-.ics-nav__item:nth-last-child(-n+4) .ics-dropdown__link { text-align: right; }
-.ics-nav__item:hover .ics-dropdown,
+/* js/site.js sets aria-expanded for hover, touch and the keyboard. */
 .ics-nav__toggle[aria-expanded="true"] + .ics-dropdown,
+html:not(.js) .ics-nav__item:hover .ics-dropdown,
 html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
   opacity: 1; visibility: visible; transform: translateY(0);
 }
-/* Escape closes a menu that the pointer is still resting on. */
-.ics-nav__item.is-dismissed .ics-dropdown { opacity: 0; visibility: hidden; }
+.ics-dropdown--end { left: auto; right: 0; }
+.ics-header.is-measuring .ics-dropdown { display: none; }
 
 .ics-dropdown__link {
   display: block;
@@ -153,11 +173,10 @@ html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
   padding: 5px 20px;
   font-family: var(--nav-sans);
   font-size: 12.8px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1.6;
   text-transform: uppercase;
-  text-align: left;
   color: var(--paper);
 }
 .ics-dropdown__link:hover,
@@ -167,6 +186,45 @@ html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
   text-decoration-color: var(--brand-red);
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
+}
+
+/* Panels: one column per group, lined up with the right edge of the bar. */
+.ics-dropdown--panel {
+  left: auto;
+  right: var(--pad);
+  display: flex;
+  flex-wrap: wrap;
+  max-width: calc(100% - 2 * var(--pad));
+  gap: 12px 16px;
+  padding: 22px 12px 18px;
+}
+.ics-dropdown--panel ul { list-style: none; }
+.ics-dropdown--panel .ics-dropdown__link {
+  padding: 5px 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+}
+.ics-dropdown--panel .ics-dropdown__link:hover,
+.ics-dropdown--panel .ics-dropdown__link[aria-current] { color: var(--paper); }
+.ics-dropdown__group {
+  display: block;
+  margin-bottom: 6px;
+  padding: 5px 12px 9px;
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+  font-family: var(--nav-sans);
+  font-size: 12.8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255,255,255,0.66);
+}
+a.ics-dropdown__group { color: var(--paper); }
+a.ics-dropdown__group:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--brand-red);
+  text-underline-offset: 4px;
 }
 
 .ics-burger {
@@ -193,21 +251,37 @@ html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
   position: fixed; inset: 0;
   background: var(--ink);
   z-index: 999;
-  padding: 88px 24px 48px;
+  padding-bottom: 48px;
   flex-direction: column;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 .ics-mobile-menu.is-open { display: flex; }
 
+/* The logo and the close button stay put while the menu scrolls. */
+.ics-mobile-menu__bar {
+  position: sticky; top: 0;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 69px;
+  padding: 0 var(--pad);
+  background: var(--ink);
+}
+/* On wide screens the rows stay narrow enough to tie each arrow to its label. */
+.ics-mobile-menu nav {
+  width: min(100% - 2 * var(--pad), 640px);
+  margin: 8px auto 0;
+}
 .ics-mobile-menu__close {
-  position: absolute; top: 18px; right: 18px;
   width: 44px; height: 44px;
   display: flex; align-items: center; justify-content: center;
   background: none; border: none; cursor: pointer;
   color: var(--paper);
 }
-.ics-mobile-menu__close:hover { color: var(--brand-red); }
+@media (hover: hover) { .ics-mobile-menu__close:hover { color: var(--brand-red); } }
 
 .ics-mobile-menu__link {
   display: block;
@@ -222,15 +296,19 @@ html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 .ics-mobile-menu__link:hover { color: var(--paper); }
+.ics-mobile-menu__actions {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 0 max(var(--pad), calc((100% - 640px) / 2));
+}
+.ics-mobile-menu__link--apply { padding: 13px 22px; border: 1px solid rgba(255,255,255,0.6); }
+.ics-mobile-menu__link--apply:hover { color: var(--ink); background: var(--paper); }
 .ics-mobile-menu__link--donate {
-  align-self: flex-start;
-  margin-top: 24px;
-  padding: 13px 22px;
+  padding: 14px 23px;
   background: var(--brand-red);
   border-bottom: 0;
 }
 .ics-mobile-menu__link--donate:hover { background: #A80D37; }
-.ics-mobile-menu__link--donate:focus-visible { outline-color: var(--paper); }
 .ics-mobile-menu__group > summary {
   display: flex;
   align-items: center;
@@ -247,7 +325,7 @@ html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
 .ics-mobile-menu__group[open] .ics-nav__caret { transform: rotate(180deg); border-top-color: var(--brand-red); }
 .ics-mobile-menu__sublink {
   display: block;
-  padding: 12px 0 12px 18px;
+  padding: 13px 0 13px 18px;
   font-family: var(--nav-sans);
   font-size: 14.4px;
   font-weight: 500;
@@ -256,6 +334,17 @@ html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
   text-transform: uppercase;
   color: rgba(255,255,255,0.8);
 }
+.ics-mobile-menu__heading {
+  display: block;
+  padding: 18px 0 4px;
+  font-family: var(--nav-sans);
+  font-size: 13.6px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.62);
+}
+a.ics-mobile-menu__heading { color: var(--paper); }
 .ics-mobile-menu__sublink:hover { color: var(--paper); }
 .ics-mobile-menu [aria-current] {
   color: var(--paper);
@@ -275,24 +364,37 @@ html:not(.js) .ics-nav__item:focus-within .ics-dropdown {
 }
 .skip-link:focus { top: 16px; }
 
-@media (min-width: 1800px) {
-  .ics-header__inner { flex-wrap: nowrap; max-width: 1800px; min-height: 100px; padding-top: 0; }
-  .ics-header__nav { order: 0; flex: 1 1 auto; }
-  .ics-nav { justify-content: flex-end; margin: 0; }
+/* Without JavaScript the menu wraps under the logo. */
+html:not(.js) .ics-header__inner { flex-wrap: wrap; }
+html:not(.js) .ics-nav { flex-wrap: wrap; }
+
+/* Finger-sized targets on touch screens wide enough for the full bar. */
+@media (any-pointer: coarse) {
+  .ics-nav__link + .ics-nav__toggle { min-width: 44px; margin-left: -4px; }
+  .ics-dropdown__link, .ics-dropdown__group { padding-top: 12px; padding-bottom: 12px; }
 }
-@media (max-width: 1200px) {
-  .js .ics-header__nav,
+
+/* A small laptop or tablet: closer spacing keeps the whole menu in the bar. */
+@media (max-width: 1120px) {
+  .ics-header.is-wide .ics-nav__link { padding-left: 6px; padding-right: 6px; letter-spacing: 0.06em; }
+  .ics-header.is-wide .ics-header__actions { gap: 8px; }
+  .ics-header.is-wide .ics-nav__link--apply,
+  .ics-header.is-wide .ics-nav__link--donate { padding-left: 12px; padding-right: 12px; }
+}
+
+/* On phones Donate moves into the menu and Apply stays in the bar. */
+@media (max-width: 560px) {
   .ics-nav__link--donate { display: none; }
-  .js .ics-burger { display: flex; }
-  .ics-header__inner { padding: 0 clamp(16px, 4vw, 32px); min-height: 69px; }
-  .ics-header__logo-img { height: 30px; }
-  html:not(.js) .ics-nav { flex-wrap: wrap; justify-content: flex-start; }
+}
+@media (max-width: 480px) {
+  .ics-header__actions { gap: 4px; }
+  .ics-nav__link--apply { padding: 12px 10px; letter-spacing: 0.06em; }
 }
 @media (max-width: 360px) {
-  .ics-header__logo-img { height: 26px; }
+  .ics-header__logo-img { height: 24px; }
 }
-@media (min-width: 1201px) {
-  .ics-mobile-menu { display: none !important; }
+@media (max-width: 335px) {
+  .ics-nav__link--apply { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ics-dropdown, .ics-burger span, .ics-nav__caret { transition: none !important; }

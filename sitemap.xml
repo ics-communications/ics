@@ -16,14 +16,15 @@
   <url><loc>https://www.icscanada.edu/academics/</loc></url>
   <url><loc>https://www.icscanada.edu/academics/academic-calendar</loc></url>
   <url><loc>https://www.icscanada.edu/academics/course-timetable</loc></url>
-  <url><loc>https://www.icscanada.edu/academics/educational-leadership/christian-educator-certificates</loc></url>
-  <url><loc>https://www.icscanada.edu/academics/educational-leadership/ma-el-program-design</loc></url>
+  <url><loc>https://www.icscanada.edu/academics/faculty</loc></url>
+  <url><loc>https://www.icscanada.edu/academics/lifelong-learning</loc></url>
   <url><loc>https://www.icscanada.edu/academics/master-of-arts-in-philosophy</loc></url>
   <url><loc>https://www.icscanada.edu/academics/master-of-worldview-studies/</loc></url>
   <url><loc>https://www.icscanada.edu/academics/master-of-worldview-studies/art-religion-and-theology/</loc></url>
   <url><loc>https://www.icscanada.edu/academics/master-of-worldview-studies/art-religion-and-theology/mws-art-course-options</loc></url>
   <url><loc>https://www.icscanada.edu/academics/phd-program/</loc></url>
   <url><loc>https://www.icscanada.edu/academics/phd-program/phddissertations</loc></url>
+  <url><loc>https://www.icscanada.edu/academics/philosophy</loc></url>
   <url><loc>https://www.icscanada.edu/academics/program-design</loc></url>
   <url><loc>https://www.icscanada.edu/academics/transcript-request</loc></url>
   <url><loc>https://www.icscanada.edu/academics/tst-affiliation</loc></url>
@@ -36,7 +37,6 @@
   <url><loc>https://www.icscanada.edu/admissions/master-of-arts-alumni</loc></url>
   <url><loc>https://www.icscanada.edu/admissions/masters-theses</loc></url>
   <url><loc>https://www.icscanada.edu/admissions/tuition-fees</loc></url>
-  <url><loc>https://www.icscanada.edu/continuing-edge</loc></url>
   <url><loc>https://www.icscanada.edu/cprse</loc></url>
   <url><loc>https://www.icscanada.edu/critical-faith-podcast</loc></url>
   <url><loc>https://www.icscanada.edu/events</loc></url>
@@ -48,6 +48,142 @@
   <url><loc>https://www.icscanada.edu/research/book-series</loc></url>
   <url><loc>https://www.icscanada.edu/research/imaginations-truths</loc></url>
   <url><loc>https://www.icscanada.edu/research/justice-and-faith-research-project</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/a-tradition-transfigured-art-and-culture-in-reformational</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/a-vision-with-a-task-christian-schooling-for-responsive</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/adorno-foucault-and-feminist-theory-the-politics-of-truth</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/adorno-heidegger-and-the-politics-of-truth</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/adornos-aesthetic-theory-the-redemption-of-illusion</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/amor-mundi-in-a-post-liberal-era-the-relevance-of-an</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/an-ethos-of-compassion-and-the-integrity-of-creation</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/antiquity-and-its-interpreters</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/april-1-scripture-faith-and-scholarship-symposium-with-dr</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/are-we-there-yet-economic-justice-and-the-common-good</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/art-education-and-cultural-renewal-essays-in-reformational</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/art-in-public-an-alternative-case-for-government-arts-funding</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/art-in-public-politics-economics-and-a-democratic-culture</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/artificial-respiration-on-life-environment-and-machine</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/artistic-truth-aesthetics-discourse-and-imaginative</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/bearing-fresh-olive-leaves-alternative-steps-in-understanding</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/beryl-smalley-thomas-of-cantimpre-and-the-performative</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/bewondering-gods-dumbfounding-doings-god-talking-to-us-little</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/blessed-are-the-undone-testimonies-of-the-quiet</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/call-for-papers-christian-left-conference-cohosted-by-cprse</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/catching-the-fire-of-love-on-the-vital-role-of-emotional</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/changing-to-stay-the-same-meditations-on-faithfulness-and-the</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/creator-of-the-stars-of-night-2nd-annual-ics-advent-concert</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/critical-faith-toward-a-renewed-understanding-of-religious</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/dancing-in-the-dark-youth-popular-culture-and-the-electronic</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/dancing-in-the-wild-spaces-of-love-a-theopoetics-of-gift-and</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/dog-kissed-tears-songs-of-friendship-loss-and-healing</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/dordt-university-press-seerveld-series</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/earths-lament-suffering-hope-and-wisdom</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/educating-the-will</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/encouraging-faith-manifestoes-for-people-with-open-ears</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/ethical-turns-adorno-defended-against-his-devotees</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/faith-order-understanding-natural-theology-in-the-augustinian</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/faith-settlement-partnerships-case-study-resources</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/for-such-a-time-as-this-worship-meets-justice-and-the-arts-in</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/free-to-believe-responsible-to-act-online-conference-on</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/gestures-of-grace-essays-in-honour-of-robert-sweetman</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/god-picks-up-the-pieces-ecclesiastes-as-a-chorus-of-voices</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/graduates-and-undergraduates-talk-god-and-politics-in-2019</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/how-not-to-be-an-anti-realist-habermas-truth-and</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/how-to-read-the-bible-to-hear-god-speak</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/how-to-read-the-biblical-book-of-proverbs-in-paragraphs</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/humans-being-essays-dedicated-to-stuart-fowler</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/i-pledge-you-my-troth-a-christian-view-of-marriage-family-and</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/ics-and-kings-to-offer-joint-workshop-and-intensive-seminar</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/imaginations-truths-art-talks-event</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/imaginative-disclosure-adorno-habermas-and-artistic-truth</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/in-the-fields-of-the-lord</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/in-the-phrygian-mode-neo-calvinism-antiquity-and-the</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/inheriting-identity-and-practicing-transformation-the-time-of</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/join-the-next-scripture-faith-and-scholarship-symposium-with</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/keeping-our-troth-staying-in-love-through-the-five-stages-of</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/knowing-in-ordinary-saints-living-everyday-life-to-the-glory</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/knowing-other-wise-philosophy-at-the-threshold-of</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/kunst-d-v-neo-calvinistische-perspectieven-op-esthetica</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/law-love-and-life-forgiveness-and-the-transformation-of</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/matthew-kaemingk-is-coming-to-ics</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/metaphysics-after-auschwitz-suffering-and-hope-in-adornos</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/missing-in-action-in-pro-rege</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/multiple-intelligences-judgment-and-the-realization-of-value</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/mystical-landscapes-from-vincent-van-gogh-to-emily-carr</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/nature-and-grace-the-spirituality-of-existence</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/never-try-to-arouse-erotic-love-until</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/new-material-on-ground-motive</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/new-wineskins-subverting-the-sacred-story-of-schooling</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/on-being-a-reformational-philosopher-spirituality-religion</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/on-law-transgression-and-forgiveness-hegel-and-the-politics</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/on-not-obeying-the-sabbath-reading-jesus-reading-scripture</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/opening-frames-cinema-and-transcendence</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/participating-in-gods-redemptive-work-a-cyclical-model-for</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/personal-memories-of-god-given-opportunities-1959-1972-at</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/philosophical-perspectives-on-existential-gratitude-analytic</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/philosophies-of-liturgy-explorations-of-embodied-religious</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/philosophy-as-responsibility-a-celebration-of-hendrik-harts</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/pledges-of-jubilee-essays-on-the-arts-and-culture</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/post-truth-facts-and-faithfulness</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/preserving-the-common-producing-difference-neo-calvinism-and</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/radical-orthodoxy-and-the-reformed-tradition-creation</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/rainbows-for-the-fallen-world</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/re-mind-ing-renewing-the-mind-in-learning</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/reconciling-a-shattered-modernity-habermas-on-the-enduring</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/religion-in-public-passages-from-hegels-philosophy-of-right</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/religion-truth-and-social-transformation-essays-in</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/religion-with-out-religion-the-prayers-and-tears-of-john-d</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/responses-to-the-enlightenment-an-exchange-on-foundations</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/responses-to-the-enlightenment-book-launch</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/restoring-antigone-to-ethical-life-nature-and-sexual</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/richard-rorty</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/richard-rorty-book-launch</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/rights-and-worlds-the-political-significance-of-belonging</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/search-for-community-in-a-withering-tradition-conversations</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/seeking-justice-together-a-virtual-conference-with-cpj</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/seeking-stillness-or-the-sound-of-wings-scholarly-and</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/shaping-a-just-canada-cprse-event-with-citizens-for-public</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/shattering-silos-reimagining-knowledge-politics-and-social</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/sin-has-its-place-but-all-shall-be-well-the-universalism-of</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/social-domains-of-truth-science-politics-art-and-religion</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/social-justice-and-human-rights-conference</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/social-philosophy-after-adorno</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/solidarity-and-the-stranger-themes-in-the-social-philosophy</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/stouts-democracy-without-secularism-but-is-it-a-tradition</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/the-annihilation-of-hell-universal-salvation-and-the</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/the-artistic-sphere-the-arts-in-neo-calvinist-perspective</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/the-arts-community-and-cultural-democracy</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/the-beautiful-risk-a-new-psychology-of-loving-and-being-loved</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/the-byzantine-icon-is-alive-and-well-the-practice-and</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/the-formation-of-character-spirituality-seeking-justice</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/the-great-turning-point-religion-and-rationality-in</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/the-greatest-song-in-critique-of-solomon</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/the-laws-of-the-spirit-a-hegelian-theory-of-justice</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/the-semblance-of-subjectivity-essays-in-adornos-aesthetic</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/the-woman-will-overcome-the-warrior-a-dialogue-with-the</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/theodor-w-adorno</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/this-is-her-body-judges-19-as-call-to-discernment</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/thomas-of-cantimpre-mulieres-religiosae-and-purgatorial-piety</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/thomas-of-cantimpre-performative-reading-and-pastoral-care</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/to-sing-once-more-sorrow-joy-and-the-dog-i-loved</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/toward-an-evangelical-feminism-scripture-theology-gender</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/towards-an-ethics-of-community-negotiations-of-difference-in</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/tracing-the-lines-spiritual-exercise-and-the-gesture-of</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/truth-in-husserl-heidegger-and-the-frankfurt-school-critical</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/truth-matters-heidegger-and-horkheimer-in-dialectical</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/truth-matters-interdisciplinary-conference</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/truth-matters-knowledge-politics-ethics-religion</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/turning-memory-into-prophecy-paul-ricoeur-and-roberto-unger</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/undergrad-workshop-november-13-14-with-mary-jo-leddy</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/understanding-our-world-an-integral-ontology</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/unfinished-business-toward-a-reformational-conception-of</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/voicing-gods-psalms</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/walking-the-tightrope-of-faith-philosophical-conversations</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/ways-of-wisdom-multiple-modes-of-meaning-in-pedagogy-and</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/whose-spirituality-which-rationality-a-narrational-locus-for</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/why-we-dont-join-institutions-anymore</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/will-this-church-have-children</loc></url>
+  <url><loc>https://www.icscanada.edu/research/portal/wisdom-and-curriculum-christian-schooling-after-postmodernity</loc></url>
   <url><loc>https://www.icscanada.edu/research/toronto-interfaculty-colloquium/</loc></url>
   <url><loc>https://www.icscanada.edu/research/toronto-interfaculty-colloquium/about-the-colloquium</loc></url>
   <url><loc>https://www.icscanada.edu/research/tri-agency-research-support-fund</loc></url>

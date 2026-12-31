@@ -30,6 +30,7 @@ jobs:
       - name: Stamp the header, footer and forwarding pages
         run: |
           node scripts/build-forwards.mjs
+          node scripts/build-portal.mjs
           node scripts/build-chrome.mjs
       - name: Check internal links
         run: node scripts/check-links.mjs

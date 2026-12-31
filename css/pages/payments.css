@@ -292,7 +292,7 @@
   border-top: 1px solid var(--pay-rule);
 }
 .pay-slip__line dt {
-  font-size: 0.72rem;
+  font-size: max(0.72rem, 12px);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -469,7 +469,7 @@
   border-top: 1px solid var(--pay-rule);
 }
 .pay-result__details dt {
-  font-size: 0.72rem;
+  font-size: max(0.72rem, 12px);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;

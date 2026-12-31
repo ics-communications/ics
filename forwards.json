@@ -24,5 +24,8 @@
   "old-pages/art-in-orvieto/poster": { "to": "https://art-in-orvieto.icscanada.edu/", "title": "ART in Orvieto" },
   "old-pages/art-in-orvieto/spaces": { "to": "https://art-in-orvieto.icscanada.edu/", "title": "ART in Orvieto" },
   "old-pages/art-in-orvieto/workshops": { "to": "https://art-in-orvieto.icscanada.edu/", "title": "ART in Orvieto" },
-  "winter-courses": { "to": "/academics/course-timetable", "title": "Course Timetable" }
+  "winter-courses": { "to": "/academics/course-timetable", "title": "Course Timetable" },
+  "continuing-edge": { "to": "/academics/", "title": "Programs" },
+  "academics/educational-leadership/christian-educator-certificates": { "to": "https://education.icscanada.edu/educator-certificates", "title": "Christian Educator Certificates" },
+  "academics/educational-leadership/ma-el-program-design": { "to": "https://education.icscanada.edu/mael-design", "title": "MA-EL Program Design" }
 }

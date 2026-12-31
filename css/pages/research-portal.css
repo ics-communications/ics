@@ -1,0 +1,75 @@
+/* ============================================================
+   research portal
+   The list at /research/portal/ and the page for each work.
+   Loaded after css/content.css.
+   ============================================================ */
+.rp-hero { padding: 3rem 0 2.8rem; }
+.rp-hero .page-hero__title { max-width: 30ch; font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.2; }
+.rp-intro { max-width: 46rem; }
+
+/* ------------------------------------------------------ filters */
+.rp-filter { margin-top: 2.4rem; padding: 1.4rem 0; border-top: 2px solid var(--wine); border-bottom: 1px solid var(--rule); }
+.rp-filter[hidden], .rp-item[hidden], .rp-none[hidden] { display: none; }
+.rp-filter__kinds { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.rp-filter button, .rp-none button {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--wine);
+  border-radius: 0;
+  background: transparent;
+  font: 500 0.95rem/1 var(--sans);
+  color: var(--wine);
+  cursor: pointer;
+}
+.rp-filter button:hover, .rp-none button:hover { background: var(--parchment); }
+.rp-filter button[aria-pressed="true"] { background: var(--wine); color: var(--cream); }
+.rp-filter__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem 1.5rem; margin-top: 1.2rem; max-width: 48rem; }
+.rp-filter label { font-size: 0.9rem; font-weight: 500; color: var(--text-dark); }
+.rp-filter input, .rp-filter select {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin-top: 0.35rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--wine);
+  border-radius: 0;
+  background: #fff;
+  font: 400 1.02rem/1.2 var(--sans);
+  color: var(--text-dark);
+}
+.rp-filter :is(input, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rp-count { margin: 1.4rem 0 1rem; font-size: 0.95rem; color: var(--text-body); }
+
+/* --------------------------------------------------------- list */
+.rp-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(25rem, 100%), 1fr)); gap: 0 3rem; }
+.rp-item { position: relative; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1.3rem; padding: 1.3rem 0; border-top: 1px solid var(--rule); }
+.rp-item__pic { display: flex; align-items: flex-start; justify-content: center; }
+.rp-item__pic:empty { height: 7.5rem; background: var(--parchment); }
+.rp-item__pic img { display: block; max-width: 100%; max-height: 8rem; width: auto; height: auto; }
+.rp-item__title { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; line-height: 1.4; color: var(--wine); overflow-wrap: break-word; }
+/* The whole row opens the work. */
+.rp-item__title a::after { content: ''; position: absolute; inset: 0; }
+.rp-item:hover .rp-item__title a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+.rp-item__meta { margin-top: 0.4rem; font-size: 0.92rem; line-height: 1.5; color: var(--text-body); }
+.rp-none { padding: 2rem 0; }
+.rp-none button { margin-left: 0.6rem; }
+
+/* --------------------------------------------------------- work */
+.rp-work { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 44rem); gap: 2rem 3.5rem; align-items: start; }
+.rp-work__cover { margin-bottom: 1.6rem; }
+.rp-work__cover img { display: block; max-width: 100%; height: auto; }
+.rp-facts { border-top: 2px solid var(--wine); }
+.rp-facts > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); line-height: 1.6; }
+.rp-facts dt { font-weight: 600; color: var(--wine); }
+.rp-facts a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+.rp-work .prose { overflow-wrap: break-word; }
+.rp-work .prose h2 { margin-top: 2.2rem; font-family: var(--serif); font-size: 1.25rem; font-weight: 700; line-height: 1.35; color: var(--wine); }
+.rp-work .prose > h2:first-child { margin-top: 0; }
+.rp-work__main .video { margin-top: 1.8rem; }
+.rp-back { margin-top: 2.6rem; }
+
+@media (max-width: 760px) {
+  .rp-work { grid-template-columns: 1fr; }
+  .rp-work__cover img { max-height: 20rem; width: auto; }
+  .rp-filter__row { grid-template-columns: 1fr; }
+}
