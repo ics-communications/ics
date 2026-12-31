@@ -81,7 +81,12 @@
       (list || []).forEach(function (x) {
         if (seen[x]) return;
         seen[x] = 1;
-        out.push({ word: x, weight: weight, src: pattern(x, loose) });
+        var src = pattern(x, loose);
+        // "MA" is only part of the name in "MA-EL", so that counts for half.
+        if (x.length <= 3 && !loose) {
+          out.push({ word: x, weight: weight, src: src + '(?!-[a-z0-9])' });
+          out.push({ word: x, weight: weight / 2, src: src });
+        } else out.push({ word: x, weight: weight, src: src });
       });
     }
     put([w], 1);
@@ -103,7 +108,7 @@
       pages = data.pages.map(function (p) {
         return {
           url: p.x ? p.u : ROOT + p.u, away: !!p.x, title: p.t, area: p.a, desc: p.d,
-          ft: fold(p.t), fd: fold(p.d), fu: fold(p.u.replace(/[-/]/g, ' ')),
+          ft: fold(p.t), fd: fold(p.d), fu: fold(p.u),
           sections: p.s.map(function (s) {
             return { head: s[0], id: s[1], text: s[2], fh: fold(s[0]), fx: fold(s[2]) };
           })
