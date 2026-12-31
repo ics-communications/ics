@@ -61,15 +61,16 @@ function menus(route, root) {
   const section = sectionOf(route);
   const url = (href) => (isLocal(href) ? (root + href.slice(1)) || './' : href);
   const link = (item, cls) => {
-    const current = item.href === route ? ' aria-current="page"' : '';
+    const current = item.href === route ? ' aria-current="page"' : item === section ? ' aria-current="true"' : '';
     return `<a class="${cls}" href="${esc(url(item.href))}"${current}>${esc(item.label)}</a>`;
   };
   const heading = (g, cls) => (g.href ? link(g, cls) : `<span class="${cls}">${esc(g.label)}</span>`);
 
-  /* A section with groups opens a panel with one column per group. */
-  const panel = (m, id) => {
+  /* A section with groups opens a panel with one column per group. Lists in
+     the right half of the bar line up with their section's right edge. */
+  const panel = (m, id, end) => {
     const list = (items, pad) => items.map((i) => `${pad}<li>${link(i, 'ics-dropdown__link')}</li>`).join('\n');
-    if (!m.items.some((i) => i.items)) return `          <ul class="ics-dropdown" id="${id}">\n${list(m.items, '            ')}\n          </ul>`;
+    if (!m.items.some((i) => i.items)) return `          <ul class="ics-dropdown${end}" id="${id}">\n${list(m.items, '            ')}\n          </ul>`;
     const cols = m.items.map((g) => `            <div class="ics-dropdown__col">${heading(g, 'ics-dropdown__group')}\n              <ul>\n${list(g.items, '                ')}\n              </ul>\n            </div>`).join('\n');
     return `          <div class="ics-dropdown ics-dropdown--panel" id="${id}">\n${cols}\n          </div>`;
   };
@@ -83,7 +84,7 @@ function menus(route, root) {
     const top = m.href
       ? `${link(m, 'ics-nav__link')}<button class="ics-nav__toggle" type="button" aria-expanded="false" aria-controls="${id}" aria-label="${esc(m.label)} submenu">${caret}</button>`
       : `<button class="ics-nav__link ics-nav__toggle" type="button" aria-expanded="false" aria-controls="${id}">${esc(m.label)}${caret}</button>`;
-    return `        <li class="ics-nav__item${wide}${active}">${top}\n${panel(m, id)}\n        </li>`;
+    return `        <li class="ics-nav__item${wide}${active}">${top}\n${panel(m, id, n >= MENU.length / 2 ? ' ics-dropdown--end' : '')}\n        </li>`;
   }).join('\n');
 
   const sub = (i) => `      ${link(i, 'ics-mobile-menu__sublink')}`;

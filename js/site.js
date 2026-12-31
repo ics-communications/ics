@@ -43,9 +43,12 @@
     });
   }
 
-  /* Dropdowns open on hover in CSS. The arrow buttons open them for
-     keyboards and touch screens. */
+  /* Dropdowns. aria-expanded is the one record of what is open, for the
+     mouse, touch and the keyboard, so only one can be open at a time.
+     A mouse opens a menu by resting on it. A short wait before closing or
+     switching lets the pointer cut a corner on its way into a wide panel. */
   var toggles = Array.prototype.slice.call(document.querySelectorAll('.ics-nav__toggle'));
+  var hovered = null, timer;
 
   function closeDropdowns(except) {
     toggles.forEach(function (t) {
@@ -53,17 +56,38 @@
     });
   }
 
+  function isOpen(t) { return t.getAttribute('aria-expanded') === 'true'; }
+
   toggles.forEach(function (toggle) {
     var item = toggle.closest('.ics-nav__item');
     toggle.addEventListener('click', function () {
-      var open = toggle.getAttribute('aria-expanded') === 'true';
+      clearTimeout(timer);
+      /* The first click on a menu the mouse just opened keeps it open. */
+      var open = isOpen(toggle) && hovered !== toggle;
+      hovered = null;
       closeDropdowns(toggle);
-      item.classList.remove('is-dismissed');
       toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
     });
-    item.addEventListener('mouseleave', function () { item.classList.remove('is-dismissed'); });
+    item.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      if (isOpen(toggle)) return;
+      timer = setTimeout(function () {
+        closeDropdowns(toggle);
+        toggle.setAttribute('aria-expanded', 'true');
+        hovered = toggle;
+      }, toggles.some(isOpen) ? 180 : 60);
+    });
+    item.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (!item.contains(document.activeElement) || hovered === toggle) toggle.setAttribute('aria-expanded', 'false');
+        hovered = null;
+      }, 280);
+    });
     item.addEventListener('focusout', function (e) {
-      if (!item.contains(e.relatedTarget)) toggle.setAttribute('aria-expanded', 'false');
+      if (!item.contains(e.relatedTarget) && !item.matches(':hover')) toggle.setAttribute('aria-expanded', 'false');
     });
   });
 
@@ -74,13 +98,11 @@
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (menu) closeMenu();
+    clearTimeout(timer);
     toggles.forEach(function (toggle) {
-      var item = toggle.closest('.ics-nav__item');
-      if (toggle.getAttribute('aria-expanded') === 'true') {
-        toggle.setAttribute('aria-expanded', 'false');
-        if (item.contains(document.activeElement)) toggle.focus();
-      }
-      if (item.matches(':hover')) item.classList.add('is-dismissed');
+      if (!isOpen(toggle)) return;
+      toggle.setAttribute('aria-expanded', 'false');
+      if (toggle.closest('.ics-nav__item').contains(document.activeElement)) toggle.focus();
     });
   });
 

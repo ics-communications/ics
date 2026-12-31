@@ -1,13 +1,4 @@
 [
-  { "label": "Admissions", "href": "/admissions/", "items": [
-    { "label": "MA/PhD Application Form", "href": "/admissions/maphd-application-form" },
-    { "label": "Prospective Students", "href": "/admissions/" },
-    { "label": "Admission Requirements & Modes of Study", "href": "/admissions/admission-requirements-modes-of-study" },
-    { "label": "2026-2027 Tuition & Fees", "href": "/admissions/tuition-fees" },
-    { "label": "Financial Aid", "href": "/admissions/financial-aid" },
-    { "label": "International Students", "href": "/admissions/international-students" },
-    { "label": "FAQ", "href": "/faq" }
-  ] },
   { "label": "Programs", "href": "/academics/", "items": [
     { "label": "Philosophy", "items": [
       { "label": "MA in Philosophy", "href": "/academics/master-of-arts-in-philosophy" },
@@ -31,6 +22,19 @@
       { "label": "Transcript Request", "href": "/academics/transcript-request" }
     ] }
   ] },
+  { "label": "People", "items": [
+    { "label": "Faculty", "href": "https://faculty.icscanada.edu/" },
+    { "label": "Administrative Staff", "href": "/about/administrative-staff" }
+  ] },
+  { "label": "Admissions", "href": "/admissions/", "items": [
+    { "label": "MA/PhD Application Form", "href": "/admissions/maphd-application-form" },
+    { "label": "Prospective Students", "href": "/admissions/" },
+    { "label": "Admission Requirements & Modes of Study", "href": "/admissions/admission-requirements-modes-of-study" },
+    { "label": "2026-2027 Tuition & Fees", "href": "/admissions/tuition-fees" },
+    { "label": "Financial Aid", "href": "/admissions/financial-aid" },
+    { "label": "International Students", "href": "/admissions/international-students" },
+    { "label": "FAQ", "href": "/faq" }
+  ] },
   { "label": "Research", "href": "/research/", "items": [
     { "label": "Centre for Philosophy, Religion & Social Ethics", "href": "/research/" },
     { "label": "About the CPRSE", "href": "/research/about-the-cprse" },
@@ -39,14 +43,6 @@
     { "label": "Tri-agency Research Support Fund", "href": "/research/tri-agency-research-support-fund" },
     { "label": "Critical Faith Podcast", "href": "/critical-faith-podcast" },
     { "label": "Ground Motive", "href": "https://instituteforchristianstudies.substack.com/s/ground-motive" }
-  ] },
-  { "label": "People", "items": [
-    { "label": "Faculty", "href": "https://faculty.icscanada.edu/" },
-    { "label": "Administrative Staff", "href": "/about/administrative-staff" }
-  ] },
-  { "label": "Supporters", "items": [
-    { "label": "Become a Member", "href": "/about/become-a-member" },
-    { "label": "Donate", "href": "https://donate.icscanada.edu/" }
   ] },
   { "label": "About", "href": "/about/", "items": [
     { "label": "The Institute", "items": [
@@ -57,6 +53,10 @@
       { "label": "Employment Opportunities", "href": "/about/employment-opportunities" },
       { "label": "Accessibility Policy", "href": "/about/accessibility-policy" },
       { "label": "Privacy Policy", "href": "/about/privacy-policy" }
+    ] },
+    { "label": "Support ICS", "items": [
+      { "label": "Become a Member", "href": "/about/become-a-member" },
+      { "label": "Donate", "href": "https://donate.icscanada.edu/" }
     ] },
     { "label": "Resources", "items": [
       { "label": "Library", "href": "https://library.icscanada.edu/" },

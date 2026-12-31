@@ -258,7 +258,7 @@ Square and confident.
 - **Hover:** lifts 3px; the top border shifts to rose wine.
 
 ### Header (web)
-The masthead of perspective.icscanada.edu: black bar, white uppercase links at 12.8px, 1.5px masthead red (#D31145) underlines, a red Donate button. Its colours and type belong to the bar and do not appear on the page below. The bar is always one row. The menu has six sections, and the large ones open a panel with a column per group. Whenever the row does not fit beside the logo, a full-screen menu replaces it, with each section opening in place.
+The masthead of perspective.icscanada.edu: black bar, white uppercase links at 12.8px, 1.5px masthead red (#D31145) underlines, a red Donate button. Its colours and type belong to the bar and do not appear on the page below. The bar is always one row. The menu has five sections, and the large ones open a panel with a column per group. Whenever the row does not fit beside the logo, a full-screen menu replaces it, with each section opening in place.
 
 ### Footer
 Wine-deep ground with rose-mist text. Headings are Outfit 700 uppercase, tracked, in light copper, and links turn light copper on hover. Separated by hairlines.
