@@ -63,6 +63,10 @@ Both are written into the page from a Google Sheet every hour by GitHub Actions.
 - GitHub pauses scheduled workflows after 60 days without activity. Any push restarts them.
 - The column rules for both sheets are in the README of the `ics-site` repository.
 
+## Public events
+
+`events.html` lists upcoming events from the ICS Public Events Google Calendar. `scripts/sync-events.mjs` writes them every hour (workflow `sync-events`), with the labels search engines read. Edit the calendar, not the markup between the `EVENTS` comments. Give each event a location, or Online, so it gets a label.
+
 ## Kept in step by hand
 
 - `admissions/junior-member-handbook.html` is generated in `ics-site` (`scripts/build-handbook.py`) from the Registrar's Word file. After a rebuild there, bring its `HANDBOOK` section and the PDF here.

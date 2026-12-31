@@ -171,6 +171,7 @@
 .prose { font-size: 1rem; line-height: 1.7; color: var(--text-body); }
 .prose > * + * { margin-top: 1.1rem; }
 .prose > .figure { margin-block: 1.8rem; }
+.entry > div > .prose + .video { margin-top: 1.8rem; }
 .prose h3 {
   font-family: var(--serif);
   font-size: 1.15rem;
@@ -346,14 +347,21 @@
 .tile__title a:hover { text-decoration-color: var(--accent); }
 .tile .prose { margin-top: 0.4rem; }
 
-.entry > div > .video, .tile > .video { margin-top: 0; }
+.entry > div > .video:first-child, .tile > .video { margin-top: 0; }
 .video { position: relative; aspect-ratio: 16 / 9; background: var(--text-dark); margin-top: 1.2rem; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .player { border: 1px solid var(--rule); background: #fff; }
 .player iframe { display: block; width: 100%; border: 0; }
 
-/* The events calendar: a month grid, or a list where a grid is too tight. */
-.player .cal-list { display: none; }
+/* The month grid is too tight for a phone, where the list below it does the job. */
+/* Events as text, written by scripts/sync-events.mjs. */
+.event-month + .event-month { margin-top: 2.6rem; }
+.event-month__name { font-family: var(--serif); font-size: 1.15rem; color: var(--wine); padding-bottom: 0.7rem; border-bottom: 2px solid var(--wine); }
+.event-list { list-style: none; }
+.event { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+.event__name { font-size: 1rem; font-weight: 600; line-height: 1.45; }
+.event p { max-width: 68ch; margin-top: 0.35rem; overflow-wrap: anywhere; }
+.event a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 0.18em; }
 
 .partner-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem 3.5rem; background: #fff; border: 1px solid var(--rule); padding: 1.8rem 2rem; }
 .partner-row + .prose { margin-top: 2rem; }
@@ -390,8 +398,7 @@
   .fold > .prose { padding-right: 0; }
 }
 @media (max-width: 700px) {
-  .player .cal-month { display: none; }
-  .player .cal-list { display: block; }
+  .player--month { display: none; }
 }
 @media (max-width: 480px) {
   .btn-row { flex-direction: column; align-items: stretch; }
