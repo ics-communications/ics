@@ -30,12 +30,13 @@
 
 /* In the phone menu the word shows, in the menu's own type. */
 .ics-mobile-menu .site-search-open {
+  display: flex;
   width: auto;
   height: auto;
   min-height: 44px;
   justify-content: flex-start;
   gap: 0.7rem;
-  font-size: 1.05rem;
+  font-size: 16.8px;       /* css/header.css sets the menu in px */
 }
 
 /* ------------------------------------------------ search form */

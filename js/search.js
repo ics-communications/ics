@@ -179,7 +179,11 @@
         .sort(function (a, b) { return b.score - a.score || a.order - b.order; }),
       partial: most < words.length,
       missing: words.filter(function (w, i) { return !df[i]; }),
-      marks: sets.reduce(function (all, vars) { return all.concat(vars.map(function (v) { return v.src; })); }, [])
+      marks: sets.reduce(function (all, vars) { return all.concat(vars.map(function (v) { return v.src; })); }, []),
+      // the words as typed, which a snippet shows ahead of a synonym
+      typed: sets.reduce(function (all, vars) {
+        return all.concat(vars.filter(function (v) { return v.weight === 1; }).map(function (v) { return v.src; }));
+      }, [])
     };
   }
 
@@ -244,8 +248,9 @@
     return parent;
   }
 
-  function cut(text, marks) {
-    var m = new RegExp(marks.join('|')).exec(fold(text));
+  function cut(text, marks, typed) {
+    var f = fold(text);
+    var m = new RegExp(typed.join('|')).exec(f) || new RegExp(marks.join('|')).exec(f);
     var from = m ? Math.max(0, m.index - 60) : 0;
     var to = Math.min(text.length, from + 180);
     while (from > 0 && /\S/.test(text[from - 1])) from--;
@@ -253,7 +258,7 @@
     return (from ? '\u2026 ' : '') + text.slice(from, to).trim() + (to < text.length ? ' \u2026' : '');
   }
 
-  function item(h, marks) {
+  function item(h, marks, typed) {
     var p = h.page, li = el('li', 'search-hit');
     var ranked = p.sections.map(function (s, i) { return { s: s, n: h.sec[i], i: i }; })
       .filter(function (x) { return x.n > 0; })
@@ -262,10 +267,11 @@
     a.href = p.url;
     if (p.area) a.appendChild(el('span', 'search-hit__area', p.area));
     a.appendChild(marked(el('span', 'search-hit__title'), p.title, marks));
-    var any = new RegExp(marks.join('|'));
+    var any = new RegExp(marks.join('|')), exact = new RegExp(typed.join('|'));
+    function having(re) { return ranked.filter(function (x) { return re.test(x.s.fx); })[0]; }
     var body = p.away || any.test(p.fd) ? p.desc
-      : ((ranked.filter(function (x) { return any.test(x.s.fx); })[0] || { s: { text: p.desc } }).s.text);
-    if (body) a.appendChild(marked(el('span', 'search-hit__text'), cut(body, marks), marks));
+      : (having(exact) || having(any) || { s: { text: p.desc } }).s.text;
+    if (body) a.appendChild(marked(el('span', 'search-hit__text'), cut(body, marks, typed), marks));
     li.appendChild(a);
     // Straight to the right part of a long page.
     var seen = {}, places = ranked.filter(function (x) {
@@ -309,7 +315,7 @@
         if (mine !== turn) return;             // a newer search has started
         var res = search(q), n = res ? res.hits.length : 0, shown = opts.max || 50;
         list.textContent = '';
-        if (n) res.hits.slice(0, shown).forEach(function (h) { list.appendChild(item(h, res.marks)); });
+        if (n) res.hits.slice(0, shown).forEach(function (h) { list.appendChild(item(h, res.marks, res.typed)); });
         var quoted = '\u201c' + q + '\u201d';
         if (!n) status.textContent = 'Nothing matches ' + quoted + '. Try fewer words, or a more general one.';
         else if (res.instead) status.textContent = 'Nothing matches ' + quoted + '. Showing results for \u201c' + res.instead + '\u201d.';
@@ -373,9 +379,19 @@
       // A result on this same page only moves the page, so get out of its way.
       else if (e.target.closest('.search-hits a')) setTimeout(function () { if (dialog.open) dialog.close(); }, 0);
     });
+    // One press closes it. Left alone, the first press only empties the box.
+    dialog.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || e.isComposing) return;
+      e.preventDefault();
+      e.stopPropagation();
+      dialog.close();
+    });
     dialog.addEventListener('close', function () {
       doc.documentElement.classList.remove('search-is-open');
-      if (opener) opener.focus({ preventScroll: true });
+      // Opened from the phone menu, which has closed since: use the header's link.
+      var back = [opener].concat(Array.prototype.slice.call(doc.querySelectorAll('a[data-site-search]')))
+        .filter(function (a) { return a && a.getClientRects().length; })[0];
+      if (back) back.focus({ preventScroll: true });
     });
     doc.body.appendChild(dialog);
   }

@@ -1,8 +1,9 @@
 # Rebuild search/search-index.json whenever a page changes, so new and edited
 # pages turn up in search without anyone having to remember.
 #
-# The calendar and timetable syncs commit as github-actions, and GitHub does
-# not start push workflows for those commits, so this also runs after them.
+# The calendar and timetable syncs and the header workflow commit as
+# github-actions, and GitHub does not start push workflows for those commits,
+# so this also runs after them.
 
 name: Update search index
 
@@ -15,7 +16,7 @@ on:
       - 'scripts/build_search_index.py'
       - '.github/workflows/search-index.yml'
   workflow_run:
-    workflows: ['Sync academic calendar', 'Sync course timetable']
+    workflows: ['Sync academic calendar', 'Sync course timetable', 'Site header and links']
     types: [completed]
     branches: [main]
   workflow_dispatch:
