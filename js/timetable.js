@@ -1,10 +1,10 @@
-/* Course Timetable, put the reader's own "now", and their own program,
+/* Course Timetable — put the reader's own "now", and their own program,
    into the page.
 
    The page ships from scripts/sync-timetable.mjs with every published
    course already in the markup, oldest term first, so it is complete and
    readable with no JavaScript at all. Courses that are not published are
-   not hidden here, the sync never wrote them. What this file adds is the
+   not hidden here — the sync never wrote them. What this file adds is the
    two things the build step cannot know:
 
      - today's date: the term under way moves to the top and is labelled,
@@ -15,7 +15,7 @@
        anything is worse than no control at all.
 
    Without this file the visitor still gets every term's grid in
-   chronological order with no dead controls, worse, but never broken.
+   chronological order with no dead controls — worse, but never broken.
    Nothing here fetches.
 
    Usage: <script src="../js/timetable.js" defer></script>. */
@@ -67,7 +67,7 @@
       var end = parseISO(term.getAttribute('data-end'));
 
       /* A term with unreadable dates is left where it is rather than
-         guessed at, it stays visible, which is the safe failure. */
+         guessed at — it stays visible, which is the safe failure. */
       if (!start || !end) { upcoming.push(term); return; }
 
       if (now > end) past.push(term);
@@ -97,7 +97,7 @@
       'The timetable for the coming term is not published yet'));
     box.appendChild(el('p', 'tt-empty__body',
       'Every term listed here has finished. The timetable for the term ahead ' +
-      'is usually posted a few months in advance. Past terms are below, and ' +
+      'is usually posted a few months in advance — past terms are below, and ' +
       'the Registrar can confirm what is being offered in the meantime.'));
 
     var link = el('a', 'inline-link', 'academic-registrar@icscanada.edu');
@@ -134,7 +134,7 @@
     });
 
     /* When nothing current or upcoming is left, the archive is the only
-       content there is, so it opens rather than hiding behind a click. */
+       content there is — so it opens rather than hiding behind a click. */
     if (openByDefault) box.open = true;
 
     box.appendChild(body);
@@ -297,7 +297,7 @@
     bar.hidden = false;
 
     /* A link to /academics/course-timetable#mael opens on that program.
-       Anything else in the hash, a term anchor, is left to the browser. */
+       Anything else in the hash — a term anchor — is left to the browser. */
     var fromHash = window.location.hash.replace(/^#/, '');
     apply(known[fromHash] ? fromHash : 'all', false);
   }
@@ -316,7 +316,7 @@
     var now = today();
     var groups = classify(terms, now);
 
-    /* If no term is running, a gap between terms, the next one to start
+    /* If no term is running — a gap between terms — the next one to start
        leads the page, so the top of the page is never empty. */
     var lead = groups.current;
     var rest = groups.upcoming;
@@ -331,8 +331,8 @@
     order = order.concat(rest);
 
     /* Re-append in the order we just decided. Moving the existing nodes,
-       rather than rebuilding them, keeps the markup, and the print
-       stylesheet, working on exactly what the reader sees. Terms that end
+       rather than rebuilding them, keeps the markup — and the print
+       stylesheet — working on exactly what the reader sees. Terms that end
        up in the archive are moved out of this container below. */
     order.forEach(function (term) { host.appendChild(term); });
 

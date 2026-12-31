@@ -38,7 +38,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent-on-wine);
+  color: var(--accent-light);
   margin-bottom: 1rem;
 }
 .page-hero__title {

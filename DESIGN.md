@@ -21,7 +21,7 @@ colors:
   parchment: "#F0E9DD"
   text-dark: "#2E1318"
   text-body: "#3A3330"
-  text-muted: "#706963"
+  text-muted: "#857E78"
   text-on-dark: "#E8C2C2"
 typography:
   display:
