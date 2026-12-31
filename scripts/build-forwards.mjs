@@ -3,7 +3,9 @@
      node scripts/build-forwards.mjs
 
    GitHub Pages has no server redirects, so each one is a static page with an
-   instant refresh and a plain link. "to" is a full address, or a path that
+   instant refresh and a plain link. Google reads that as a permanent redirect.
+   Do not add noindex: it can stop the old address counting for the new one.
+   "to" is a full address, or a path that
    starts with / for a page on this site. An address that also has pages under
    it needs "folder": true, which writes <address>/index.html. */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -27,7 +29,6 @@ for (const [from, { to, title, folder }] of Object.entries(forwards)) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | Institute for Christian Studies</title>
-<meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=${esc(href)}">
 <link rel="canonical" href="${esc(canonical)}">
 </head>
