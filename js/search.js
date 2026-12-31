@@ -21,12 +21,12 @@
   var SYN = {
     student: ['junior member'], teacher: ['senior member', 'faculty'], professor: ['faculty', 'senior member'],
     faculty: ['senior member'], instructor: ['faculty', 'senior member'], supervisor: ['mentor'], advisor: ['mentor'],
-    cost: ['tuition', 'fee'], price: ['tuition', 'fee'], fee: ['tuition'], tuition: ['fee'],
+    cost: ['fee'], price: ['fee'], fee: ['tuition'], tuition: ['fee'],
     pay: ['payment', 'tuition'], scholarship: ['financial aid', 'bursary'], bursary: ['financial aid', 'scholarship'],
     funding: ['financial aid', 'scholarship'], loan: ['osap', 'financial aid'],
     apply: ['application', 'admission'], application: ['apply', 'admission'], admission: ['apply'],
     requirement: ['prerequisite'], online: ['on-line', 'zoom'], remote: ['online', 'zoom'], distance: ['online'],
-    master: ['ma'], ma: ['master of arts'], doctorate: ['phd'], doctoral: ['phd'], phd: ['doctoral', 'doctorate'],
+    master: ['ma'], doctorate: ['phd'], doctoral: ['phd'], phd: ['doctoral', 'doctorate'],
     deadline: ['due'], date: ['deadline', 'calendar'], calendar: ['term dates'], schedule: ['timetable', 'calendar'],
     timetable: ['schedule'], course: ['seminar'], class: ['course', 'seminar'], syllabus: ['syllabi'],
     job: ['employment'], career: ['employment'], hiring: ['employment'], staff: ['employee'],
@@ -34,8 +34,8 @@
     phone: ['telephone'], address: ['street'], contact: ['email', 'telephone'], visa: ['study permit', 'international'],
     drop: ['withdraw'], grade: ['evaluation'], thesis: ['theses', 'dissertation'], dissertation: ['thesis', 'theses']
   };
-  // Words with full stops in them that mean the same as the word without.
-  var SAME = { phd: ['ph.d'], ma: ['m.a'], jm: ['junior member'] };
+  // Words that count as much as the one typed: here, "cost" is a question about tuition.
+  var SAME = { phd: ['ph.d'], ma: ['m.a', 'master of arts'], jm: ['junior member'], cost: ['tuition'], price: ['tuition'] };
   var STOP = {};
   ('a an and are as at be by can could did do does for from get have how i in into is it its me my of on or our '
     + 'should so than that the their there this to us was we what when where which who why will with would you your '

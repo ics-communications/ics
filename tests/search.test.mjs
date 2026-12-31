@@ -55,6 +55,8 @@ const cases = [
   ['privacy', 'about/privacy-policy'], ['jobs', 'about/employment-opportunities'],
   ['staff', 'about/administrative-staff'], ['handbook', 'admissions/junior-member-handbook', 'academics/junior-member-handbook'],
   ['leave of absence', 'admissions/junior-member-handbook', 'academics/junior-member-handbook'],
+  ['MA', 'academics/master-of-arts-in-philosophy', 'admissions/maphd-application-form'], ['transcript', 'academics/transcript-request'],
+  ['our story', 'about/our-story'], ['annual report', 'about/annual-reports'], ['podcast', 'critical-faith-podcast'],
   ['donate', 'https://donate.icscanada.edu/'], ['library', 'https://library.icscanada.edu/'],
 ];
 for (const prefix of ['/', '/ics/']) {
